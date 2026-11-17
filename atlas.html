@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>07 · Searchable Master Atlas: Repositories, Posters &amp; Theorem Signatures — whatember</title>
+  <meta name="description" content="Complete searchable index and primary-source theorem/code signature atlas of Ember&#x27;s repositories, 65+ technical posters, and 28 source dossiers." />
+  <link rel="stylesheet" href="assets/style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <script src="assets/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">W</span>
+        <span>whatember</span>
+        <small>what ember is up to · Nov 2026</small>
+      </a>
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="index.html">01 · Overview</a><a href="workload.html">02 · Workload &amp; Absence</a><a href="proxies.html">03 · Merkle Proxies</a><a href="hardware.html">04 · Hardware &amp; Silicon</a><a href="assurance.html">05 · Formal Kernels</a><a href="vision.html">06 · Vision &amp; Lineage</a><a href="atlas.html" aria-current="page">07 · Master Atlas</a><a href="deos.html">08 · DeOS &amp; Breadstuffs</a><a href="verticals.html">09 · All Verticals</a><a href="triage.html">10 · Metamanagement &amp; Triage</a>
+        <button id="theme-toggle" class="theme-toggle" type="button" title="Toggle theme">◐</button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">07 · Searchable Master Atlas · Repositories · Posters · Dossiers</div>
+          <h1>Every repository, theorem, poster &amp; dossier in <em>one index</em>.</h1>
+          <p class="hero-lead">
+            Search and filter across <strong>180+ repositories</strong> in <code>~/dev</code>, <strong>65+ claim-checked technical posters</strong> in <code>dregg-posters</code>, and all <strong>28 primary-source dossiers</strong> (~2.15 MB, updated Nov 14, 2026).
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#tab-repos">Repositories →</a>
+            <a class="btn btn-ghost" href="#tab-posters">65+ Technical Posters →</a>
+            <a class="btn btn-ghost" href="#tab-papers">All 28 Dossiers →</a>
+          </div>
+        </div>
+        <aside class="hero-card">
+          <span class="eyebrow">Master Atlas Totals</span>
+          <div class="stat-row">
+            <div class="stat-val">180+ Repos</div>
+            <div class="stat-desc">Core OBend/Dregg, `qsag` PQ Custody &amp; WHIR, Workload/zkML, Silicon/SPICE, Formal Substrates (Lean/HOL4/ACL2/Isabelle), and Swarm Tooling.</div>
+          </div>
+          <div class="stat-row">
+            <div class="stat-val">65+ Posters</div>
+            <div class="stat-desc">Dated bilingual (EN/ZH) Typst PDFs, HTML visual broadsides, and 49 ASCII architectural posters in <code>dregg-posters</code>.</div>
+          </div>
+          <div class="stat-row">
+            <div class="stat-val">2.15 MB</div>
+            <div class="stat-desc">28 primary-source markdown dossiers in <code>sources/01..08</code> &amp; <code>strands/09..28</code> with verbatim theorems and commit hashes.</div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <div class="subtabs-wrap">
+    <div class="wrap subtabs" role="tablist">
+      <button class="subtab-btn" role="tab" aria-selected="true" data-tab-target="tab-repos">7A · Repositories &amp; Primary-Source Code/Theorem Signatures</button><button class="subtab-btn" role="tab" aria-selected="false" data-tab-target="tab-microsites">7B · `dregg.net` Route &amp; Information Architecture Atlas</button><button class="subtab-btn" role="tab" aria-selected="false" data-tab-target="tab-posters">7C · 65+ Posters: Typst EN/ZH Series, HTML Broadsides &amp; 49 ASCII Posters</button><button class="subtab-btn" role="tab" aria-selected="false" data-tab-target="tab-papers">7D · All 28 Raw Primary-Source Dossiers (`sources/01..28`)</button>
+    </div>
+  </div>
+
+  <main class="wrap">
+    
+    <section id="tab-repos" class="tab-panel active" role="tabpanel">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">07A · Repository Inventory</div>
+          <h2>Searchable Index of 38 Core &amp; Vertical Repositories</h2>
+        </div>
+        <div>
+          <p>
+            Filter by keyword or category across the `qsag` / `obend` / Dregg stack, workload verification &amp; zkML, formal verification substrates, markets &amp; biology verticals, and swarm engineering repositories.
+          </p>
+        </div>
+      </div>
+
+      <div data-filter-container>
+        <div class="filter-bar">
+          <input class="filter-input" type="search" data-filter-input placeholder="Filter repositories by name, language, theorem, or capability..." />
+          <select class="filter-select" data-filter-select aria-label="Filter repositories by category">
+            <option value="all">All Categories</option>
+            <option value="dregg">OBend / Dregg / Mini / Nano / DelveTalk</option>
+            <option value="zkml">Workload Verification, qsag, zkML &amp; Markets</option>
+            <option value="formal">Formal Substrates (Lean / HOL4 / ACL2 / Isabelle)</option>
+            <option value="silicon">Hardware, TEE, Silicon, SPICE &amp; Biology</option>
+            <option value="swarm">Swarm Engineering, Residents &amp; Audits</option>
+          </select>
+          <span class="eyebrow" data-filter-count></span>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Repository</th>
+                <th>Stack / Scale</th>
+                <th>Core Capabilities &amp; Key Artifacts</th>
+                <th>Remote / Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-filter-item data-category="zkml formal dregg">
+                <td><strong><code>qsag</code></strong></td>
+                <td>Rust (14 zero-dep pkgs, `&gt;206K` LOC) · Lean 4.35 (70 files, `~243K` LOC, `0 sorry`, `0 Classical.choice`) · Charon/Aeneas MIR · 10 Vulkan SPIR-V shaders (`629779a`)</td>
+                <td>Post-quantum threshold signing, stateful/stateless custody &amp; $K$-to-1 aggregation: NIST FIPS 205 `SLH-DSA-SHAKE` (RSS &amp; SPDZ/MASCOT), `Baggy` + `Waistband`, crash-WAL `Jorts` + `BeltLatch` (`QS-A` ~0.56 ms / `QS-B` Shamir), `Corduroy` + `Hem` `GoldilocksExt4` WHIR/`[CWYZ26]` aggregator, `qsag-migrate` co-ZK key rotation, `qsag-cred` threshold `ML-DSA-44`, 6-kernel Lean replay, and RX 6750 XT Vulkan ($2^{20}$ Poseidon2 Merkle in 38.77 ms).</td>
+                <td><a href="https://github.com/emberian/qsag">github.com/emberian/qsag</a></td>
+              </tr>
+              <tr data-filter-item data-category="dregg silicon formal">
+                <td><strong><code>obend</code></strong></td>
+                <td>Lean 4.35 (597 Tier-1 spine modules / 837 `.lean` files, `0 sorryAx`) · 6 Rust crates · SystemVerilog / RDNA2 (`16fed219`)</td>
+                <td>Wave C3 Objective Bend cathedral: sealed `StageBInstances.lean` (`stageB_cathedral_seven_organ_trace_sealed`, `0 *Obligations`), 256-bucket COW Verkle `WorldTree.lean`, 5-stage `SiliconElabFabric`, AMD RDNA2 RX 6750 XT validation, `Ozaki` schedule-invariant integer-sliced collectives, `VpaJson.lean`, and active semiconductor device verification (`Hardware/Device/*`).</td>
+                <td><a href="https://github.com/emberian/obend">github.com/emberian/obend</a></td>
+              </tr>
+              <tr data-filter-item data-category="swarm dregg formal">
+                <td><strong><code>obebuilder</code> (`obb`)</strong></td>
+                <td>Rust (`obb v6`/`v7`, 12 CLI subcommands, AGPL-3.0) · `quarry/obend-quarry.toml` (`aab42d2`)</td>
+                <td>Tri-model swarm metaharness &amp; anti-vacuity gatekeeper for `obend`: `lean/judge-fragment-restates-check`, `lean/pigeonhole-vacuous-premise`, `cross-lang/domain-tag-drift`, 3-way proof / test / `#tooth` separation, `obb quarry` donor surgery (`refs/quarry/*`), and HMAC-authenticated SHA-bound `JudgeReceipt`s.</td>
+                <td><a href="https://github.com/emberian/obebuilder">github.com/emberian/obebuilder</a></td>
+              </tr>
+              <tr data-filter-item data-category="formal swarm">
+                <td><strong><code>compiler-audit</code> (`common-lisp-compiler-audit`)</strong></td>
+                <td>ACL2 8.7+ · Books · SBCL 2.6.8–2.6.10 · Clozure CL 1.14 · Z3 SMT / XDsmith (`0576b97`)</td>
+                <td>Adversarial prover &amp; compiler audit establishing 126 verified bug classes (72 soundness / wrong-code, 2 security / RCE, 52 crash / divergence) with standalone reproducers: 55 ACL2 Core (incl. 7 pure-kernel `:ttag nil` zero-book/stobj proofs of `NIL`), 24 Books (`SMTLink` RCE + 12 `NIL`), 23 SBCL (3 `(safety 3)` `NIL` proofs), 22 CCL (2 `NIL` proofs), and 2 Cross-System.</td>
+                <td><a href="https://github.com/emberian/common-lisp-compiler-audit">github.com/emberian/common-lisp-compiler-audit</a></td>
+              </tr>
+              <tr data-filter-item data-category="silicon formal">
+                <td><strong><code>spice-smt-bench</code></strong></td>
+                <td>Zero-Dep Rust (`spice2smt`) · Mathlib-Free Lean 4.35 (`0 sorry`, `0 axiom`) · SMT2 / `dReal` (`eeafe4b`)</td>
+                <td>Verified analog/EDA compiler lowering 6-PDK compact models (`asap7` 7nm FinFET, `gt2n` 2nm GAA, `ihp_sg13g2`, `gan_sic`, `gf180mcu`, `sky130`), continuous-defect PCB interconnects, and Scharfetter–Gummel TCAD meshes to `smt2-exp`, `dreal-ode` (`QF_NRA_ODE`), and 19 Lean 4 `TranscendentalField` specs (`3/19` proved via `paving_unsat_sound`: `Bench_01`, `06`, `09a`).</td>
+                <td><a href="https://github.com/emberian/spice-smt-bench">github.com/emberian/spice-smt-bench</a></td>
+              </tr>
+              <tr data-filter-item data-category="dregg silicon formal">
+                <td><strong><code>breadstuffs</code> (`dregg`)</strong></td>
+                <td>Rust (2.8M+ LOC) · Lean 4 (54,619 theorems) · HOL4/CakeML · 10,639 commits (`18b3abebf`)</td>
+                <td>Foundational <em>Dragon&#x27;s Egg</em> monorepo (active Nov 14: `Turn::is_coordination` proving policy, unified `OPEN-CM-XSORT` blocklace tie-break, warm `dregg-client-sign` daemon): `Dregg2` Lean-as-executor (`302` `@[export]` entrypoints), 3,522-LOC regex-complement DFAs, `Cfg.lean` + lane-0 `AttestedAutomatonWeld8.lean`, `dregg-query` MMR non-omission, `tee-verify`, `Orb` HTTP dataplane, `seL4` Microkit.</td>
+                <td><a href="https://github.com/emberian/dregg">github.com/emberian/dregg</a> · <code>~/dev/breadstuffs</code></td>
+              </tr>
+              <tr data-filter-item data-category="dregg formal">
+                <td><strong><code>minidregg</code> (`mini`)</strong></td>
+                <td>Lean 4 (`&gt;640K` LOC, 20,100+ theorems) · Rust · 8,728 commits (`c60818647`) · 315 `minidregg-lanes`</td>
+                <td>Clean-sheet Lean 4 + Rust DeOS appliance (active Nov 14: physical `CredentialAuthorityLayout` cell cutover, `RelativeFaithful` Simplex induction, `append-growth` single-pass index): Farkas `SysCert` (`lawSat_never_unknown`), Zoe offer safety (`seat_offer_safe_forever`), `mini-keys` `SO_PEERCRED` keyless BYOK proxy, `Spween` scene algebra.</td>
+                <td><a href="https://github.com/emberian/minidregg">github.com/emberian/minidregg</a></td>
+              </tr>
+              <tr data-filter-item data-category="dregg formal">
+                <td><strong><code>nanodregg</code></strong></td>
+                <td>Lean 4 (161K LOC, 6,689 theorems, `0 sorry`) · Rust (24K LOC) · 773 commits (`80c622a`)</td>
+                <td>Single-writer twelve-law rebuild of `minidregg` where Lean decides every admitted byte (`World.admit`), featuring pure-Lean RFC 8032 Ed25519 + cSHAKE256, Clairvoyant call-by-need evaluation, CMTT contextual holes, and JTMS/ATMS truth-maintenance repair.</td>
+                <td><a href="https://github.com/emberian/nanodregg">github.com/emberian/nanodregg</a></td>
+              </tr>
+              <tr data-filter-item data-category="dregg formal">
+                <td><strong><code>delvetalk</code> &amp; <code>delvetalk2</code></strong></td>
+                <td>Lean 4 (`Core4` + `Spween`) · Python · Rust · 66 `delvetalk2-lanes`</td>
+                <td>Programmable prototype-object town where Objective Bend (`Core4`) defines object behavior, `Spween` defines interactive scenes and choices, and Lean 4 admits state transitions and two-phase live source revisions under each object&#x27;s law (not a Smalltalk-80 bytecode VM).</td>
+                <td><a href="https://github.com/emberian/delvetalk">github.com/emberian/delvetalk</a> · <code>~/dev/delvetalk2</code></td>
+              </tr>
+              <tr data-filter-item data-category="zkml formal silicon">
+                <td><strong><code>zkml-research</code></strong></td>
+                <td>Lean 4 (162-file `Selvage`, 3,442+ theorems, `0 sorry`) · Rust · Python · 460+ commits (`b950c991`)</td>
+                <td>`Selvage` commit-then-audit (`AuditSampling.lean`, 78×–308× boundary exchange savings), 1.56 TB Merkle weight registry, exact $\le 13$-bit `MXFP4` block-32 dot products, 0.72%-overhead MoE router binding, $p_{61} = 2^{61} - 2^{54} + 1$ vFHE prime (`CyclotomicInertia.lean`, 3-adic degree 54; smudge forces RNS at $N=8192$), 3,200+ continual learning STARKs, Zama HPU RTL tap.</td>
+                <td><a href="https://github.com/emberian/zkml-research">github.com/emberian/zkml-research</a></td>
+              </tr>
+              <tr data-filter-item data-category="zkml dregg silicon">
+                <td><strong><code>degg-research</code></strong></td>
+                <td>Rust (10 experiment suites) · Typst/Markdown · 90+ commits (`8af679e`)</td>
+                <td>`inclusion-availability` zero-dep BLAKE3 MMR proxy (`verify_receipt` derives leaf index from sibling geometry + `equivocation.rs`), `tee-residual-trust` (377/1,125 TEE-only forgery proof), `dark-fba-independent` (300.4M FBA batches), `leakage-lab`, `OPERATORLESS_AGENTS.md`, and IAC Drafts 3–15.</td>
+                <td><a href="https://github.com/emberian/degg-research">github.com/emberian/degg-research</a></td>
+              </tr>
+              <tr data-filter-item data-category="formal swarm">
+                <td><strong><code>fn</code> (`fn2` / `LeanACL2`)</strong></td>
+                <td>ACL2 8.6 (203 `fn2` books / 91.5K LOC, 3,093 `defthm`s, 95 `:owed` stubs; 652K LOC retired `fn1`) · Lean 4 (366 files / 431.9K LOC, `0 sorryAx`) · 17,551 commits (`9849fcebe`)</td>
+                <td>Executable ACL2 + Lean 4 durable agent-collaboration, versioned-filesystem, NNTP, and BPv7 DTN node (`fn2` promoted to repo root `49787612f`; candid Nov 13 `ASSURANCE-AUDIT-20261113.md` scoping 6 `:owed` durability/refinement pilots `P0`–`P5`).</td>
+                <td><a href="https://github.com/emberian/fn">github.com/emberian/fn</a></td>
+              </tr>
+              <tr data-filter-item data-category="formal">
+                <td><strong><code>svenvs</code> &amp; <code>hol-reflection</code></strong></td>
+                <td>HOL4 · CakeML · Candle · x86-64 ELF (`cake-selfupgrade`)</td>
+                <td>Reflective self-improving HOL prover and verified compiler discharging Löb’s obstruction via a frozen reference kernel (`loebReductionScript.sml`, `prover_self_improvement_watchdog_concrete`) and self-upgrading its own 1.19 GB x64 binary in place.</td>
+                <td><a href="https://github.com/emberian/svenvs">github.com/emberian/svenvs</a> · <code>~/dev/hol-reflection</code></td>
+              </tr>
+              <tr data-filter-item data-category="formal">
+                <td><strong><code>verifereum</code></strong></td>
+                <td>HOL4 (2,720 theorems) · CakeML · EVM Bytecode (8,578 B `DreggVault`)</td>
+                <td>HOL4 EVM bytecode verification suite extended with axiom-free separation-logic path proofs (`dreggVaultPathsScript.sml`, `SPEC_withdraw_nullifier_used_reverts`, door-scoped `0xd56` jumpdests) over real `forge`-compiled `DreggVault` runtime bytecode.</td>
+                <td><a href="https://github.com/verifereum/verifereum">github.com/verifereum/verifereum</a></td>
+              </tr>
+              <tr data-filter-item data-category="formal">
+                <td><strong><code>leanuweave</code> (`lean-uwueave`)</strong></td>
+                <td>Lean 4 (205 `.lean` files, 4,603 lemmas, 25,747 audited constants) · Rust (29K LOC)</td>
+                <td>Machine-checked Lean 4 seam algebra and `Ancestral.clash_dichotomy` over Bailis `IConfluent` (characterizing when convergent distributed state requires causal ancestry vs. join-semilattices), paired with a faithful Rust seam/merge engine.</td>
+                <td><a href="https://github.com/emberian/lean-uwueave">github.com/emberian/lean-uwueave</a></td>
+              </tr>
+              <tr data-filter-item data-category="formal">
+                <td><strong><code>birkhoff-asa</code> (`asagolf`)</strong></td>
+                <td>Metamath (`set.mm` ZFC) · Rust (473-line `kernel.rs` verifier) · Lean 4</td>
+                <td>Proof-complexity golf of triangle Angle-Side-Angle congruence in raw ZFC (`set.mm`), audited by a zero-dependency 473-line Rust Metamath verifier (`kernel.rs`) with an explicit 6-step `Grounded-ASA` splice plan.</td>
+                <td><a href="https://github.com/emberian/asagolf">github.com/emberian/asagolf</a></td>
+              </tr>
+              <tr data-filter-item data-category="formal zkml">
+                <td><strong><code>clairnets</code> (`GLaDOS`)</strong></td>
+                <td>Lean 4 (`LDTSoundness.lean` in `graphplay`) · PyTorch / Safetensors · 7 model configs</td>
+                <td>Checked 4-leg Lattice Deduction Transformer (`GLaDOS`) organ (`mid → inject` residual grafts `4→8`, `5→10`, `12→24`, `23→35`, `31→47`, `17→35`, `21→32`): Stage-2 woven end-to-end on 3 small bases (`Pythia-160M`, `OLMo-2-1B`, `SmolLM3-3B`) plus init-only `graft_organ` smoke checks on 4 larger 8B–32B bases (`corr=0` on ground-truth CSP frames; `α-on-real-NL` open).</td>
+                <td><a href="https://github.com/emberian/clairnets">github.com/emberian/clairnets</a></td>
+              </tr>
+              <tr data-filter-item data-category="silicon formal">
+                <td><strong><code>chreatures</code></strong></td>
+                <td>Rust / Metal / WebGPU / Wasm (12 crates) · Python (`NeuroMechFly v2.1.0`)</td>
+                <td>Whole-brain *Drosophila* connectome embodiment over the 165,122-neuron `MaleCNS v1.0` and 139K-neuron FlyWire FAFB connectomes: CNS Dynamics V2→V5 coupled to `BODY807`/`MOTOR92` biomechanics and a 1,771-column retinal ommatidia audit (`brorb`, `luteastress`, `febart` siblings).</td>
+                <td><a href="https://github.com/emberian/chreatures">github.com/emberian/chreatures</a></td>
+              </tr>
+              <tr data-filter-item data-category="zkml formal">
+                <td><strong><code>dclutch</code> &amp; <code>dragons-clutch</code></strong></td>
+                <td>Rust (8 Solana SBF programs, 1.17M LOC) · Lean 4 (256 files, 64.2K LOC, `0 sorry`) · 6,864 + 11,176 commits</td>
+                <td>Partition-of-unity B-spline function-market protocol with complete-set integer collateral (`Hoard` solvency with zero liquidations or margin debt), checked KKT LP duality, Base-2 Q62 LMSR pricing (not Bregman projection), and `qedsvm` SBF ELF lifting.</td>
+                <td><a href="https://github.com/emberian/dragons-clutch">github.com/emberian/dragons-clutch</a> · <code>~/dev/dclutch</code></td>
+              </tr>
+              <tr data-filter-item data-category="formal zkml">
+                <td><strong><code>sol-misc</code> (`passwap`) &amp; <code>joshi</code> / <code>joshibot</code></strong></td>
+                <td>Rust · Verus (`P1..P17`) · TypeScript · Mina / Kimchi / Pickles</td>
+                <td>Verus-verified Solana passive-liquidity swap invariants (`sol-misc/passwap` `P1..P17`), `joshibot` auction/market automation, and the read-only `joshi` market observatory (*&quot;No signer, by design&quot;*).</td>
+                <td><a href="https://github.com/emberian/sol-misc">github.com/emberian/sol-misc</a> · <code>~/dev/{joshi,joshibot}</code></td>
+              </tr>
+              <tr data-filter-item data-category="formal swarm">
+                <td><strong><code>abcdeez</code>, <code>Spw</code> &amp; <code>verekos</code></strong></td>
+                <td>Rust · Swift · Lean 4 (~190 `verekos` theorems) · TypeScript</td>
+                <td>Graph-Coded Mental Models via Bayesian EIG + IRT over 4 sequence operations (`abcdeez`, with `factshift` embedded — explicitly not spaced repetition), `Spw` workspace grammar, and `verekos` ontology-to-grain compiler (~190 Lean 4 theorems; upstream `EKOS` fork kept distinct).</td>
+                <td><a href="https://github.com/emberian/abcdeez">github.com/emberian/abcdeez</a> · <a href="https://github.com/emberian/verekos">verekos</a></td>
+              </tr>
+              <tr data-filter-item data-category="silicon formal">
+                <td><strong><code>absass</code>, <code>intmat2</code> &amp; <code>graphplay</code></strong></td>
+                <td>SpinalHDL / MyHDL · Rust / WGSL GPU · Python / Lean 4</td>
+                <td>Custom *Absolute Ass* RISC ISA with 2 HDL cores on disk (`spinal_ass/`, `myass/`), `intmat2` 3D continuous-field living-materials GPU solver, and `graphplay` continuous-time quantum walk &amp; spectral graph explorer.</td>
+                <td><a href="https://github.com/emberian/absass">github.com/emberian/absass</a> · <a href="https://github.com/emberian/intmat2">intmat2</a> · <a href="https://github.com/emberian/graphplay">graphplay</a></td>
+              </tr>
+              <tr data-filter-item data-category="swarm">
+                <td><strong><code>cv</code> (`clustervision`)</strong></td>
+                <td>Rust (`v0.19.3`+ / `v0.20`, 222K+ LOC) · WASM (`cv-web`) · 2,830 linear `main` commits (`d95e2143`; 3,852 w/ Oct worktrees)</td>
+                <td>Cross-harness AI session indexer across 22 agent harnesses (`10,121` local sessions indexed): OpenSession 0.3 IR, `&gt;3,000×` live JSONL heap cut, SQLite `state.db`, Zstd-Seekable `packs/`, `cv blame` git attribution, `cv lanes --stranded`, and `cv distill` / `cv prune`.</td>
+                <td><a href="https://github.com/emberian/cv">github.com/emberian/cv</a></td>
+              </tr>
+              <tr data-filter-item data-category="swarm">
+                <td><strong><code>wesvet</code> &amp; <code>tokeman</code></strong></td>
+                <td>Python · Rust · Empirical Telemetry (156 agent successions)</td>
+                <td>*Veterans at the Front* (`wesvet`) 156-succession carry-recall science (`sharpen.py` 98.6% recall at `-63.1%` tokens; 22.3M park-wake token audit) and `tokeman` cross-vendor token/quota telemetry.</td>
+                <td><a href="https://github.com/emberian/wesvet">github.com/emberian/wesvet</a> · <a href="https://github.com/emberian/tokeman">tokeman</a></td>
+              </tr>
+              <tr data-filter-item data-category="swarm">
+                <td><strong><code>allgame</code> (`allgame-home`) &amp; <code>allgame-public</code></strong></td>
+                <td>Python (46K LOC) · Discord / Zulip Bridges · 4 Cache Tiers</td>
+                <td>Persistent resident-Claude harness (`MotherMythos` soul architecture, 52 tools consolidated into 18 grouped operations, 4 prompt-cache tiers, hot-reloadable self-editing tools, and episodic memory).</td>
+                <td><a href="https://github.com/emberian/allgame-home">github.com/emberian/allgame-home</a> · <a href="https://github.com/emberian/allgame-public">allgame-public</a></td>
+              </tr>
+              <tr data-filter-item data-category="silicon formal">
+                <td><strong><code>don</code>, <code>spindle</code> &amp; <code>automatafl</code></strong></td>
+                <td>Rust (753K LOC in `don`) · Lean 4 (441 theorems in `automatafl`) · i686 Rosetta 2 Oracle</td>
+                <td>`don` (*Descent of Nations*, 15-channel `DataWalk` + 18.72M zero-mismatch differential calls against the 2003 `i686` binary), `spindle` (`RIG` 6-DOF gyroscopic rotating-frame sports physics), and `automatafl` (zero-twin Lean 4 Hnefatafl rules &amp; STARK turn proofs).</td>
+                <td><a href="https://github.com/emberian/don">don</a> · <a href="https://github.com/emberian/spindle">spindle</a> · <a href="https://github.com/emberian/automatafl">automatafl</a></td>
+              </tr>
+              <tr data-filter-item data-category="formal">
+                <td><strong><code>stella</code>, <code>h</code> &amp; <code>o7vn</code> (`veri7vn`, archived)</strong></td>
+                <td>HOL4 (9 files in `stella`) · Isabelle/HOL (`veri7vn`) · Rust / Python (`h ghost`)</td>
+                <td>`stella` formal world/agent theories (9 HOL4 files: 2 `cheat`-free + 83 `cheat`s across 7 scaffolded files, 47.3K LOC Rust), `h` (`h ghost` 3 HF Hub interpretability arms), and archived `o7vn` (`veri7vn` Isabelle/MLton STEM &amp; relation readers; `Oracle7` severed from `obend` at `9396b68c`).</td>
+                <td><a href="https://github.com/emberian/stella">stella</a> · <a href="https://github.com/emberian/h">h</a> · <a href="https://github.com/emberian/veri7vn">veri7vn</a></td>
+              </tr>
+              <tr data-filter-item data-category="formal swarm">
+                <td><strong><code>plonky3-recursion</code></strong></td>
+                <td>Rust (Plonky3 fork) · Lean 4 (`TwoRegimeQueryBudget.lean`)</td>
+                <td>Adversarial red-team discovery and theorem-backed fix (`52e1fab`) of the recursive FRI `Challenger` Fiat–Shamir transcript / query-budget soundness bug.</td>
+                <td><a href="https://github.com/emberian/plonky3-recursion">github.com/emberian/plonky3-recursion</a></td>
+              </tr>
+              <tr data-filter-item data-category="swarm dregg">
+                <td><strong><code>redregg</code>, <code>dregg-assortia</code>, <code>dregg-posters</code> &amp; <code>dregg-site</code></strong></td>
+                <td>Markdown · JSON-LD · Typst (EN/ZH PDFs) · Zola HTML · Lean 4 (363 theorems in `assortia`)</td>
+                <td>Design archaeology &amp; `cxo` swarm ledgers (`redregg`), W3C JSON-LD theorem/repo knowledge graph (`dregg-assortia`), 65+ bilingual Typst/HTML/ASCII broadsides with `CLAIMS-*.md` ledgers (`dregg-posters`), and `www.dregg.net` (`dregg-site`).</td>
+                <td><a href="https://github.com/emberian/dregg-assortia">github.com/emberian/dregg-assortia</a> · <code>~/dev/redregg</code> · <code>~/src/dregg-posters</code></td>
+              </tr>
+              <tr data-filter-item data-category="formal swarm">
+                <td><strong><code>formal-organisms</code>, <code>negstab</code>, <code>acl2aiguide</code> &amp; <code>for-all-dev/forensics</code></strong></td>
+                <td>Lean 4 · ACL2 · Rust · Python</td>
+                <td>Evolutionary formal dynamics (`formal-organisms`), RL representation-collapse dynamics (`negstab`), 23 empirical ACL2 proof-engineering wound lessons (`acl2aiguide`), plus Quinn Dougherty&#x27;s upstream `for-all-dev/forensics` (`e5b80ca`) git-DAG &amp; proof-vacuity reference fork.</td>
+                <td><a href="https://github.com/emberian/formal-organisms">formal-organisms</a> · <a href="https://github.com/emberian/acl2aiguide">acl2aiguide</a> · <a href="https://github.com/for-all-dev/forensics">for-all-dev/forensics</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <hr style="margin:42px 0;border:0;border-top:2px solid var(--line);" />
+      <div class="doc-layout"><aside class="doc-toc" aria-label="Section table of contents"><div class="doc-toc-title">On This Tab (3 Sections)</div><ul><li class="toc-h3"><a href="#at-repos-deep-5-2-representative-primary-source-code-theorem-s-1">5.2 Representative Primary-Source Code &amp; Theorem Signatures from the Minor/Bridge Repos</a></li><li><a href="#at-repos-deep-6-complete-site-poster-atlas-dregg-site-dregg-po-2">6. Complete Site &amp; Poster Atlas (<code>dregg-site</code>, <code>dregg-posters</code>)</a></li><li class="toc-h3"><a href="#at-repos-deep-6-1-dregg-site-https-www-dregg-net-route-informa-3">6.1 <code>dregg-site</code> (<code>https://www.dregg.net</code>) — Route &amp; Information Architecture Atlas</a></li></ul></aside><div class="doc-prose"><div class="callout" style="margin-top:0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;"><div><div class="callout-title">Dossier 06 (§5) · Complete Master Atlas Table &amp; Verbatim Code / Theorem Signatures Across All Repositories</div><div>Working field notes &amp; source index below, with theorem anchors, code pointers, git history, and open questions.</div></div><div style="display:flex;gap:8px;"><a class="btn btn-primary" href="https://github.com/emberian/whatember/blob/main/sources/06-vision-origins-and-complete-project-atlas.md" target="_blank" rel="noopener">View on GitHub ↗</a><a class="btn btn-ghost" style="color:var(--ink);border-color:var(--line);" href="sources/06-vision-origins-and-complete-project-atlas.md" target="_blank">Raw Markdown ↗</a></div></div><div class="table-wrap"><table><thead><tr><th>#</th><th>Repository</th><th>Local Path</th><th>GitHub Remote / Live URL</th><th>Commits</th><th>Date Span (<code>First SHA</code> $\to$ <code>Last SHA</code>)</th><th>Primary Languages &amp; LOC (Tracked)</th><th>Mechanized Theorems (<code>Lean 4</code> / <code>ACL2</code> / <code>HOL4</code>)</th><th>1-Sentence Technical Description</th></tr></thead><tbody><tr><td>1</td><td><strong><code>breadstuffs</code></strong> (<code>dregg</code>)</td><td><span class="src-loc" title="breadstuffs"><code>/Users/ember/dev/breadstuffs</code></span></td><td><code>github.com/emberian/dregg</code></td><td><code>21,511+</code></td><td><code>2026-05-19</code> (<code>3d0d0bfaf</code>) $\to$ <code>2026-11-14</code> (<code>18b3abebf</code>)</td><td><code>2,815,187</code> Rust · <code>1,650,881</code> Lean · <code>501,268</code> MD · <code>100,109</code> TS</td><td><strong>54,619 Lean 4</strong> · <strong>21 HOL4</strong> (<code>24,245</code> <code>#assert_axioms</code>)</td><td>Foundational <em>Dragon&#x27;s Egg</em> monorepo (still actively pushed on <code>origin/main</code> through Nov 14, 2026: <code>Turn::is_coordination</code> <code>18b3abebf</code>) housing <code>pyana</code> capability tokens, the <code>Dregg2</code> Lean-as-executor kernel, Lean-emitted BabyBear STARK/FRI circuits, Pickles-in-Lean, and DrEX.</td></tr><tr><td>2</td><td><strong><code>minidregg</code></strong> (&quot;Mini&quot;)</td><td><a href="https://github.com/emberian/minidregg/blob/main/" target="_blank" rel="noopener" title="minidregg"><code>/Users/ember/dev/minidregg</code></a></td><td><code>github.com/emberian/minidregg</code></td><td><code>9,000+</code></td><td><code>2026-08-07</code> (<code>e6a32c4c3</code>) $\to$ <code>2026-11-14</code> (<code>c60818647</code>)</td><td><code>647,957</code> Lean · <code>338,437</code> Rust · <code>125,510</code> TXT · <code>96,508</code> MD · <code>60,763</code> Py</td><td><strong>20,102 Lean 4</strong> (<code>315</code> <code>minidregg-lanes</code> entries)</td><td>Clean-sheet Lean 4 + Rust rebuild (active through Nov 14, 2026 on <code>origin/main</code> <code>c60818647</code> &amp; <code>append-growth</code> <code>5e05cf4fc</code>) centered on Objective Bend (<code>Core4</code>), <code>Spween</code>, Zoe offer safety (<code>seat_offer_safe_forever</code>), <code>GenericSimplex</code>, and confined <code>Hermes</code> residents.</td></tr><tr><td>3</td><td><strong><code>nanodregg</code></strong> (&quot;Nano&quot;)</td><td><a href="https://github.com/emberian/nanodregg/blob/main/" target="_blank" rel="noopener" title="nanodregg"><code>/Users/ember/dev/nanodregg</code></a></td><td><code>github.com/emberian/nanodregg</code></td><td><code>773</code></td><td><code>2026-10-16</code> (<code>d2ea0a7</code>) $\to$ <code>2026-10-27</code> (<code>80c622a</code>)</td><td><code>161,355</code> Lean · <code>29,640</code> MD · <code>24,093</code> Rust · <code>9,042</code> Py · <code>418</code> C</td><td><strong>6,689 Lean 4</strong> (<code>6,703</code> in <code>SIZE.md</code>, <code>0</code> <code>sorry</code>, <code>0</code> <code>#guard</code>)</td><td>Twelve-law single-writer rebuild of <code>minidregg</code> from its spec where Lean decides every byte (<code>World.admit</code>, full RFC 8032 Ed25519 + cSHAKE256 in Lean, Objective Bend with CMTT contextual holes &amp; JTMS/ATMS repair), achieving a whole-tree <code>GREEN</code> standing verdict.</td></tr><tr><td>4</td><td><strong><code>redregg</code></strong></td><td><span class="src-loc" title="redregg"><code>/Users/ember/dev/redregg</code></span></td><td><code>github.com/emberian/redregg-notes</code></td><td><code>201</code></td><td><code>2026-10-03</code> (<code>44d1b505e</code>) $\to$ <code>2026-10-27</code> (<code>0665579b3</code>)</td><td><code>192,388</code> MD · <code>141,023</code> TXT · <code>92,766</code> Lean · <code>10,341</code> Rust · <code>6,899</code> Py</td><td><strong>3,769 Lean 4</strong> (in archived/work snapshots)</td><td>Research and design archaeology repository indexing 4,810 agent sessions and preserving the intent models (<code>WHY-OBJECTIVE-BEND</code>, <code>WHY-AGREEMENT</code>, <code>WHY-TRAFFIC-PRIVACY</code>), choicepoint replays, graded execution architecture, and <code>nanodregg</code> reorientation memos.</td></tr><tr><td>5</td><td><strong><code>DreggNet</code></strong></td><td><span class="src-loc" title="DreggNet"><code>/Users/ember/dev/DreggNet</code></span></td><td><code>github.com/emberian/DreggNet</code></td><td><code>520</code></td><td><code>2026-06-28</code> (<code>c84afc3</code>) $\to$ <code>2026-07-27</code> (<code>7f51591</code>)</td><td><code>102,564</code> Rust · <code>74,907</code> MD · <code>26,779</code> Lean · <code>12,809</code> C</td><td><strong>758 Lean 4</strong> · <strong>1,542 HOL4</strong></td><td>Formally verified post-quantum sovereign overlay network (&quot;the Orb&quot; / verified Tailscale coordinator) combining a HOL4/CakeML- and Lean-verified HTTP/dataplane reactor with ML-KEM-768 / ML-DSA-65 post-quantum enrollment and ACL compilation.</td></tr><tr><td>6</td><td><strong><code>DreggCloud</code></strong></td><td><span class="src-loc" title="DreggCloud"><code>/Users/ember/dev/DreggCloud</code></span></td><td>Local firmament (<code>~/dev/DreggCloud</code>)</td><td><code>88</code></td><td><code>2026-07-10</code> (<code>ed91fff</code>) $\to$ <code>2026-07-12</code> (<code>e9ff17a</code>)</td><td><code>87,364</code> Rust · <code>7,909</code> MD · <code>5,969</code> JS · <code>2,239</code> Py</td><td><code>0</code> (Rust host firmament)</td><td>Self-hosted verifiable agent cloud firmament mounting prepaid service custody (<code>House</code> schema 16), confined grain execution, and receipt-metered compute orchestration.</td></tr><tr><td>7</td><td><strong><code>dregg-serve-spec</code></strong></td><td><span class="src-loc" title="dregg-serve-spec"><code>/Users/ember/dev/dregg-serve-spec</code></span></td><td>Local shared spec (<code>~/dev/dregg-serve-spec</code>)</td><td><code>2</code></td><td><code>2026-07-17</code> (<code>cf7b944</code>) $\to$ <code>2026-07-17</code> (<code>12c9f31</code>)</td><td><code>274</code> Lean (<code>ServeSpec.lean</code>, <code>lakefile.lean</code>)</td><td><strong>7 Lean 4</strong></td><td>Standalone Lean 4 wire-semantics package (<code>ServeSpec.Response</code>, <code>serialize</code>, <code>Stage</code>, <code>runPipeline</code>, <code>SecurityHeadersDeployed</code>) shared between the verified translator and verified dataplane trees to eliminate prose mirror pins.</td></tr><tr><td>8</td><td><strong><code>dregg-gnark-wrap</code></strong></td><td><span class="src-loc" title="dregg-gnark-wrap"><code>/Users/ember/dev/dregg-gnark-wrap</code></span></td><td>Local EVM-bridge scaffold (<code>~/dev/dregg-gnark-wrap</code>)</td><td><code>1</code></td><td><code>2026-06-15</code> (<code>1a0d990</code>) $\to$ <code>2026-06-15</code> (<code>1a0d990</code>)</td><td><code>1,611</code> Go · <code>260</code> MD (<code>Groth16Verifier.sol</code> 27 KB)</td><td><code>0</code> (R1CS circuit: <code>243</code> constraints/Poseidon2)</td><td>Go/<code>gnark</code> outer-STARK verifier circuit (<code>Poseidon2-BN254</code> width-3 native Merkle/transcript + lazy-reduced <code>BabyBear</code> extension arithmetic) wrapping Plonky3 BabyBear STARKs into a ~270k-gas EIP-197 BN254 Groth16 Solidity verifier.</td></tr><tr><td>9</td><td><strong><code>dregg-assortia</code></strong></td><td><a href="https://github.com/emberian/dregg-assortia/blob/main/" target="_blank" rel="noopener" title="dregg-assortia"><code>/Users/ember/dev/dregg-assortia</code></a></td><td><code>github.com/emberian/dregg-assortia</code></td><td><code>146</code></td><td><code>2026-09-17</code> (<code>90a6563</code>) $\to$ <code>2026-09-30</code> (<code>dc4975a</code>)</td><td><code>15,332</code> MD · <code>10,821</code> Lean · <code>7,864</code> TXT · <code>5,350</code> Rust · <code>4,998</code> JSON-LD</td><td><strong>363 Lean 4</strong></td><td>W3C JSON-LD semantic knowledge graph (<code>graph.jsonld</code>) and architecture hub (<code>MAP.md</code>, <code>CURRENT.md</code>, <code>NOW.md</code>, <code>ARCHITECTURE.md</code>) cross-indexing repositories, theorems, papers, and design decisions across the Dregg suite.</td></tr><tr><td>10</td><td><strong><code>dreggnet-engine</code></strong></td><td><span class="src-loc" title="dreggnet-engine"><code>/Users/ember/dev/dreggnet-engine</code></span></td><td>Local HOL4 seed (<code>~/dev/dreggnet-engine</code>)</td><td><code>1</code></td><td><code>2026-06-30</code> (<code>1885ae3</code>) $\to$ <code>2026-06-30</code> (<code>1885ae3</code>)</td><td><code>139</code> HOL4 SML (<code>model/dreggnetArenaScript.sml</code>)</td><td><strong>4 HOL4</strong> (<code>wf_parsed_values_total</code>)</td><td>Clean-room HOL4 formalization (<code>dreggnetArenaTheory</code>) of the zero-copy arena + tagged-offset sidecar HTTP request representation across H1/HPACK/QPACK, proving total bounds-safety (<code>wf_parsed_values_total</code>).</td></tr><tr><td>11</td><td><strong><code>zkml-research</code></strong></td><td><a href="https://github.com/emberian/zkml-research/blob/dev/" target="_blank" rel="noopener" title="zkml-research"><code>/Users/ember/dev/zkml-research</code></a></td><td><code>github.com/emberian/zkml-research</code> (<code>dev</code>)</td><td><code>480+</code></td><td><code>2026-08-12</code> (<code>6df8cbf</code>) $\to$ <code>2026-11-11</code> (<code>b950c991</code>)</td><td><code>137,911</code> Rust · <code>137,761</code> MD · <code>133,773</code> Py · <code>140K+</code> Lean (<code>162</code> <code>Selvage</code> files)</td><td><strong>3,442+ Lean 4</strong></td><td>Verifiable ML &amp; encrypted-learning suite proving exact OCP <code>MXFP4</code> block-32 arithmetization, 0.72% MoE router binding, <code>Selvage</code> commit-then-audit (<code>AuthMapCommitment.lean</code> <code>7b3468acf</code>), and $p_{61} = 2^{61}-2^{54}+1$ vFHE (<code>CyclotomicInertia.lean</code>).</td></tr><tr><td>12</td><td><strong><code>degg-research</code></strong></td><td><a href="https://github.com/emberian/degg-research/blob/main/" target="_blank" rel="noopener" title="degg-research"><code>/Users/ember/dev/degg-research</code></a></td><td><code>github.com/emberian/degg-research</code></td><td><code>113</code></td><td><code>2026-08-18</code> (<code>7c31c45</code>) $\to$ <code>2026-11-10</code> (<code>8af679e</code>)</td><td><code>33,278</code> Rust · <code>20,545</code> MD · <code>10,372</code> TXT · <code>Lean 4</code> (<code>Ariadne</code>)</td><td><strong>Lean 4 Ariadne</strong> + Rust/Typst</td><td>&quot;Dark Egg&quot; research repository developing the Dark Relation IR (<code>degg-cbe/v1</code>), Ariadne Lean 4 continuity proofs, <code>mma-accumulator-probe</code>, and CFTC/SEC regulatory filings (<code>CFTC-2026-1717</code>).</td></tr><tr><td>13</td><td><strong><code>dclutch</code></strong></td><td><span class="src-loc" title="dclutch"><code>/Users/ember/dev/dclutch</code></span></td><td>Local/branch twin of Dragon&#x27;s Clutch (<code>~/dev/dclutch</code>)</td><td><code>6,831</code></td><td><code>2026-08-24</code> (<code>eff4e9126</code>) $\to$ <code>2026-09-09</code> (<code>6967e79cb</code>)</td><td><code>1,174,796</code> Rust · <code>185,029</code> MD · <code>104,593</code> TS · <code>76,580</code> Lean · <code>58,520</code> Py</td><td><strong>2,694 Lean 4</strong></td><td>Gen-2 <em>Dragon&#x27;s Clutch</em> 8-program Solana SBF suite (degree 0–3 B-spline complete-set integer collateral, checked KKT LP duality, Base-2 Q62 LMSR — zero float Bregman projection — deployed through Cohort 17 on devnet).</td></tr><tr><td>14</td><td><strong><code>dragons-clutch</code></strong></td><td><a href="https://github.com/emberian/dragons-clutch/blob/main/" target="_blank" rel="noopener" title="dragons-clutch"><code>/Users/ember/dev/dragons-clutch</code></a></td><td><code>github.com/emberian/dragons-clutch</code> (<code>main</code> <code>2,424</code> / <code>--all</code> <code>11,176</code>)</td><td><code>4,878</code></td><td><code>2026-08-18</code> (<code>71491141a</code>) $\to$ <code>2026-09-01</code> (<code>8a3e72341</code>)</td><td><code>1,432,586</code> Rust · <code>165,454</code> MD · <code>87,723</code> TS · <code>84,754</code> Py · <code>61,130</code> Lean</td><td><strong>1,966 Lean 4</strong></td><td>Founding repository of <em>Dragon&#x27;s Clutch</em>, proving that a partition-of-unity B-spline collateral <code>Hoard</code> covers maximum payout across all reachable states with zero liquidations, zero margin debt, and exact integer conservation.</td></tr><tr><td>15</td><td><strong><code>fn</code></strong></td><td><a href="https://github.com/emberian/fn/blob/dev/" target="_blank" rel="noopener" title="fn"><code>/Users/ember/dev/fn</code></a></td><td><code>github.com/emberian/fn</code> (<code>dev</code>)</td><td><code>18,800+</code></td><td><code>2026-09-18</code> (<code>0ce45c82d</code>) $\to$ <code>2026-11-13</code> (<code>9849fcebe</code>)</td><td><code>91.5K</code> ACL2 (<code>203</code> <code>fn2</code> books; <code>652K</code> in <code>quarry/fn1</code>) · <code>432K</code> Lean 4 (<code>lean-meta</code>)</td><td><strong>ACL2 + Lean 4 <code>Fn2</code></strong> (<code>:owed</code> audit <code>9849fcebe</code>)</td><td>Verified NNTP + BPv7 DTN &amp; versioned-store node (<code>fn.fg-goose.online</code> on <code>fn1</code> 6.6.0; <code>fn2</code> promoted to repo root on Nov 1 <code>49787612f</code>, 32 tests green, pilot proofs audited <code>:owed</code> on Nov 13).</td></tr><tr><td>16</td><td><strong><code>leanuweave</code></strong></td><td><a href="https://github.com/emberian/lean-uwueave/blob/dev/" target="_blank" rel="noopener" title="leanuweave"><code>/Users/ember/dev/leanuweave</code></a></td><td><code>github.com/emberian/lean-uwueave</code> (<code>dev</code>)</td><td><code>166</code></td><td><code>2026-08-10</code> (<code>aa7b93a</code>) $\to$ <code>2026-08-14</code> (<code>f145066</code>)</td><td><code>119,181</code> Lean (<code>205</code> files) · <code>28,939</code> Rust · <code>15,204</code> MD · <code>6,943</code> Py</td><td><strong>4,603 Lean 4</strong></td><td>Mathlib-free Lean 4 formalization of join-semilattice document weaving (<code>Ancestral.clash_dichotomy</code> over Bailis <code>IConfluent</code>, <code>segmented_iff_properColoring</code> seam coloring, 6-cell <code>Preo</code> evidence, and 5-currency Pareto schedule synthesis) paired with Rust projection.</td></tr><tr><td>17</td><td><strong><code>verifereum</code></strong></td><td><a href="https://github.com/verifereum/verifereum/blob/main/" target="_blank" rel="noopener" title="verifereum"><code>/Users/ember/dev/verifereum</code></a></td><td><code>github.com/verifereum/verifereum</code> (with Dregg proofs)</td><td><code>3</code> (on fork)</td><td><code>2026-07-15</code> (<code>8107a32</code>) $\to$ <code>2026-07-25</code> (<code>bf8294d</code>)</td><td><code>5,805</code> tracked files (HOL4 EVM separation logic)</td><td><strong>2,720 HOL4</strong> (<code>SPEC_withdraw_nullifier_used_reverts</code>)</td><td>HOL4 EVM verification suite extended with axiom-free, door-scoped separation-logic bytecode proofs (<code>dreggVaultPathsScript.sml</code> from <code>0xd56</code>, <code>dreggBindPathsScript.sml</code> from <code>0x301</code>) over real <code>forge</code>-compiled runtime bytecode.</td></tr><tr><td>18</td><td><strong><code>delvetalk</code></strong> / <strong><code>delvetalk2</code></strong></td><td><span class="src-loc" title="delvetalk2"><code>/Users/ember/dev/delvetalk2</code></span></td><td><code>github.com/emberian/delvetalk</code></td><td><code>2,583</code> (<code>v2</code>)</td><td><code>2026-10-08</code> (<code>adda16ec</code>) $\to$ <code>2026-10-15</code> (<code>fb2179968</code>)</td><td>Lean 4 (<code>Core4</code> + <code>Spween</code>) · Rust · Python · ATProto</td><td><strong>450+ Lean 4</strong></td><td>Programmable social object town (<code>delve.town</code>, <strong>not</strong> a Smalltalk-80 VM) where <strong>Objective Bend</strong> defines prototype behavior (<code>fix</code>/<code>mix</code>), <strong>Spween</strong> defines scenes, and <strong>Lean 4</strong> admits state changes under each object&#x27;s <code>law</code>/<code>rule</code>/<code>want</code>.</td></tr><tr><td>19</td><td><strong><code>cv</code></strong> (<code>clustervision</code>)</td><td><a href="https://github.com/emberian/cv/blob/main/" target="_blank" rel="noopener" title="cv"><code>/Users/ember/dev/cv</code></a></td><td><code>github.com/emberian/cv</code></td><td><code>2,830</code></td><td><code>2026-05-29</code> (<code>17bb708a</code>) $\to$ <code>2026-11-14</code> (<code>d95e2143</code>)</td><td><code>~102K</code> product Rust (<code>222K</code> total) · MD · Py · WASM (<code>cv-web</code>)</td><td><code>0</code> (Rust OpenSession 0.3 IR engine)</td><td>Cross-harness agent session indexer across <strong>22 harnesses</strong>, demand-driven $O(1)$-heap JSONL codec, byte-surgical pruner (<code>cv prune</code>), deterministic distiller (<code>cv distill</code>), Zstd-Seekable <code>packs/</code> + <code>state.db</code>, <code>cv blame</code>, and <code>cv lanes --stranded</code>.</td></tr><tr><td>20</td><td><strong><code>allgame</code></strong></td><td><a href="https://github.com/emberian/allgame-home/blob/dev/" target="_blank" rel="noopener" title="allgame"><code>/Users/ember/dev/allgame</code></a></td><td><code>github.com/emberian/allgame-home</code> (<code>dev</code>)</td><td><code>227</code></td><td><code>2026-03-02</code> (<code>2bfea31</code>) $\to$ <code>2026-10-28</code> (<code>d5f236b</code>)</td><td><code>46,275</code> Py · <code>392</code> MD</td><td><code>0</code> (Python + channel MCP residents)</td><td>Persistent Tulip/Zulip resident-mind suite (<code>claude_resident</code>, <code>Yuè月</code>, <code>Kestrel</code>, and <code>MotherMythos</code> channel MCP, with <code>52</code> tools / <code>18</code> grouped ops and <code>4</code> cache tiers <code>T1</code>–<code>T4</code>; <code>konishi</code> is a lore protocol, not the harness).</td></tr><tr><td>21</td><td><strong><code>automatafl</code></strong></td><td><a href="https://github.com/emberian/automatafl/blob/rust/" target="_blank" rel="noopener" title="automatafl"><code>/Users/ember/dev/automatafl</code></a></td><td><code>github.com/emberian/automatafl</code></td><td><code>62</code></td><td><code>2015-09-09</code> (<code>ba8d3d9</code>) $\to$ <code>2026-11-02</code> (<code>c6652a5</code>)</td><td><code>33,684</code> Rust · <code>9,301</code> Lean · <code>3,983</code> C/H · <code>2,640</code> Py</td><td><strong>441 Lean 4</strong></td><td>Decade-spanning (<code>2015–2026</code>) Hnefatafl (Tafl) board-game engine and Lean 4 formalization proving clean-play and conflict-resolution rules at $n = 11$ with Lichess-style telemetry and STARK turn verification.</td></tr><tr><td>22</td><td><strong><code>don</code></strong> (<em>Descent of Nations</em>)</td><td><a href="https://github.com/emberian/don/blob/dev/" target="_blank" rel="noopener" title="don"><code>/Users/ember/dev/don</code></a></td><td><code>github.com/emberian/don</code></td><td><code>1,003</code></td><td><code>2026-08-08</code> (<code>e1c7679c</code>) $\to$ <code>2026-10-04</code> (<code>f219bd03</code>)</td><td><code>753,376</code> Rust · <code>99,231</code> MD · <code>64,966</code> Py · <code>11,129</code> JS · <code>6,571</code> C</td><td><code>0</code> (<code>18,722,565</code> binary-oracle differential trials, <code>0</code> mismatches)</td><td>Clean-room Rust reimplementation of the 2003 lockstep RTS <em>Rise of Nations</em>, verified against the original Windows binary across 18.72M differential trials as a foundation for ZK-provable lockstep turn digests.</td></tr><tr><td>23</td><td><strong><code>gowexp</code></strong></td><td><a href="https://github.com/emberian/gowith-mechinterp/blob/main/" target="_blank" rel="noopener" title="gowexp"><code>/Users/ember/dev/gowexp</code></a></td><td><code>github.com/emberian/gowith-mechinterp</code></td><td><code>20</code></td><td><code>2026-06-24</code> (<code>ff2a119</code>) $\to$ <code>2026-06-24</code> (<code>be81471</code>)</td><td><code>6,157</code> Py · <code>4,205</code> TXT · <code>869</code> MD · <code>186</code> HTML</td><td><code>0</code> (13-model SAE mech-interp sweep)</td><td>Reproducible 13-model mechanistic interpretability study using Gemma Scope Sparse Autoencoders (SAEs) to test whether the <code>Gowith</code> relational-process conlang alters internal feature trajectories vs. surface rhythm controls.</td></tr><tr><td>24</td><td><strong><code>negneg</code></strong></td><td><a href="https://github.com/emberian/negneg/blob/dev/" target="_blank" rel="noopener" title="negneg"><code>/Users/ember/dev/negneg</code></a></td><td><code>github.com/emberian/negneg</code></td><td><code>47</code></td><td><code>2026-05-17</code> (<code>dad4576</code>) $\to$ <code>2026-05-21</code> (<code>c759e39</code>)</td><td><code>16,745</code> Py · <code>9,913</code> MD · <code>437</code> HTML</td><td><code>0</code> (PyTorch training/retention study)</td><td>Empirical study of belief implantation, double-negation (<code>¬¬P</code>), and memory retention dynamics in <code>HRM-Text</code> and small language models, demonstrating transient implantation decay by step 6,000.</td></tr><tr><td>25</td><td><strong><code>comp-theo</code></strong></td><td><a href="https://github.com/emberian/comp-theo/blob/main/" target="_blank" rel="noopener" title="comp-theo"><code>/Users/ember/dev/comp-theo</code></a></td><td><code>github.com/emberian/comp-theo</code></td><td><code>13</code></td><td><code>2026-05-18</code> (<code>faf3fe2</code>) $\to$ <code>2026-05-19</code> (<code>947025b</code>)</td><td><code>51,575</code> MD · <code>8,471</code> HTML · <code>4,180</code> Py · <code>396</code> Rust</td><td><code>0</code> (Toy-model dynamics + <code>REVIEW.md</code>)</td><td>Exploratory computational-theology and small-model attractor dynamics repository, capped by a self-critical audit (<code>REVIEW.md</code>) documenting where toy-model metrics undercut headline claims.</td></tr><tr><td>26</td><td><strong><code>dregg-site</code></strong></td><td><span class="src-loc" title="dregg-site"><code>/Users/ember/dev/dregg-site</code></span></td><td>Live: <code>https://www.dregg.net</code> (<code>dregg-anchor</code>)</td><td><code>27</code></td><td><code>2026-07-14</code> (<code>bb79c8d</code>) $\to$ <code>2026-10-07</code> (<code>619e64f</code>)</td><td><code>6,639</code> HTML · <code>902</code> MD · <code>473</code> JS · <code>163</code> Py</td><td><code>0</code> (Zola static site)</td><td>Source repository for <code>www.dregg.net</code>, presenting Dregg as a <em>proof-native semantic computer</em> in the register of an illustrated technical monograph (<code>Gloock</code> / <code>Newsreader</code> / <code>League Spartan</code> / <code>JetBrains Mono</code>).</td></tr><tr><td>27</td><td><strong><code>dregg-posters</code></strong></td><td><span class="src-loc" title="dregg-posters"><code>/Users/ember/src/dregg-posters</code></span></td><td><code>~/src/dregg-posters</code> (<code>@DreggNet</code> / <code>dregg.net</code>)</td><td><code>40</code></td><td><code>2026-06-30</code> (<code>81c2d48</code>) $\to$ <code>2026-09-03</code> (<code>c2f0bd1</code>)</td><td><code>1,775</code> TXT (29 ASCII posters) · <code>18</code> dated Typst/HTML sets · <code>1,399</code> MD</td><td><code>0</code> (Backed by <code>CLAIMS-*.md</code> ledgers)</td><td>Dedicated home for all Dregg / DreggNet bilingual (<code>en</code> + <code>zh</code>) Typst broadsides, 88-column ASCII triptychs, and <code>CLAIMS-&lt;date&gt;.md</code> adversarial verification ledgers.</td></tr></tbody></table></div><hr/><h3 id="at-repos-deep-5-2-representative-primary-source-code-theorem-s-1">5.2 Representative Primary-Source Code &amp; Theorem Signatures from the Minor/Bridge Repos</h3><p>While Dossiers 01–05 cover the deep internals of <code>breadstuffs</code>, <code>minidregg</code>, <code>nanodregg</code>, <code>DreggNet</code>, <code>zkml-research</code>, <code>dclutch</code>/<code>dragons-clutch</code>, and <code>fn</code>, here are the exact primary-source theorem and type signatures for the bridge and verification repositories in the Master Atlas:</p><ol><li><strong><code>/Users/ember/dev/dregg-serve-spec/ServeSpec.lean</code> (<span class="src-loc" title="dregg-serve-spec/ServeSpec.lean#L48-L166">lines 48–166</span>, <span class="src-loc" title="dregg-serve-spec/ServeSpec.lean#L223-L253">#L223-L253</span>)</strong>:</li></ol><div class="code-block-wrap"><div class="code-header"><span>lean</span><button class="code-copy-btn" type="button">Copy</button></div><pre><code>   structure Response where
+     status  : Nat
+     reason  : Bytes
+     headers : List (Bytes × Bytes)
+     body    : Bytes
+   deriving Repr, DecidableEq
+
+   def serialize (r : Response) : Bytes := serializeWire (build r)
+
+   theorem serialize_content_length (r : Response) :
+       (build r).contentLength = r.body.length := rfl
+
+   def runPipeline : List Stage → (Ctx → Response) → Ctx → Response
+     | [],       handler, c =&gt; handler c
+     | st :: rest, handler, c =&gt;
+       match st.onRequest c with
+       | .respond r   =&gt; runResp rest c r
+       | .continue c&#x27; =&gt; st.onResp c&#x27; (runPipeline rest handler c&#x27;)
+
+   theorem xfo_deployed :
+       (SecurityHeaders.xfoName, SecurityHeaders.xfoVal) ∈ headers := by
+     simp [headers]
+
+   theorem nosniff_deployed :
+       (SecurityHeaders.noSniffName, SecurityHeaders.noSniffVal) ∈ headers := by
+     simp [headers]</code></pre></div><ol><li><strong><code>/Users/ember/dev/dreggnet-engine/model/dreggnetArenaScript.sml</code> (<span class="src-loc" title="dreggnet-engine/model/dreggnetArenaScript.sml#L36-L137">lines 36–137</span>)</strong>:</li></ol><div class="code-block-wrap"><div class="code-header"><span>sml</span><button class="code-copy-btn" type="button">Copy</button></div><pre><code>   Datatype:
+     hname = WellKnown num
+           | Custom num num            (* (offset, length) into the region *)
+   End
+
+   Datatype:
+     hentry = &lt;| hname : hname ; voff : num ; vlen : num |&gt;
+   End
+
+   Definition SIDECAR_BASE_def:
+     SIDECAR_BASE = 2n ** 31
+   End
+
+   Datatype:
+     parsed = &lt;| arena : num list ; sidecar : num list ; entries : hentry list |&gt;
+   End
+
+   Theorem resolve_length:
+     !p off len. inbounds p off len ==&gt; LENGTH (resolve p off len) = len
+   Proof
+     rw[resolve_def, inbounds_def] &gt;&gt; irule take_drop_len &gt;&gt; simp[]
+   QED
+
+   Theorem wf_parsed_values_total:
+     !p. wf_parsed p ==&gt;
+         EVERY (\e. LENGTH (resolve p e.voff e.vlen) = e.vlen) p.entries
+   Proof
+     rw[wf_parsed_def, EVERY_MEM] &gt;&gt; metis_tac[wf_entry_value_length]
+   QED</code></pre></div><ol><li><strong><code>/Users/ember/dev/verifereum/examples/dreggVaultPathsScript.sml</code> (<a href="https://github.com/verifereum/verifereum/blob/main/examples/dreggVaultPathsScript.sml#L213-L237" target="_blank" rel="noopener" title="verifereum/examples/dreggVaultPathsScript.sml#L213-L237">lines 213–237</a>)</strong>:</li></ol><div class="code-block-wrap"><div class="code-header"><span>sml</span><button class="code-copy-btn" type="button">Copy</button></div><pre><code>   Theorem SPEC_null_blk_used_revert   = GEN_ALL (pick 3414 (SOME 2187));
+   Theorem SPEC_null_blk_fresh_pass    = GEN_ALL (pick 3414 (SOME 3465));
+   Theorem SPEC_null_blk_revert_inner  = GEN_ALL (List.nth(p2187,0));
+   Theorem SPEC_null_blk_revert_outer  = GEN_ALL (List.nth(p2187,1));
+
+   Theorem SPEC_withdraw_nullifier_used_reverts =
+     GEN_ALL (DISCH_ALL (SPEC_COMPOSE_RULE
+       [U nullifier_used_setup, U revert_outer]));</code></pre></div><hr/><h2 id="at-repos-deep-6-complete-site-poster-atlas-dregg-site-dregg-po-2">6. Complete Site &amp; Poster Atlas (<code>dregg-site</code>, <code>dregg-posters</code>)</h2><h3 id="at-repos-deep-6-1-dregg-site-https-www-dregg-net-route-informa-3">6.1 <code>dregg-site</code> (<code>https://www.dregg.net</code>) — Route &amp; Information Architecture Atlas</h3></div></div>
+    </section>
+    <section id="tab-microsites" class="tab-panel" role="tabpanel"><div class="doc-prose"><div class="callout" style="margin-top:0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;"><div><div class="callout-title">Dossier 06 (§6.1) · Complete `dregg-site` (`dregg.net`) Route &amp; Information Architecture Atlas</div><div>Working field notes &amp; source index below, with theorem anchors, code pointers, git history, and open questions.</div></div><div style="display:flex;gap:8px;"><a class="btn btn-primary" href="https://github.com/emberian/whatember/blob/main/sources/06-vision-origins-and-complete-project-atlas.md" target="_blank" rel="noopener">View on GitHub ↗</a><a class="btn btn-ghost" style="color:var(--ink);border-color:var(--line);" href="sources/06-vision-origins-and-complete-project-atlas.md" target="_blank">Raw Markdown ↗</a></div></div><p>Served by Caddy on <code>dregg-anchor</code> (<code>/var/www/dregg-net</code>) from branch <code>codex-redesign</code> (<span class="src-loc" title="dregg-site/DEPLOY.md#L1-L37"><code>dregg-site/DEPLOY.md</code></span>), <code>www.dregg.net</code> is structured around 12 primary routes documented in <span class="src-loc" title="dregg-site/DESIGN-NOTES.md#L99-L120"><code>dregg-site/DESIGN-NOTES.md</code></span>:</p><div class="table-wrap"><table><thead><tr><th>Route</th><th>Title / Role in the Monograph</th><th>Core Thesis / Subject</th></tr></thead><tbody><tr><td><code>/</code></td><td><strong>The Whole Egg</strong></td><td>Thesis of the proof-native semantic computer, semantic inversion, behavioral cells, the common receipt, and Dragon&#x27;s Egg as kernel + world + inhabitant + game.</td></tr><tr><td><code>/why/</code></td><td><strong>Why Proof-Native</strong></td><td>Proof vs. audit, native meanings, cells defined by admissible refutations, constructive knowledge, certificates, and the digital-minds question.</td></tr><tr><td><code>/receipt/</code></td><td><strong>The Receipt</strong></td><td>Program identity, state linkage, selective revelation, recursive composition, and manufactured common knowledge.</td></tr><tr><td><code>/contents/</code></td><td><strong>Complete Magazine Index</strong></td><td>Full table of contents and literal four-status key (<code>relation proved</code>, <code>proof runtime works</code>, <code>cell/enactment integrated</code>, <code>product surface mounted</code>).</td></tr><tr><td><code>/worlds/</code></td><td><strong>Inhabited Worlds Hub</strong></td><td>DEOS, Delve, games (<code>Automatafl</code>, <code>The Descent</code>, <code>Path of Angels</code>), confined agents, and collective world organs.</td></tr><tr><td><code>/operations/</code></td><td><strong>Distributed Operations Repertoire</strong></td><td>Election, privacy/hiding, randomness, allocation, agreement, authority, and economics as distinct proof families.</td></tr><tr><td><code>/network/</code> &amp; <code>/interchain/</code></td><td><strong>Finality &amp; Foreign Chains</strong></td><td>Whole-history evidence, STARK-ified light clients (4 foreign chains), settlement artifacts, and fail-closed message boundaries.</td></tr><tr><td><code>/build/</code></td><td><strong>Lean-First Authoring Path</strong></td><td>Authoring predicates, derivations, graph rewriting, custom proof leaves, and witness-producing accelerators.</td></tr><tr><td><code>/markets/</code></td><td><strong>Fair Markets Hub</strong></td><td>Intent hub for proof-cleared markets (<code>/drex/</code> batch-clearing exchange and <code>/launchpad/</code> fair project launches).</td></tr><tr><td><code>/laboratory/</code></td><td><strong>Active Status Ledger</strong></td><td>Live honesty ledger pairing every proved relation with its cryptographic floor, formal residual, and mounting status.</td></tr><tr><td><code>/coin/</code></td><td><strong><code>$DREGG</code> (Briefly)</strong></td><td>Three dry statements (<code>CA: XkeTXo1125vz5H9svJpGiw4JvLbN8VmMu9cmMvspump</code>); <em>&quot;the token is not the architecture.&quot;</em></td></tr><tr><td><code>/blog/</code></td><td><strong>Notes from the Workshop</strong></td><td>Technical dispatches and architectural essays.</td></tr></tbody></table></div><hr/></div></section>
+    <section id="tab-posters" class="tab-panel" role="tabpanel"><div class="doc-layout"><aside class="doc-toc" aria-label="Section table of contents"><div class="doc-toc-title">On This Tab (1 Sections)</div><ul><li class="toc-h3"><a href="#at-posters-deep-6-2-dregg-posters-users-ember-src-dregg-posters--1">6.2 <code>dregg-posters</code> (<code>/Users/ember/src/dregg-posters</code>) — Complete Poster &amp; Broadside Atlas</a></li></ul></aside><div class="doc-prose"><div class="callout" style="margin-top:0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;"><div><div class="callout-title">Dossier 06 (§6.2) · Complete `dregg-posters` Archive: Bilingual Typst Suites, HTML Broadsides &amp; All 49 ASCII Posters</div><div>Working field notes &amp; source index below, with theorem anchors, code pointers, git history, and open questions.</div></div><div style="display:flex;gap:8px;"><a class="btn btn-primary" href="https://github.com/emberian/whatember/blob/main/sources/06-vision-origins-and-complete-project-atlas.md" target="_blank" rel="noopener">View on GitHub ↗</a><a class="btn btn-ghost" style="color:var(--ink);border-color:var(--line);" href="sources/06-vision-origins-and-complete-project-atlas.md" target="_blank">Raw Markdown ↗</a></div></div><h3 id="at-posters-deep-6-2-dregg-posters-users-ember-src-dregg-posters--1">6.2 <code>dregg-posters</code> (<code>/Users/ember/src/dregg-posters</code>) — Complete Poster &amp; Broadside Atlas</h3><p>Stored in <span class="src-loc" title="dregg-posters/README.md#L1-L12"><code>/Users/ember/src/dregg-posters</code></span>, the poster corpus comprises <strong>29 standalone 88-column ASCII posters</strong> (<code>*.txt</code>) and <strong>18 dated Typst / HTML visual broadside sets</strong> (<code>2026-07-17</code> through <code>2026-10-07</code>), governed by adversarial <code>CLAIMS-&lt;date&gt;.md</code> verification ledgers:</p><h4 id="at-posters-deep-a-standalone-ascii-broadsides-txt-june-july-2026-2">A. Standalone ASCII Broadsides (<code>*.txt</code>, June–July 2026)</h4><ul><li><strong>Foundational &amp; Triptych Series</strong>:</li><li><code>dregg-revealed.txt</code>, <code>triptych-i-the-egg.txt</code>, <code>triptych-ii-the-dragon.txt</code>, <code>triptych-iii-the-realm.txt</code>, <code>one-cell.txt</code>, <code>the-fold.txt</code>, <code>the-turn-is-a-theorem.txt</code>, <code>the-narrow-waist.txt</code>, <code>the-proof-carries.txt</code>.</li><li><strong>Orb / <code>DreggNet</code> Series</strong>:</li><li><code>why-dragons-orb.txt</code>, <code>one-night-the-orb.txt</code>, <code>orb-motion-i-ingress.txt</code>, <code>orb-motion-ii-machine.txt</code>, <code>orb-motion-iii-egress.txt</code>, <code>orb-certified.txt</code>, <code>the-orb-answers.txt</code>, <code>proven-i-handshake-with-the-world.txt</code>, <code>proven-ii-one-spec-many-orbs.txt</code>, <code>proven-iii-down-to-the-metal.txt</code>, <code>the-verified-tailnet.txt</code>, <code>nobody-proved-the-internet.txt</code>, <code>post-quantum-quorum.txt</code>, <code>privacy-sovereign.txt</code>.</li><li><strong>Verification Discipline &amp; Honesty Series</strong>:</li><li><code>eli5-formal-verification.txt</code>, <code>refinement-is-not-security.txt</code>, <code>proven-floor.txt</code>, <code>prove-the-floor-false.txt</code>, <code>the-last-axiom.txt</code>, <code>the-honest-cut.txt</code> (paired with <code>the-honest-cut-CLAIMS.md</code>), <code>the-seams.txt</code>, <code>the-vk-flip.txt</code>, <code>datacake-down-to-the-bytes.txt</code>, <code>proven-lighter.txt</code>.</li><li><strong>Language, Worlds, &amp; Swarm Infrastructure Series</strong>:</li><li><code>houyhnhnm.txt</code> (Objective Bend / Faré&#x27;s Houyhnhnm computing), <code>algebraic-circuits.txt</code>, <code>config-is-proof.txt</code>, <code>everything-is-an-event-loop.txt</code>, <code>glass-box.txt</code>, <code>clustervision.txt</code> (<code>cv</code>), <code>the-confined-grain.txt</code>, <code>verifiable-agent-cloud.txt</code>, <code>dreggnet-cloud.txt</code>, <code>docuverse.txt</code>, <code>knowledge-graph.txt</code>, <code>the-federation.txt</code>, <code>the-forking-server.txt</code>, <code>the-arcade.txt</code>, <code>the-dark-bazaar.txt</code>, <code>the-coin.txt</code>, <code>zk-oracle.txt</code>, <code>coordination-security.txt</code>, <code>discord-bot.txt</code>, <code>goodnight-mesh.txt</code>, <code>the-night-watch.txt</code>, <code>shipping-this-week.txt</code>, <code>week-of-jul-06.txt</code> (paired with <code>week-of-jul-06-CLAIMS.md</code>).</li></ul><h4 id="at-posters-deep-b-dated-bilingual-en-zh-typst-html-broadside-set-3">B. Dated Bilingual (<code>en</code> + <code>zh</code>) Typst &amp; HTML Broadside Sets (<code>July – October 2026</code>)</h4><ol><li><code>2026-07-17-typst/</code> — First Typst broadside series (night-glass plaques over full-bleed <code>spwashi</code> art).</li><li><code>2026-07-23-typst/</code> — Paired with <span class="src-loc" title="dregg-posters/CLAIMS-2026-07-23.md"><code>CLAIMS-2026-07-23.md</code></span>: full adversarial audit of every public claim on the July 23 poster wave.</li><li><code>2026-07-28-typst/</code>, <code>2026-07-30-typst/</code>, <code>2026-07-31-typst/</code> — Including <em>Two Species, Same Bytes</em> (Mina Pickles/Kimchi devnet wrap-key registration at block <code>543252</code>).</li><li><code>2026-08-01-typst/</code>, <code>2026-08-03-typst/</code> — Path of Angels &amp; Carrier deployment sets.</li><li><code>2026-08-09-loom/</code>, <code>2026-08-09-ole-dcom/</code> — Component-architecture essays comparing Dregg&#x27;s capability object model with Loom and OLE/DCOM.</li><li><code>2026-08-13-typst/</code> — <em>Which Model?</em> (<code>poster-8-which-model-en.png</code> + <code>CLAIMS-2026-08-13.md</code>).</li><li><code>2026-08-25-plan-to-compost-three/</code> — Longform HTML essay on Compost Development.</li><li><code>2026-08-26-ascii/</code> &amp; <code>2026-08-26-typst/</code> — The August 6-pillar rotation (<span class="src-loc" title="dregg-posters/POSTER-BRIEFS-2026-08.md#L1-L156"><code>POSTER-BRIEFS-2026-08.md</code></span>): <em>No Liquidations. Ever.</em> (Dragon&#x27;s Clutch), <em>The Branch Number Says No</em> (Selvage hash gate, rejecting <code>Weft E</code> branch 6 vs Cauchy MDS branch 25 in 6.8 seconds), <em>The Fix Is a Theorem</em> (Orb HTTP response-splitting theorem), and <em>Make the Digest a Proof</em> (DoN 18,722,565 differential trials).</li><li><code>2026-08-31-typst/</code> — Late-August synthesis wave.</li><li><code>2026-09-03-typst/</code> — Posters 19–23: <strong>The <code>dClutch</code> Set</strong> (<code>architecture en+zh</code>, <code>enables</code>, <code>no-waste en+zh</code>, <code>next</code>, <code>devnet</code> — commit <code>c2f0bd1</code>).</li><li><code>2026-09-07-group-approximation/</code> — Mathematical broadside on group approximation and algebraic bounds.</li><li><code>2026-09-24-typst/</code> &amp; <code>2026-10-07-typst/</code> — Autumn synthesis broadsides covering <code>minidregg</code> and <code>fn</code>.</li></ol></div></div></section>
+    <section id="tab-papers" class="tab-panel" role="tabpanel">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">07D · Primary-Source Dossiers &amp; Papers</div>
+          <h2>The 28 Primary-Source Dossiers (`sources/01..08` &amp; `strands/09..28`) &amp; Regulatory Filings</h2>
+        </div>
+        <div>
+          <p>
+            Click any dossier below to open the raw Markdown file directly in the repository (updated with November 14, 2026 ground-truth errata and Dossier 28).
+          </p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Dossier / Document</th>
+              <th>Size</th>
+              <th>Primary Coverage</th>
+              <th>Links</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong><code>01-parsing-query-aggregation-absence.md</code></strong></td>
+              <td>74 KB</td>
+              <td>Chomsky-hierarchy parsing certificates (`Cfg.lean`; noting `AttestedAutomatonWeld8` lane-0 width seam), 3,522-LOC Lean 4 Brzozowski regex-complement DFAs, `dregg-query` MMR range proofs (`server_cannot_omit_position`), certified BPE, and training-set absence proofs.</td>
+              <td><a href="sources/01-parsing-query-aggregation-absence.md">Open Dossier →</a></td>
+            </tr>
+            <tr>
+              <td><strong><code>02-merkle-agent-proxies-and-dataplanes.md</code></strong></td>
+              <td>82 KB</td>
+              <td>4-layer Merkleized agent proxy stack (`sdk::tool_gateway`, `deos-hermes`, `mini-keys`, `inclusion-availability` MMR, `grain-turn` slots 3 &amp; 6, 4-ary SMT, `zkoracle-live`, and verified `Orb` HTTP dataplane).</td>
+              <td><a href="sources/02-merkle-agent-proxies-and-dataplanes.md">Open Dossier →</a></td>
+            </tr>
+            <tr>
+              <td><strong><code>03-hardware-tee-sel4-and-capabilities.md</code></strong></td>
+              <td>77 KB</td>
+              <td>Pure-Rust `tee-verify` (AWS Nitro, AMD SEV-SNP Milan/Genoa/Turin, Intel TDX DCAP v4/v5), ML-KEM-768 GPU E2EE, 377/1,125 TEE residual-trust forgery proof, bare-metal `seL4` Microkit, and `BiscuitGraph` / post-quantum capabilities.</td>
+              <td><a href="sources/03-hardware-tee-sel4-and-capabilities.md">Open Dossier →</a></td>
+            </tr>
+            <tr>
+              <td><strong><code>04-workload-verification-zkml-vfhe-selvage.md</code></strong></td>
+              <td>70 KB</td>
+              <td>162-file `Selvage` tower (`AuditSampling.lean`, `AuthMapCommitment.lean`, `0 sorry`), 1.56 TB model weight registry, exact $\le 13$-bit `MXFP4` block-32 dot products, 0.72%-overhead MoE router binding, $p_{61} = 2^{61} - 2^{54} + 1$ vFHE prime (`CyclotomicInertia.lean`), and 3,200+ continual learning STARKs.</td>
+              <td><a href="sources/04-workload-verification-zkml-vfhe-selvage.md">Open Dossier →</a></td>
+            </tr>
+            <tr>
+              <td><strong><code>05-formal-assurance-kernels-and-redteaming.md</code></strong></td>
+              <td>78 KB</td>
+              <td>5 formal prover substrates, `qsag` (6-kernel Lean replay + Charon/Aeneas MIR), `compiler-audit` (126 ACL2/Books/SBCL/CCL bug classes), `spice-smt-bench`, Farkas `SysCert`, `CarrierCensus.lean`, `plonky3-recursion` (`52e1fab`) red-team, and computable law.</td>
+              <td><a href="sources/05-formal-assurance-kernels-and-redteaming.md">Open Dossier →</a></td>
+            </tr>
+            <tr>
+              <td><strong><code>06-vision-origins-and-complete-project-atlas.md</code></strong></td>
+              <td>89 KB</td>
+              <td>Decade-long lineage (2013–2026: pre-1.0 Rust → UNSW `seL4` → O(1) Labs `Mina` → Dregg/OBend), `redregg` swarm methodology, and ground-truth master repository atlas.</td>
+              <td><a href="sources/06-vision-origins-and-complete-project-atlas.md">Open Dossier →</a></td>
+            </tr>
+            <tr>
+              <td><strong><code>07-obend-silicon-fpga-and-latest-dregg.md</code></strong></td>
+              <td>79 KB</td>
+              <td>Early `~/dev/obend` Silicon Elaborator (`ExprCAM`, Futamura projections, 2D XY Wormhole NoC, 3-phase `ICAP` DPR) &amp; DeOS archaeology, annotated with Wave C3 (`16fed219`) ground-truth errata (597 Tier-1 modules, `StageBInstances` sealed, 5-stage `SiliconElabFabric`, RDNA2, `Ozaki`).</td>
+              <td><a href="sources/07-obend-silicon-fpga-and-latest-dregg.md">Open Dossier →</a></td>
+            </tr>
+            <tr>
+              <td><strong><code>08-october-november-2026-stratum.md</code></strong></td>
+              <td>72 KB</td>
+              <td>Late Oct–Nov 2026 stratum: `svenvs` &amp; `hol-reflection` (self-upgrading 1.19 GB x64 CakeML/Candle compiler behind frozen root checker), `verekos`, archived `o7vn` (`veri7vn` Isabelle/MLton STEM &amp; relation specialists), promoted `fn`, `negstab`, and Quinn Dougherty&#x27;s `for-all-dev/forensics`.</td>
+              <td><a href="sources/08-october-november-2026-stratum.md">Open Dossier →</a></td>
+            </tr>
+            <tr>
+              <td><strong><code>strands/09-deos-minidregg-nanodregg-delvetalk-deep-dive.md</code></strong></td>
+              <td>64 KB</td>
+              <td>Deep dive into `DeOS`, `MiniDregg` (`c60818647`, 315 lanes), `NanoDregg`, `DelveTalk` / `DelveTalk2` (Lean 4 `Core4` + `Spween` prototype object world), `Preoscript`, and `OBend` unification.</td>
+              <td><a href="sources/strands/09-deos-minidregg-nanodregg-delvetalk-deep-dive.md">Open Dossier →</a></td>
+            </tr>
+            <tr>
+              <td><strong><code>strands/10-cognitive-learning-abcdeez-factshift-ekos.md</code></strong></td>
+              <td>80 KB</td>
+              <td>Graph-Coded Mental Models (`abcdeez`: Bayesian EIG + IRT over 4 sequence operations, with `factshift` embedded — explicitly not spaced repetition), `Spw` workspace grammar, and `EKOS` / `verekos` (~190 Lean 4 theorems).</td>
+              <td><a href="sources/strands/10-cognitive-learning-abcdeez-factshift-ekos.md">Open Dossier →</a></td>
+            </tr>
+            <tr>
+              <td><strong><code>strands/11-isa-compilers-physics-math-substrates.md</code></strong></td>
+              <td>86 KB</td>
+              <td>Custom RISC ISA (`absass`, 2 HDL cores `spinal_ass/` &amp; `myass/`), `dhttp`, `intmat`/`intmat2` (3D continuous-field living-materials GPU engine, 2.02 GVox/s), `graphplay`, `birkhoff-asa`, and `ergolang`.</td>
+              <td><a href="sources/strands/11-isa-compilers-physics-math-substrates.md">Open Dossier →</a></td>
+            </tr>
+            <tr>
+              <td><strong><code>strands/12-markets-dclutch-solana-joshi-mina-zk.md</code></strong></td>
+              <td>77 KB</td>
+              <td>Complete-set integer function markets (`dragons-clutch` &amp; `dclutch`: checked KKT LP duality + Base-2 Q62 LMSR + `Hoard` solvency, zero liquidations), `joshibot`, read-only `joshi` observatory (*&quot;No signer, by design&quot;*), and Mina/Kimchi/Pickles recursive ZK lineage.</td>
+              <td><a href="sources/strands/12-markets-dclutch-solana-joshi-mina-zk.md">Open Dossier →</a></td>
+            </tr>
+            <tr>
+              <td><strong><code>strands/13-residents-bots-games-worlds-audec.md</code></strong></td>
+              <td>85 KB</td>
+              <td>Resident minds (`allgame` `MotherMythos` with 52 tools / 18 grouped ops &amp; 4 cache tiers, `tulip`), promoted `fn`, games (`don` 18.7M `i686` oracle trials, `automatafl` zero-twin Lean 4 Tafl), `kitforge`, and composted `audec` reverse-DAW prototype.</td>
+              <td><a href="sources/strands/13-residents-bots-games-worlds-audec.md">Open Dossier →</a></td>
+            </tr>
+            <tr>
+              <td><strong><code>strands/14-interiority-bridge-interpretability-organisms.md</code></strong></td>
+              <td>87 KB</td>
+              <td>Machine interiority (`comp-theo`), The Bridge (`bridge-site`), mechanistic interpretability (`gowexp` 13-model Gemma Scope SAE study, `negneg`, `negstab`, `formal-organisms`), and formal social choice.</td>
+              <td><a href="sources/strands/14-interiority-bridge-interpretability-organisms.md">Open Dossier →</a></td>
+            </tr>
+            <tr>
+              <td><strong><code>strands/15-metamanagement-open-cycles-revival-triage.md</code></strong></td>
+              <td>87 KB</td>
+              <td>Swarm metamanagement (`cv` `v0.19.3`+, 2,830 linear commits, 22 harnesses) &amp; portfolio triage: maturity taxonomy (`L0`–`L4`), 15 unclosed cycles (`C1`–`C15`), Top 15 revival candidates, and 15 human-attention forks (`H1`–`H15`).</td>
+              <td><a href="sources/strands/15-metamanagement-open-cycles-revival-triage.md">Open Dossier →</a></td>
+            </tr>
+            <tr>
+              <td><strong><code>strands/16-breadstuffs-kernel-circuits-crypto-diaspora.md</code></strong></td>
+              <td>42 KB</td>
+              <td>`breadstuffs` Diaspora Part I: Kernel (`Dregg2`), Plonky3 STARK circuits, and cryptographic primitives → evolution across `minidregg`, `nanodregg`, and `obend`.</td>
+              <td><a href="sources/strands/16-breadstuffs-kernel-circuits-crypto-diaspora.md">Open Dossier →</a></td>
+            </tr>
+            <tr>
+              <td><strong><code>strands/17-breadstuffs-deos-surfaces-starbridge-diaspora.md</code></strong></td>
+              <td>46 KB</td>
+              <td>`breadstuffs` Diaspora Part II: `deos-ui`, `spween`, `preoscript`, `delvetalk`, `starbridge` 32-app surface, `deos-hermes`, and moldable inspection.</td>
+              <td><a href="sources/strands/17-breadstuffs-deos-surfaces-starbridge-diaspora.md">Open Dossier →</a></td>
+            </tr>
+            <tr>
+              <td><strong><code>strands/18-breadstuffs-dreggnet-games-worlds-diaspora.md</code></strong></td>
+              <td>72 KB</td>
+              <td>`breadstuffs` Diaspora Part III: `dreggnet` P2P overlay, Proof-of-Agency (`poa`), interactive worlds (`dungeon-on-dregg`, `automatafl`), and deterministic world-tick verification.</td>
+              <td><a href="sources/strands/18-breadstuffs-dreggnet-games-worlds-diaspora.md">Open Dossier →</a></td>
+            </tr>
+            <tr>
+              <td><strong><code>strands/19-breadstuffs-federation-chains-commons-diaspora.md</code></strong></td>
+              <td>50 KB</td>
+              <td>`breadstuffs` Diaspora Part IV: Federation, unified `blocklace` tie-break (`OPEN-CM-XSORT`), cross-chain light clients, Polisware civic governance, and `commons` accounting.</td>
+              <td><a href="sources/strands/19-breadstuffs-federation-chains-commons-diaspora.md">Open Dossier →</a></td>
+            </tr>
+            <tr>
+              <td><strong><code>strands/20-clairnets-glados-leanuweave-birkhoff-formal-organs.md</code></strong></td>
+              <td>105 KB</td>
+              <td>Direct-source re-scout of `clairnets` (`GLaDOS` 4-leg LDT Stage-2 woven on `Pythia-160M`/`OLMo-2-1B`/`SmolLM3-3B` + init-only graft smoke on 4 large 8B–32B bases), `leanuweave` (205 Lean files, 4,603 lemmas, `Ancestral.clash_dichotomy`), `birkhoff-asa` (`asagolf` 473-line Metamath verifier), `navier-stokes-proof`, `ergolang`, and `bead-calculus`.</td>
+              <td><a href="sources/strands/20-clairnets-glados-leanuweave-birkhoff-formal-organs.md">Open Dossier →</a></td>
+            </tr>
+            <tr>
+              <td><strong><code>strands/21-chreatures-drosophila-connectome-and-physiology.md</code></strong></td>
+              <td>84 KB</td>
+              <td>Direct-source re-scout of `chreatures` (165,122-neuron `MaleCNS v1.0` + FlyWire FAFB connectomes, CNS Dynamics V2→V5 with `NeuroMechFly v2.1.0` `BODY807`/`MOTOR92`, 1,771-column retinal audit, 12 Rust/Metal/WebGPU/Wasm crates), `brorb`, `luteastress`, and `febart`.</td>
+              <td><a href="sources/strands/21-chreatures-drosophila-connectome-and-physiology.md">Open Dossier →</a></td>
+            </tr>
+            <tr>
+              <td><strong><code>strands/22-obend-language-astra-equirec-and-ltuo.md</code></strong></td>
+              <td>86 KB</td>
+              <td>Direct-source re-scout of Objective Bend (`obend`) language, LTUO (`fareoo`) genealogy &amp; C4 diamond counterexample, Amadio–Cardelli equi-recursive bisimulation, algebraic subtyping, `NEXT-MATHEMATICA.md`, and `DEOS-CONTRACTS-CONSENSUS.md` (annotated with Wave C3 errata).</td>
+              <td><a href="sources/strands/22-obend-language-astra-equirec-and-ltuo.md">Open Dossier →</a></td>
+            </tr>
+            <tr>
+              <td><strong><code>strands/23-minidregg-lanes-claudesplosion-drorb-dreggcloud.md</code></strong></td>
+              <td>110 KB</td>
+              <td>Direct-source re-scout of `minidregg` (`8,728` commits, `315` `minidregg-lanes` entries), 67 recovered lanes in `claudesplosion`, 27 scouts in `nanodregg-scout`, `delvetalk2` &amp; `delvetalk2-lanes`, `drorb` (`QuicServer.lean`), `DreggNet`, and `DreggCloud`.</td>
+              <td><a href="sources/strands/23-minidregg-lanes-claudesplosion-drorb-dreggcloud.md">Open Dossier →</a></td>
+            </tr>
+            <tr>
+              <td><strong><code>strands/24-dragons-clutch-dclutch-degg-research-deep-rescout.md</code></strong></td>
+              <td>74 KB</td>
+              <td>Direct-source re-scout of `dragons-clutch` (`2,424` `main` / `4,878` `market-theory-support4`), `dclutch` (`6,831` commits, 8 Solana SBF programs, 256 Lean 4 files / 64.2K LOC `0 sorry`, `qedsvm`), 10+ `degg-research` suites (`dark-fba-independent` 300.4M batches), and `sol-misc/passwap` (Verus `P1..P17`).</td>
+              <td><a href="sources/strands/24-dragons-clutch-dclutch-degg-research-deep-rescout.md">Open Dossier →</a></td>
+            </tr>
+            <tr>
+              <td><strong><code>strands/25-fn-veri7vn-stella-h-ghost-and-mechinterp-rescout.md</code></strong></td>
+              <td>79 KB</td>
+              <td>Direct-source re-scout of promoted `fn` (203 `fn2` ACL2 books / 91.5K LOC + 366 Lean 4 files / 431.9K LOC, Nov 13 `:owed` audit; retired 652K LOC `fn1`), `acl2aiguide`, archived `o7vn` (`veri7vn`), `stella` (9 HOL4 files: 2 `cheat`-free + 83 `cheat`s across 7 scaffolded files, 47.3K LOC Rust), `h ghost`, `introsqwention`, `restrans`, and `world-model-trajectories`.</td>
+              <td><a href="sources/strands/25-fn-veri7vn-stella-h-ghost-and-mechinterp-rescout.md">Open Dossier →</a></td>
+            </tr>
+            <tr>
+              <td><strong><code>strands/26-spindle-blackwing-audec-vidbox-physics-and-games-rescout.md</code></strong></td>
+              <td>96 KB</td>
+              <td>Direct-source re-scout of `spindle` (`RIG` rotating-frame physics), `don` (15-channel `DataWalk` &amp; Rosetta 2 `i686` binary oracle with 18.7M zero-mismatch calls), `automatafl`, `bw-exp0` (23 crates, `holdsmith-analyzer` Z3) &amp; `bw-exp1` (15 crates, Cranelift JIT), `frisqueendom`, `resequence-rs`, composted `audec`, `vidbox`, and `plymouth-rock` (SFR control sandbox with toy reactivity ramps).</td>
+              <td><a href="sources/strands/26-spindle-blackwing-audec-vidbox-physics-and-games-rescout.md">Open Dossier →</a></td>
+            </tr>
+            <tr>
+              <td><strong><code>strands/27-cv-wesvet-breadstuffs-253-docs-and-swarm-science-rescout.md</code></strong></td>
+              <td>103 KB</td>
+              <td>Direct-source re-scout of `cv` (`v0.19.3`+ `d95e2143`, 2,830 linear commits / 3,852 w/ Oct worktrees, 22 harnesses, OpenSession 0.3 IR, `&gt;3,000×` heap cut, `state.db`, `packs/`, `cv blame`, `cv prune`, `cv distill`), `wesvet` (156-succession study, `sharpen.py` 98.6% recall at `-63.1%` tokens), `redregg`/`cxo`, `tokeman`, `phoenix`, and 252 `breadstuffs/docs/` records.</td>
+              <td><a href="sources/strands/27-cv-wesvet-breadstuffs-253-docs-and-swarm-science-rescout.md">Open Dossier →</a></td>
+            </tr>
+            <tr>
+              <td><strong><code>strands/28-november-2026-midmonth-wave-qsag-obend-c3-compiler-audit-spice.md</code></strong></td>
+              <td>36 KB</td>
+              <td><strong>Mid-November 2026 Ground-Truth Wave:</strong> `qsag` (`629779a` zero-dep PQ custody, `Baggy`/`Jorts`/`Hem` WHIR/`[CWYZ26]`, `0 Classical.choice`, 6-kernel replay, RX 6750 XT Vulkan), `obend` Wave C3 (`16fed219` 597 Tier-1 modules, `StageBInstances` sealed) &amp; `obebuilder` (`obb v6`/`v7`), `compiler-audit` (126 ACL2/Books/SBCL/CCL bug classes), `spice-smt-bench` (6 PDKs + PCB + TCAD), active parallel fleet, and `cv` errata ledger.</td>
+              <td><a href="sources/strands/28-november-2026-midmonth-wave-qsag-obend-c3-compiler-audit-spice.md">Open Dossier →</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <strong>whatember</strong> · 07 · Searchable Master Atlas (Full Dossier 06 §5–§6 & 28-Dossier Index)<br/>
+        Working notebook &amp; open map across <code>~/dev</code> — linking live prototypes, formal footholds, composted generations, and open cycles.
+      </div>
+      <div>
+        <a href="https://github.com/emberian/whatember">GitHub Repo</a> ·
+        <a href="atlas.html">Master Atlas</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
