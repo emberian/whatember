@@ -477,6 +477,24 @@ def build_all():
         dossier_badge="Dossier 28 · Mid-November 2026 Wave: `qsag`, `obend` Wave C3 + `obb v6`/`v7`, `compiler-audit` (126 Bug Classes), `spice-smt-bench` & `cv` Errata (36 KB)",
         raw_dossier_file="strands/28-november-2026-midmonth-wave-qsag-obend-c3-compiler-audit-spice.md",
     )
+    tab_1g_monograph = render_markdown_to_monograph(
+        read_lines("strands/29-november-2026-late-wave-fn-keystones-qsag-quintic-chip-obend-cv-new-repos.md", 1),
+        prefix="idx-nov27",
+        dossier_badge="Dossier 29 · Late November 2026: `fn` keystones, `qsag` quintic cut and `qsag-chip`, `obend` after Stage-2C, `cv` 0.20 candidate, new repositories",
+        raw_dossier_file="strands/29-november-2026-late-wave-fn-keystones-qsag-quintic-chip-obend-cv-new-repos.md",
+    )
+    with open(os.path.join(ROOT, "PROGRAM-2026-11-27-end-of-month-campaign.md"), "r", encoding="utf-8") as f:
+        campaign_md = f.read()
+    tab_1h_monograph = render_markdown_to_monograph(campaign_md, prefix="idx-campaign")
+    nov27_banner_html = (
+        '<div class="callout" style="margin:0 0 28px 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">'
+        '<div><div class="callout-title">Nov 27, 2026 · Late-November survey and the end-of-month campaign</div>'
+        '<div><strong><code>fn</code></strong> went from 5 to 73 of 102 keystones; <strong><code>qsag</code></strong> moved to the quintic field and split its silicon into <strong><code>qsag-chip</code></strong>; <strong><code>obend</code></strong> merged all four Stage-2C worktrees; <strong><code>spice-smt-bench</code></strong> reports 19 of 19 targets over the reals. Twenty-four projects are proposed next, each with one re-runnable gate.</div></div>'
+        '<div style="display:flex;gap:8px;">'
+        '<a class="btn btn-primary" href="sources/strands/29-november-2026-late-wave-fn-keystones-qsag-quintic-chip-obend-cv-new-repos.md" target="_blank">Read Dossier 29 ↗</a>'
+        '<a class="btn btn-ghost" style="color:var(--ink);border-color:var(--line);" href="https://github.com/emberian/whatember/blob/main/PROGRAM-2026-11-27-end-of-month-campaign.md" target="_blank" rel="noopener">The campaign ↗</a>'
+        "</div></div>"
+    )
     nov14_banner_html = (
         '<div class="callout" style="margin:0 0 28px 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">'
         '<div><div class="callout-title">Nov 14, 2026 Ground-Truth Wave · <code>qsag</code> PQ Custody/WHIR, <code>obend</code> Wave C3, <code>compiler-audit</code> &amp; <code>spice-smt-bench</code></div>'
@@ -496,6 +514,7 @@ def build_all():
     <section id="tab-exec" class="tab-panel active" role="tabpanel">
       {exec_cards_html}
       <hr style="margin:42px 0;border:0;border-top:2px solid var(--line);" />
+      {nov27_banner_html}
       {nov14_banner_html}
       {tab_1a_monograph}
     </section>
@@ -514,6 +533,12 @@ def build_all():
     <section id="tab-nov14" class="tab-panel" role="tabpanel">
       {tab_1f_monograph}
     </section>
+    <section id="tab-nov27" class="tab-panel" role="tabpanel">
+      {tab_1g_monograph}
+    </section>
+    <section id="tab-campaign" class="tab-panel" role="tabpanel">
+      {tab_1h_monograph}
+    </section>
     """
     index_html = page_shell(
         "index.html",
@@ -527,6 +552,8 @@ def build_all():
             ("tab-dossiers", "1D · Oct–Nov 2026 Stratum (svenvs, verekos, o7vn, fn)"),
             ("tab-cathedral", "1E · Cathedral Charter & Initiatives Register"),
             ("tab-nov14", "1F · Mid-Nov 2026 Wave (qsag, obend C3, compiler-audit, spice-smt-bench)"),
+            ("tab-nov27", "1G · Late Nov 2026 Wave (fn, qsag-chip, obend, cv)"),
+            ("tab-campaign", "1H · End-of-Month Campaign (24 projects)"),
         ],
         index_panels,
         "01 · Overview & Workshop Map",
@@ -1132,7 +1159,7 @@ def build_all():
     with open(os.path.join(ROOT, "triage.html"), "w", encoding="utf-8") as f:
         f.write(triage_html)
 
-    print("Successfully compiled all 10 HTML monograph pages across all 28 dossiers!")
+    print("Successfully compiled all 10 HTML monograph pages across all 29 dossiers!")
 
 
 if __name__ == "__main__":

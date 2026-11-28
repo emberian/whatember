@@ -8,6 +8,54 @@ artifact and re-runnable by a stranger, **L4** (**Golden**) composed with extern
 
 ---
 
+## 0. Status on `2026-11-27`
+
+Read-only survey of 2026-11-27; evidence for every line is in [Dossier 29](sources/strands/29-november-2026-late-wave-fn-keystones-qsag-quintic-chip-obend-cv-new-repos.md). Nothing was rebuilt for this update, so "by the repo's account" means the repository's own documents say so. Sections I and II below are kept as they stood on 11-14 and 11-07; where this section disagrees with them, this section is the current one. What is proposed next is in [`PROGRAM-2026-11-27-end-of-month-campaign.md`](PROGRAM-2026-11-27-end-of-month-campaign.md).
+
+### 0-A. Rows carried from section I
+
+| ID | Head on 11-27 | What moved since 11-14 | Next-gate status | Rung |
+|---|---|---|---|---|
+| **QS1** `qsag` | `main` @ `1966b08`; live work on `astra/master` @ `9b82276`, unmerged in `~/dev/qsag-wt` | Quartic field and both named QROM profiles deleted for the quintic `F_p[X]/(X^5 - 3)`; Lean 70 → 436 files; 19 x86-64 kernels certified and ELF constant-time fixtures regenerated (by the repo's account); hardware split out to `qsag-chip` | **Open:** `NonExcludedDecompBound` proved only below the Johnson radius, so Johnson-radius soundness is conditional. **Open:** Beam verify 21.58 to 69.00 ms against under 8 ms. **Unmerged:** persistent GPU session; whole-proof gain 1.0x to 2.2x, negative on two rows | **L3** (was L3–L4: the headline soundness is conditional) |
+| **CA1** `compiler-audit` | `797a890` | One new ACL2 8.7 segfault reproducer, found while proving `fn`; not yet in the ledger | **Open:** upstream filing, unchanged since 11-13 | **L3** |
+| **SP1** `spice-smt-bench` | `8e6973d` | 19 of 19 targets proved over ℝ (was 3 of 19). Now depends on Mathlib and LeanCert (was Mathlib-free) | **Open:** exact rational lexer. **New:** 16 of 22 target theorems hold for the reals only; transient results hold at sample points, not continuous time | **L3** |
+| **BS1** `breadstuffs` | `origin/main` @ `83908efd5`; local `main` diverged (1 ahead, 39 behind) | BFV scale-lift refinement and padded-absence metatheory closed (`93f2893d8`) | **Closed:** `DREGG_PROVE_WORKERS=0`, `DREGG_STORE_CACHE_MB` (on `origin/main`). **Not found:** single-vote-per-heartbeat batching | **L3** |
+| **MD1** `minidregg` | `3cfc12070`, one commit past the last builder-judged tip | Generic Simplex safety for any `n >= 3f+1`; transcript advantage bound to the hash; tower arithmetic accelerated | **Not met:** append flatness 1.88x to 2.32x against 1.59, and flatness does not gate green. **Open:** Simplex liveness. **No evidence:** quiescence preflight | **L3** |
+| **FN1** `fn` | `origin/dev` @ `41228bb1eb` (local checkout 193 behind) | 203 → 664 books; 73 of 102 keystones discharged (was 5); two keystones found false on the reference model and fixed | **Open:** the 34 composition and served keystones, including `fn2-commit-ack-implies-durable` and `fn2-turn-refinement`; `docs/OWED.md` stale since 11-08; the P0–P5 labels are gone, the plan is Stage 0/1/2 | **L2** |
+| **CV1** `cv` | `main` @ `d9bdf27f`, 258 commits past `v0.19.3`, untagged | Pi as the 23rd reader; native Antigravity read, emit and prune; Devin as a write target; `lanes --follow`, `search --batch`, `distill --handoff` | **Open:** cut `v0.20.0`; the 0.20 plan document stops at 11-21 | **L4** |
+| **M0** `obebuilder` | `obb 0.8.0` @ `45bc888` | Cone transport receipts issued and verified; pipeline seals on a verified apex manifest | **Open:** quarry markers still 5 of 40 `uptaken`. Monolith lint threshold loosened from 1,500 to 4,000 lines | **L3–L4** |
+| **O1** | `obend` @ `d71edbbb1` | `cubical-core` and `live-cli` merged 11-16; CIU logical relation and canonicity; QTT and sessions welded to Core4 | **Closed** | **L3** |
+| **O2** | same | Tower256 packing landed | **Open:** nothing in `obend/lean` references `qsag`, and the profiles the gate named no longer exist. The zkML soundness theorem is a disjunction of bad events with no probability bound; the suite it names as deployed is refused by its own gate | **L2–L3** |
+| **O3** | same | `crates/obend-sel4-verifier` and `crates/obend-pq-mpc` deleted (`900d6504`); the Lean checker `OS/SmmuDmaConfinement.lean` remains | **Open and further away:** no host-side seL4 verifier exists | **L2** (was L3) |
+| **O4** | same | Lafont strong confluence proved | **No evidence** of the sharing or K-semiring benchmarks | **L3** |
+| **O5** | same | none found | **No evidence** of corpus-scale streaming benchmarks | **L3** |
+| **O6** | same | none found | **No evidence** of a multi-node runbook | **L3** |
+| **O7** | same | `hw-silicon` and `pde-gpu` merged 11-16; PDE ladder and CAE cutover; 23 `golden*` fixtures and 8 phantom modules removed | **Closed.** No timing record for the GPU paths on the real card | **L3** |
+
+### 0-B. Rows opened on 11-27
+
+| ID | Initiative | Head | State | Rung | Next gate |
+|---|---|---|---|---|---|
+| **QC1** | `qsag-chip`: GF180MCU enclave for a wafer.space slot, QSAG-NI v2 verifier ASIC, ECP5 and AWS F2 targets ([`~/dev/qsag-chip`](file:///Users/ember/dev/qsag-chip)) | `758e5e5` | 253 Lean theorems in 6 files, 0 `sorry`; a GDSII streamout that passes DRC, LVS, antenna and density by the repo's account, for a netlist older than the current RTL | **L2** | Place-and-route on current RTL with clean signoff; one reconciled timing table |
+| **DS1** | `dregg-sig`: the Rust-only export of `qsag` under the dregg name ([`~/dev/dregg-sig`](file:///Users/ember/dev/dregg-sig)) | `dev` @ `36e5f6c` | Zero drift from `qsag` `1966b08` under `sync_dregg_sig.py --diff` | follows QS1 | The sync check in both repositories' CI; advertised security levels capped at what is proved or cited |
+| **ZK1** | Full-model inference receipt ([`~/dev/zkml-research`](file:///Users/ember/dev/zkml-research)) | `83afcddd5` | All 24 Qwen3.5 layers proved in 94.7 s; 134 ms verify; 3.87 MB receipt | **L3** | One composed soundness bound (weakest term is near 97 bits); proving on the GPU |
+| **KG1** | `keygate`: credential broker with capability tokens ([`~/dev/keygate`](file:///Users/ember/dev/keygate)) | `58d3732` | 20.4K lines of Rust, three hardening rounds, Linux only; never built on macOS | **L1–L2** | First real deployment: one lane, one provider, audit log reviewed |
+| **LD1** | `landd`: merge train and tree checker ([`~/dev/landd`](file:///Users/ember/dev/landd)) | `734b200` | 21.1K lines of Rust; 1,205 of 1,216 test cones on its private corpus still depend on the whole tree; no deployment | **L1** | Break the support-module dependency; one repository landed end to end with `keygate` and an `obb` receipt |
+| **LI1** | `live-image-ml`: a resident calculus with HOL4, CakeML, Candle and Cubical Agda layers ([`~/dev/live-image-ml`](file:///Users/ember/dev/live-image-ml)) | `83364c1` | 130 SML, 96 Agda, 70 Python files, published in one day; router and store are Python with tests only | **L1** | A recorded build of the mechanized layers at pinned versions; simulation for one whole authored turn |
+| **AE1** | `agentenvs`: agent-memory substrate studies ([`~/dev/agentenvs`](file:///Users/ember/dev/agentenvs)) | `7cdf769` | 11.9K lines of Python | **L1** | Larger N and a third model family before any claim leaves the repository |
+| **DT1** | `defcon-table`: a seat at DEFCON for a language model ([`~/dev/defcon-table`](file:///Users/ember/dev/defcon-table)) | `b6c4c7c` | Games so far were played through `allgame`; no full game on the standalone harness | **L1** | One full game on the standalone harness, recorded |
+| **UT1** | `#upt_tooth`: kernel-level mutation testing carried out of obend, on a fork branch of an external Lean project | `fd2ae632c8` | 38 `#upt_tooth`, 4 `#upt_vacuity_probe`, 9 `#upt_census` across 8 modules. Two of the five conjuncts of `unified_deployment_gate_sound` do not use the gate hypothesis; one receipt carries placeholder signatures | **L1** | Tighten that theorem; replace or delete the receipt |
+
+### 0-C. Corrections to earlier text in this repository
+
+- "Mathlib-free Lean 4.35" for `spice-smt-bench` (README and section I) is no longer true.
+- "10 Vulkan SPIR-V shaders", `Habr24Qrom128` and `BciksJohnsonQrom128` for `qsag` (README and section I) describe code that was deleted on 11-23; `main` has 6 shaders.
+- `crates/obend-sel4-verifier` and `obend-pq-mpc` (row O3) were deleted on 11-24.
+- `obb v6`/`v7` is now `obb 0.8.0`.
+- `fn`: "203 ACL2 books", "95 `:owed` stubs" and "pilots P0–P5" are all superseded.
+
+---
+
 ## I. Active Constellation & Cathedral Register (`2026-11-14` Ground-Truth Update)
 
 **Constellation Reality (`2026-11-14`, see [`Dossier 28`](sources/strands/28-november-2026-midmonth-wave-qsag-obend-c3-compiler-audit-spice.md)):**

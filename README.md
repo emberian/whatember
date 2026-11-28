@@ -13,11 +13,11 @@ Most repositories documented here connect to one overarching question: **what do
 The projects fall into five main threads:
 
 1. **Post-Quantum Custody, Threshold Signing & Workload Proofs**
-   - **[`qsag`](https://github.com/emberian/qsag)**: A zero-external-dependency Rust + constructive Lean 4.35 (`0 sorry`, `0 Classical.choice`) + Charon/Aeneas MIR + raw Linux Vulkan cryptographic stack for 128-bit post-quantum threshold signing (`SLH-DSA`, `Baggy`/`Waistband`, stateful `Jorts` & quorum-switching `QS-A`/`QS-B`), non-interactive $K$-to-1 WHIR/`[CWYZ26]` signature aggregation (`Hem`), and co-ZK legacy key migration.
+   - **[`qsag`](https://github.com/emberian/qsag)**, its Rust-only export **`dregg-sig`**, and **`qsag-chip`**: a zero-external-dependency Rust + Lean 4 (436 files) + Charon/Aeneas MIR stack for 128-bit post-quantum threshold signing (`SLH-DSA`, `Baggy`/`Waistband`, stateful `Jorts` and quorum-switching `QS-A`/`QS-B`) and non-interactive $K$-to-1 WHIR signature aggregation (`Hem`) over the quintic field $F_p[X]/(X^5 - 3)$. Soundness at the Johnson radius is conditional on one open coding-theory bound (`NonExcludedDecompBound`). `qsag-chip` holds the silicon: a GF180MCU enclave for a wafer.space slot and the QSAG-NI v2 verifier ASIC.
    - **[`zkml-research`](https://github.com/emberian/zkml-research)** & **[`degg-research`](https://github.com/emberian/degg-research)**: Verifiable ML inference (`Selvage` commit-then-audit, exact integer `MXFP4` dot products, 0.72%-overhead MoE router binding), training-set/corpus absence proofs, and append-only Merkle Mountain Range (MMR) agent proxies.
 
 2. **Proof-Carrying Languages, State Engines & Operating Environments**
-   - **[`obend`](https://github.com/emberian/obend)** & **[`obebuilder`](https://github.com/emberian/obebuilder)** (`obb v6`/`v7`): *Objective Bend*, a language and Lean 4.35 verification spine (`597` Tier-1 modules) combining open-recursive object prototypes (`Core4`), linear interaction-combinator leaf kernels, a 256-bucket COW Verkle vault (`WorldTree`), certified numerical enclosures, and hardware synthesis—checked by `obebuilder`'s automated anti-vacuity and anti-tautology lints.
+   - **[`obend`](https://github.com/emberian/obend)** & **[`obebuilder`](https://github.com/emberian/obebuilder)** (`obb 0.8.0`): *Objective Bend*, a language and Lean 4.35 verification spine (`765` files under `lean/Obend`) combining open-recursive object prototypes (`Core4`), linear interaction-combinator leaf kernels, a 256-bucket COW Verkle vault (`WorldTree`), certified numerical enclosures, and hardware synthesis—checked by `obebuilder`'s automated anti-vacuity and anti-tautology lints.
    - **[`breadstuffs`](https://github.com/emberian/dregg)** (`dregg`), **[`minidregg`](https://github.com/emberian/minidregg)**, & **[`nanodregg`](https://github.com/emberian/nanodregg)**: Three successive generations of capability-secured, Merkleized execution nodes, Wasm/native sandboxes, keyless credential brokers (`mini-keys`), and verified HTTP/QUIC dataplanes (`Orb` / `drorb`).
 
 3. **Theorem-Prover Red-Teaming, Self-Verifying Kernels & Assured Systems**
@@ -25,18 +25,32 @@ The projects fall into five main threads:
    - **[`svenvs`](https://github.com/emberian/svenvs)**, **[`fn`](https://github.com/emberian/fn)**, **[`plonky3-recursion`](https://github.com/emberian/plonky3-recursion)**, **[`verifereum`](https://github.com/verifereum/verifereum)**, & **[`leanuweave`](https://github.com/emberian/lean-uwueave)**: A CakeML/Candle compiler that self-upgrades in place behind a frozen root checker (`svenvs`); an ACL2 + Lean 4 persistent event-log and NNTP/DTN server (`fn`); recursive FRI soundness red-teaming (`52e1fab`); HOL4 EVM bytecode proofs; and Lean 4 invariant-confluence seam theory (`Ancestral.clash_dichotomy`).
 
 4. **Verified Silicon, Analog/EDA Physics & Custom ISAs**
-   - **[`spice-smt-bench`](https://github.com/emberian/spice-smt-bench)**: Zero-dependency Rust (`spice2smt`) + Mathlib-free Lean 4.35 compiler lowering multi-PDK SPICE netlists (`asap7` 7nm FinFET, `gt2n` 2nm GAA, `ihp_sg13g2`, `gan_sic`, `gf180mcu`, `sky130`), PCB interconnects, and 2D/electro-thermal TCAD meshes to SMT-LIB2, `dReal` ODEs, and rational interval paving certificates.
+   - **[`spice-smt-bench`](https://github.com/emberian/spice-smt-bench)**: Zero-dependency Rust (`spice2smt`) + Lean 4.35 (Mathlib and LeanCert since Nov 23) compiler lowering multi-PDK SPICE netlists (`asap7` 7nm FinFET, `gt2n` 2nm GAA, `ihp_sg13g2`, `gan_sic`, `gf180mcu`, `sky130`), PCB interconnects, and 2D/electro-thermal TCAD meshes to SMT-LIB2, `dReal` ODEs, and rational interval paving certificates.
    - **Hardware & Physics Substrates**: `obend`'s 5-stage `SiliconElabFabric`, AMD RDNA2 binary validation, and device physics (`Obend/Hardware/Device/*`); custom RISC architectures (`absass`); and 3D continuous-field GPU physics (`intmat2`).
 
 5. **Swarm Tooling, Markets, Neurobiology, Deductive Organs & Worlds**
-   - **Agent Session & Swarm Science ([`cv`](https://github.com/emberian/cv), [`wesvet`](https://github.com/emberian/wesvet), [`tokeman`](https://github.com/emberian/tokeman))**: Cross-harness session indexing, $O(1)$-heap JSONL codecs, surgical context pruning (`cv prune`), deterministic succession handoffs (`cv distill`), and empirical recall studies across 22 agent harnesses.
+   - **Agent Session & Swarm Science ([`cv`](https://github.com/emberian/cv), [`wesvet`](https://github.com/emberian/wesvet), [`tokeman`](https://github.com/emberian/tokeman))**: Cross-harness session indexing, $O(1)$-heap JSONL codecs, surgical context pruning (`cv prune`), deterministic succession handoffs (`cv distill`), and empirical recall studies across 23 agent harnesses; plus the new **`keygate`** (credential broker with capability tokens) and **`landd`** (merge train and tree checker).
    - **Research Verticals**: Whole-brain *Drosophila* connectome embodiment ([`chreatures`](https://github.com/emberian/chreatures), 165,122 neurons in closed loop), checked deductive organs grafted into open LLMs ([`clairnets`](https://github.com/emberian/clairnets)), ZFC Euclidean proof complexity (`birkhoff-asa`), complete-set integer function markets (`dclutch` / [`dragons-clutch`](https://github.com/emberian/dragons-clutch) / `joshi`), graph-coded cognitive learning (`abcdeez`), lockstep RTS binary-oracle verification ([`don`](https://github.com/emberian/don)), and rotating-frame sports physics ([`spindle`](https://github.com/emberian/spindle)).
 
 ---
 
-## What's Happening Right Now (`2026-11-14`)
+## What's Happening Right Now (`2026-11-27`)
 
-Full primary-source details for the mid-November wave live in **[Dossier 28](sources/strands/28-november-2026-midmonth-wave-qsag-obend-c3-compiler-audit-spice.md)**:
+Details and the commands behind every number are in **[Dossier 29](sources/strands/29-november-2026-late-wave-fn-keystones-qsag-quintic-chip-obend-cv-new-repos.md)**. It was a read-only survey: nothing was rebuilt, so build and timing claims are each repository's own.
+
+- **`fn`** (`origin/dev` @ `41228bb1eb`): 203 → 664 ACL2 books; 73 of 102 keystones discharged, up from 5. The 34 still owed are the ones the durability and refinement claims rest on (`fn2-commit-ack-implies-durable`, `fn2-turn-refinement`, the recovery set).
+- **`qsag`** (`main` @ `1966b08`, live work unmerged on `astra/master`): moved to the quintic field and deleted the quartic one; Lean grew from 70 files to 436. Johnson-radius soundness is still conditional on `NonExcludedDecompBound`. The hardware became its own repository, **`qsag-chip`** (`758e5e5`), whose signed-off GDSII predates its current RTL. **`dregg-sig`** is the same Rust under the dregg name, with zero drift.
+- **`obend`** (`d71edbbb1`) and **`obebuilder`** (`obb 0.8.0`): all four Stage-2C worktrees merged on Nov 16; cone transport receipts landed. The seL4 verifier and PQ-MPC crates were deleted on Nov 24, so the hardware-in-the-loop gate is further away than it was.
+- **`spice-smt-bench`** (`8e6973d`): 19 of 19 targets proved over the reals, up from 3. It is no longer Mathlib-free, 16 of its 22 theorems hold for the reals only, and decimal parsing still goes through binary64.
+- **`zkml-research`** (`83afcddd5`): all 24 Qwen3.5 layers proved in 94.7 s with a 134 ms verify. The composed soundness bound is open.
+- **`minidregg`** (`3cfc12070`): generic Simplex safety for any `n >= 3f+1`. Append flatness misses its own bound (1.88x to 2.32x against 1.59) while the board reads 0 red.
+- **`cv`** (`d9bdf27f`): 258 commits past `v0.19.3`, still untagged as `0.20.0`; Pi as the 23rd reader, native Antigravity support, Devin as a write target.
+- **New:** `keygate`, `landd`, `live-image-ml` (a resident calculus with HOL4, CakeML, Candle and Cubical Agda layers), `agentenvs` (agent-memory substrate studies), `defcon-table` (a seat at DEFCON for a language model), and `#upt_tooth`, obend's kernel-level mutation test carried onto a fork branch of an external Lean project.
+
+**What is proposed next:** [`PROGRAM-2026-11-27-end-of-month-campaign.md`](PROGRAM-2026-11-27-end-of-month-campaign.md), twenty-four projects with one re-runnable gate each. Eight finish work that is one push from a real claim, eight revive something stalled, and eight open new ground: a certified geospatial kernel, building control with proved safety invariants, spacecraft propagation with guaranteed bounds, a semantics of the GPU, and four more.
+
+<details>
+<summary>The mid-November wave (<code>2026-11-14</code>, Dossier 28)</summary>
 
 - **`qsag` (`629779a`)**: Eliminated every `Classical.choice` dependency across both `lean/` (`70` files) and Charon/Aeneas MIR proofs (`d415130`, replayed across 6 independent Lean kernels), mechanized `[CWYZ26]` trivariate Guruswami–Sudan / Hensel algebraic coding theory (`lean/Qsag/CodingTheory/*`, leaving Lemmas 4.5/4.7 `NonExcludedBound` open), benchmarked raw Vulkan SPIR-V Poseidon2 Merkle trees on RX 6750 XT (**38.77 ms** for $2^{20}$ leaves, **204.6×** CPU), and is actively wiring persistent GPU VRAM WHIR prover sessions + `AVX-512`/`GFNI`/`SHA-NI` kernels for Solana/Ethereum signature aggregation (`629779a`).
 - **`obend` (`16fed219`) & `obebuilder` (`obb v6`/`v7`, `aab42d2`)**: Wave C2 consolidated `72 → 9` GPU/Lower/Analysis modules, wired all **597/597 Tier-1 modules**, and **sealed Stage-B (`StageBInstances.lean` + `CathedralApex.lean`) with zero `*Obligations`** (`4d2cc0e0`); Wave C3 closed P0 soundness & numerical enclosure bugs (`SymbolicZk`, `CompileToPiop`, `Transcript`, `Enclosure`, `SosLyapunov`, `Flowpipe`). Active work is underway on semiconductor device verification (`Hardware/Device/{DriftDiffusion,Enclosure,Wafer}.lean`) and 4 Stage-2C worktrees (`cubical-core`, `live-cli`, `hw-silicon`, `pde-gpu`), supervised by `obebuilder` `obb v6`/`v7` (`lean/judge-fragment-restates-check`, 3-way proof/test/`#tooth` separation, HMAC-authenticated `JudgeReceipt`s).
@@ -47,19 +61,23 @@ Full primary-source details for the mid-November wave live in **[Dossier 28](sou
   - `fn` (`9849fcebe`) promoted `fn2` to repo root (`203` ACL2 books / `91.5K` LOC + `431.9K` LOC Lean 4) and published a candid Nov 13 assurance audit (`ASSURANCE-AUDIT-20261113.md`) documenting remaining `:owed` durability/refinement obligations, an executed counterexample to `durable-turn-inv-p`, and 6 falsifiable interface pilots (`P0`–`P5`).
   - `cv` (`v0.19.3` → `v0.20`) shipped unified SQLite `~/.clustervision/state.db`, Zstd-Seekable `packs/` + `cv serve --hub`, `cv blame`, `cv hook receipt`, and `cv lanes --stranded`.
 
+</details>
+
 ### Programme, Review & Provenance Documents
 
 | Date | Document | Scope & Role |
 |---|---|---|
-| **2026-11-14** | **[`sources/strands/28-november-2026-midmonth-wave-qsag-obend-c3-compiler-audit-spice.md`](sources/strands/28-november-2026-midmonth-wave-qsag-obend-c3-compiler-audit-spice.md)** | **Current Ground-Truth Synthesis:** `qsag`, `obend` Wave C3 + `obb v6`/`v7`, `compiler-audit` (126 bug classes), `spice-smt-bench`, active parallel fleet, and `cv` provenance & misconception errata |
-| **2026-11-14** | **[`INITIATIVES.md`](INITIATIVES.md)** | **Master Initiatives Register:** Updated Nov 14 status across `qsag`, `obend` (`O1`–`O7` Stage-B sealed), `obebuilder` (`obb v6`/`v7`), `compiler-audit`, `spice-smt-bench`, and parallel fleet repos |
+| **2026-11-27** | **[`sources/strands/29-november-2026-late-wave-fn-keystones-qsag-quintic-chip-obend-cv-new-repos.md`](sources/strands/29-november-2026-late-wave-fn-keystones-qsag-quintic-chip-obend-cv-new-repos.md)** | **Current ground truth:** `fn`, `qsag` and `qsag-chip`, `obend`, `spice-smt-bench`, `minidregg`, `zkml-research`, `cv`, and the new small repositories, with corrections to earlier pages |
+| **2026-11-27** | **[`PROGRAM-2026-11-27-end-of-month-campaign.md`](PROGRAM-2026-11-27-end-of-month-campaign.md)** | **Proposal:** twenty-four projects, each with a gate and a refuter, and the quota and machines to run them |
+| **2026-11-27** | **[`INITIATIVES.md`](INITIATIVES.md)** | **Initiatives register:** section 0 gives the Nov 27 status of every row and nine new rows |
+| 2026-11-14 | **[`sources/strands/28-november-2026-midmonth-wave-qsag-obend-c3-compiler-audit-spice.md`](sources/strands/28-november-2026-midmonth-wave-qsag-obend-c3-compiler-audit-spice.md)** | Mid-November synthesis: `qsag`, `obend` Wave C3 + `obb v6`/`v7`, `compiler-audit` (126 bug classes), `spice-smt-bench`, active parallel fleet, and `cv` provenance & misconception errata |
 | 2026-11-12 | [`PROGRAM-2026-11-12-obend-cathedral-and-trimodel-roadmap.md`](PROGRAM-2026-11-12-obend-cathedral-and-trimodel-roadmap.md) | Nov 12 `obend` Cathedral (`O1`–`O7`) & Tri-Model roadmap charter (now annotated with Nov 14 Wave C2/C3 post-execution status & errata) |
 | 2026-11-07 | [`ASTRA-DIRECTION-REVIEW-2026-11-07.md`](ASTRA-DIRECTION-REVIEW-2026-11-07.md) & [`DIRECTIVES-DIG-2026-11-07.md`](DIRECTIVES-DIG-2026-11-07.md) | Nov 7 `gpt-6-astra` direction review & directives dig (annotated with Nov 14 errata correcting false "exists nowhere" dismissals) |
 | 2026-11-05 | [`PROGRAM-2026-11-05-constructions-and-governance.md`](PROGRAM-2026-11-05-constructions-and-governance.md), [`SWARM-2026-11-05-SYNTHESIS.md`](SWARM-2026-11-05-SYNTHESIS.md) & [`LUCID-INTERVIEW-BRIEF-2026-11-05.md`](LUCID-INTERVIEW-BRIEF-2026-11-05.md) | Nov 5 technical AI governance baseline, 3-lane Opus/Codex foundation critique (narrow welds, smudge bounds), and Lucid Computing brief |
 
 ---
 
-## Site Map (10 HTML Monographs · 28 Primary-Source Dossiers)
+## Site Map (10 HTML Monographs · 29 Primary-Source Dossiers)
 
 Build locally with `python3 build_site.py`, or read online at **[emberian.github.io/whatember](https://emberian.github.io/whatember/)**:
 
@@ -70,6 +88,8 @@ Build locally with `python3 build_site.py`, or read online at **[emberian.github
    - **1D · Oct–Nov 2026 Stratum**: `svenvs` & `hol-reflection`, `verekos`, archived `o7vn` (`veri7vn`), `intmat2`, `negstab`, and Quinn Dougherty's `for-all-dev/forensics` spec-smell auditor.
    - **1E · `obend` Cathedral Charter & Initiatives Register**: Full rendered monograph of `PROGRAM-2026-11-12` + `INITIATIVES.md`.
    - **1F · Mid-Nov 2026 Wave (`qsag`, `obend` Wave C3, `compiler-audit`, `spice-smt-bench`)**: Full rendered monograph of Dossier 28.
+   - **1G · Late Nov 2026 Wave**: Full rendered monograph of Dossier 29.
+   - **1H · The End-of-Month Campaign**: The twenty-four proposed projects.
 2. **[`workload.html` — 02 · Workload Verification, Absence Proofs, zkML & vFHE](https://emberian.github.io/whatember/workload.html)**
    - Attested MMR non-omission queries (`MMR.lean:server_cannot_omit_position`), 3,522-LOC Lean 4 Brzozowski regex-complement DFAs (`Dregg2/Crypto/Deriv/*`), context-free parsing certificates (`Cfg.lean`, noting `AttestedAutomatonWeld8`'s lane-0 width seam documented in `SWARM-2026-11-05`), `Selvage` commit-then-audit (`AuditSampling.lean` + `AuthMapCommitment.lean` imported into `zkml-research`), exact block-32 `MXFP4` integer dot products, 0.72%-overhead MoE router binding, and $p_{61} = 2^{61} - 2^{54} + 1 = 127 \cdot 2^{54} + 1$ 3-adic cyclotomic inertia (`CyclotomicInertia.lean`, with $N=8192$ smudge constraints).
 3. **[`proxies.html` — 03 · Merkleized Agent Proxies, Capabilities & Verified Dataplanes](https://emberian.github.io/whatember/proxies.html)**
@@ -129,3 +149,4 @@ Build locally with `python3 build_site.py`, or read online at **[emberian.github
 | 26 | [`sources/strands/26-spindle-blackwing-audec-vidbox-physics-and-games-rescout.md`](sources/strands/26-spindle-blackwing-audec-vidbox-physics-and-games-rescout.md) | `spindle` (`RIG`), `don` (18.7M Binary-Oracle Trials), `automatafl`, `bw-exp0`/`bw-exp1`, `frisqueendom`, `audec`, `vidbox` & `plymouth-rock` |
 | 27 | [`sources/strands/27-cv-wesvet-breadstuffs-253-docs-and-swarm-science-rescout.md`](sources/strands/27-cv-wesvet-breadstuffs-253-docs-and-swarm-science-rescout.md) | `cv` (`v0.19.3`+, 22 Harnesses, OpenSession 0.3 IR), `wesvet` (156-Succession Study), `redregg`/`cxo`, `tokeman`, `phoenix` & 252 `breadstuffs/docs/` |
 | **28** | **[`sources/strands/28-november-2026-midmonth-wave-qsag-obend-c3-compiler-audit-spice.md`](sources/strands/28-november-2026-midmonth-wave-qsag-obend-c3-compiler-audit-spice.md)** | **Mid-Nov 2026 Wave:** `qsag` PQ Custody & WHIR Aggregation, `obend` Wave C3 + `obb v6`/`v7`, `compiler-audit` (126 Bug Classes), `spice-smt-bench`, Active Fleet & `cv` Errata |
+| **29** | **[`sources/strands/29-november-2026-late-wave-fn-keystones-qsag-quintic-chip-obend-cv-new-repos.md`](sources/strands/29-november-2026-late-wave-fn-keystones-qsag-quintic-chip-obend-cv-new-repos.md)** | **Late Nov 2026 Wave:** `fn` Keystones, `qsag` Quintic Cut, `qsag-chip`, `dregg-sig`, `obend` after Stage-2C, `cv` 0.20 Candidate, `keygate`, `landd`, `live-image-ml` & Register Corrections |
