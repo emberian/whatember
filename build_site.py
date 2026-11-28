@@ -486,6 +486,21 @@ def build_all():
     with open(os.path.join(ROOT, "PROGRAM-2026-11-27-end-of-month-campaign.md"), "r", encoding="utf-8") as f:
         campaign_md = f.read()
     tab_1h_monograph = render_markdown_to_monograph(campaign_md, prefix="idx-campaign")
+    tab_1i_monograph = render_markdown_to_monograph(
+        read_lines("strands/30-november-2026-nextember-eighteen-liml-audit-dsig-v2-hfhss.md", 1),
+        prefix="idx-nov28",
+        dossier_badge="Dossier 30 · 27 to 28 November 2026: nextember and its eighteen repositories, live-image-ml after its audit, dsig-v2, hfhss",
+        raw_dossier_file="strands/30-november-2026-nextember-eighteen-liml-audit-dsig-v2-hfhss.md",
+    )
+    nov28_banner_html = (
+        '<div class="callout" style="margin:0 0 28px 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">'
+        '<div><div class="callout-title">Nov 28, 2026 · <code>nextember</code>\'s eighteen, <code>live-image-ml</code> after its audit, <code>dsig-v2</code> and <code>hfhss</code></div>'
+        '<div>Eighteen repositories built from old, unbuilt ideas, with a third wave that built them and corrected their claims: a first strong-field reaction barrier in <strong><code>strongfield</code></strong>, self-application without the offline step in <strong><code>turchin</code></strong>, and an engine that closes 4 of 47 unseen steps in <strong><code>ochevidnost</code></strong>. <strong><code>live-image-ml</code></strong>\'s first run graded 12 real statements of 71; it now resumes a killed program on other machines by replay, with a HOL4 theorem. Two repositories started this day.</div></div>'
+        '<div style="display:flex;gap:8px;">'
+        '<a class="btn btn-primary" href="sources/strands/30-november-2026-nextember-eighteen-liml-audit-dsig-v2-hfhss.md" target="_blank">Read Dossier 30 ↗</a>'
+        '<a class="btn btn-ghost" style="color:var(--ink);border-color:var(--line);" href="https://github.com/emberian/nextember" target="_blank" rel="noopener">nextember ↗</a>'
+        "</div></div>"
+    )
     nov27_banner_html = (
         '<div class="callout" style="margin:0 0 28px 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">'
         '<div><div class="callout-title">Nov 27, 2026 · Late-November survey and the end-of-month campaign</div>'
@@ -514,6 +529,7 @@ def build_all():
     <section id="tab-exec" class="tab-panel active" role="tabpanel">
       {exec_cards_html}
       <hr style="margin:42px 0;border:0;border-top:2px solid var(--line);" />
+      {nov28_banner_html}
       {nov27_banner_html}
       {nov14_banner_html}
       {tab_1a_monograph}
@@ -539,6 +555,9 @@ def build_all():
     <section id="tab-campaign" class="tab-panel" role="tabpanel">
       {tab_1h_monograph}
     </section>
+    <section id="tab-nov28" class="tab-panel" role="tabpanel">
+      {tab_1i_monograph}
+    </section>
     """
     index_html = page_shell(
         "index.html",
@@ -554,6 +573,7 @@ def build_all():
             ("tab-nov14", "1F · Mid-Nov 2026 Wave (qsag, obend C3, compiler-audit, spice-smt-bench)"),
             ("tab-nov27", "1G · Late Nov 2026 Wave (fn, qsag-chip, obend, cv)"),
             ("tab-campaign", "1H · End-of-Month Campaign (24 projects)"),
+            ("tab-nov28", "1I · Nov 28 2026 (nextember, LIML, dsig-v2, hfhss)"),
         ],
         index_panels,
         "01 · Overview & Workshop Map",
@@ -1159,7 +1179,7 @@ def build_all():
     with open(os.path.join(ROOT, "triage.html"), "w", encoding="utf-8") as f:
         f.write(triage_html)
 
-    print("Successfully compiled all 10 HTML monograph pages across all 29 dossiers!")
+    print("Successfully compiled all 10 HTML monograph pages across all 30 dossiers!")
 
 
 if __name__ == "__main__":

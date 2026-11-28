@@ -12,6 +12,8 @@ artifact and re-runnable by a stranger, **L4** (**Golden**) composed with extern
 
 Read-only survey of 2026-11-27; evidence for every line is in [Dossier 29](sources/strands/29-november-2026-late-wave-fn-keystones-qsag-quintic-chip-obend-cv-new-repos.md). Nothing was rebuilt for this update, so "by the repo's account" means the repository's own documents say so. Sections I and II below are kept as they stood on 11-14 and 11-07; where this section disagrees with them, this section is the current one. What is proposed next is in [`PROGRAM-2026-11-27-end-of-month-campaign.md`](PROGRAM-2026-11-27-end-of-month-campaign.md).
 
+**2026-11-28:** rows for `nextember` and its eighteen repositories, `dsig-v2` and `hfhss`, and a new LI1 for `live-image-ml`, are in section 0-D, with evidence in [Dossier 30](sources/strands/30-november-2026-nextember-eighteen-liml-audit-dsig-v2-hfhss.md).
+
 ### 0-A. Rows carried from section I
 
 | ID | Head on 11-27 | What moved since 11-14 | Next-gate status | Rung |
@@ -41,7 +43,7 @@ Read-only survey of 2026-11-27; evidence for every line is in [Dossier 29](sourc
 | **ZK1** | Full-model inference receipt ([`~/dev/zkml-research`](file:///Users/ember/dev/zkml-research)) | `83afcddd5` | All 24 Qwen3.5 layers proved in 94.7 s; 134 ms verify; 3.87 MB receipt | **L3** | One composed soundness bound (weakest term is near 97 bits); proving on the GPU |
 | **KG1** | `keygate`: credential broker with capability tokens ([`~/dev/keygate`](file:///Users/ember/dev/keygate)) | `58d3732` | 20.4K lines of Rust, three hardening rounds, Linux only; never built on macOS | **L1–L2** | First real deployment: one lane, one provider, audit log reviewed |
 | **LD1** | `landd`: merge train and tree checker ([`~/dev/landd`](file:///Users/ember/dev/landd)) | `734b200` | 21.1K lines of Rust; 1,205 of 1,216 test cones on its private corpus still depend on the whole tree; no deployment | **L1** | Break the support-module dependency; one repository landed end to end with `keygate` and an `obb` receipt |
-| **LI1** | `live-image-ml`: a resident calculus with HOL4, CakeML, Candle and Cubical Agda layers ([`~/dev/live-image-ml`](file:///Users/ember/dev/live-image-ml)) | `83364c1` | 130 SML, 96 Agda, 70 Python files, published in one day; router and store are Python with tests only | **L1** | A recorded build of the mechanized layers at pinned versions; simulation for one whole authored turn |
+| **LI1** | `live-image-ml`: a resident calculus with HOL4, CakeML, Candle and Cubical Agda layers ([`~/dev/live-image-ml`](file:///Users/ember/dev/live-image-ml)). *Superseded by section 0-D.* | `83364c1` | 130 SML, 96 Agda, 70 Python files, published in one day; router and store are Python with tests only | **L1** | A recorded build of the mechanized layers at pinned versions; simulation for one whole authored turn |
 | **AE1** | `agentenvs`: agent-memory substrate studies ([`~/dev/agentenvs`](file:///Users/ember/dev/agentenvs)) | `7cdf769` | 11.9K lines of Python | **L1** | Larger N and a third model family before any claim leaves the repository |
 | **DT1** | `defcon-table`: a seat at DEFCON for a language model ([`~/dev/defcon-table`](file:///Users/ember/dev/defcon-table)) | `b6c4c7c` | Games so far were played through `allgame`; no full game on the standalone harness | **L1** | One full game on the standalone harness, recorded |
 | **UT1** | `#upt_tooth`: kernel-level mutation testing carried out of obend, on a fork branch of an external Lean project | `fd2ae632c8` | 38 `#upt_tooth`, 4 `#upt_vacuity_probe`, 9 `#upt_census` across 8 modules. Two of the five conjuncts of `unified_deployment_gate_sound` do not use the gate hypothesis; one receipt carries placeholder signatures | **L1** | Tighten that theorem; replace or delete the receipt |
@@ -53,6 +55,40 @@ Read-only survey of 2026-11-27; evidence for every line is in [Dossier 29](sourc
 - `crates/obend-sel4-verifier` and `obend-pq-mpc` (row O3) were deleted on 11-24.
 - `obb v6`/`v7` is now `obb 0.8.0`.
 - `fn`: "203 ACL2 books", "95 `:owed` stubs" and "pilots P0–P5" are all superseded.
+
+### 0-D. Rows opened or changed on 11-28
+
+Read-only survey of 2026-11-28; evidence for every line is in [Dossier 30](sources/strands/30-november-2026-nextember-eighteen-liml-audit-dsig-v2-hfhss.md). Nothing was rebuilt. LI1 below supersedes the LI1 row of 0-B.
+
+| ID | Initiative | Head | State | Rung | Next gate |
+|---|---|---|---|---|---|
+| **NX1** | `nextember`: a search of old forums and science fiction for ambitious unbuilt ideas, and the map of the eighteen repositories made from them ([`~/dev/nextember`](file:///Users/ember/dev/nextember)) | `556b7ca` | Two waves by language models (Gemini conducting, GPT-6.2 Astra building, other families reviewing), then a partial third wave by Claude sessions in 12 of the 18 repositories. Its own pages predate the third wave | **L0–L1** (per project below) | Bring `nextember`'s pages up to the third wave; one outside statement audit per project before a claim leaves its repository |
+| **LI1** | `live-image-ml` (LIML): save a running program, continue it on another machine, with a theorem that the continuation is the original's ([`~/dev/live-image-ml`](file:///Users/ember/dev/live-image-ml)) | `main` @ `ceafddb` | First run audited: 71 statements graded 12 real, 13 routine, 19 textbook, 15 definitional, 12 toy; first-run tree pruned to an `attic/`. Now: `resume_by_replay` over upstream CakeML, a vat killed and resumed on two other machines from its 256-byte journal, and a stateful worker proved to x64 and ARMv8 machine code. `safe_itree` is a hypothesis; no build log for `deep/` or `worker/` is committed | **L2** | Recorded clean build of the live tree with `deep/` and `worker/` (O14); one journalled vat for both residents (O17); `Eval` at the interaction-tree level (O18) |
+| **DV1** | `dsig-v2`: logic, automata and hypergraph structure compiled directly to polynomial IOPs, Lean 4.36.0 and Rust ([`~/dev/dsig-v2`](file:///Users/ember/dev/dsig-v2)) | `a13d69f` | Nine commits on 11-28. 10 crates with no external dependencies; Lean with no Mathlib and no `sorry`. No build log or benchmark output committed; the README does not separate modeled from measured figures | **L1** | A committed build log; benchmark outputs committed beside the bench programs; each size or time figure in the README marked modeled or measured |
+| **HF1** | `hfhss`: homomorphic encryption and matrix homomorphic secret sharing, verifiable encrypted compute, hardware co-design ([`~/dev/hfhss`](file:///Users/ember/dev/hfhss)) | `fc70df4` | 23 commits on 11-28. Headline speedups are `[Modeled]` (no accelerator run, ASIC not synthesized). Measured: one layer-0 MLP of Qwen3.5-0.8B under a single-process simulation of three semi-honest custodians with a trusted dealer. README theorem count (285) is stale (345 at head) | **L1** | One accelerator or FPGA run replacing a `[Modeled]` row; the 0.42 ms matvec run archived; the Lean build recorded |
+
+**The eighteen `nextember` repositories** (each at `~/dev/<name>`, `github.com/emberian/<name>`). "W3" is the number of commits after 2026-11-28 10:00. The open item is the first one in the repository's `OPEN.md`, or from `nextember/wave2/README.md` where there was no third wave.
+
+| Repository | Head | W3 | State after the last wave | Open |
+|---|---|---|---|---|
+| `strongfield` | `80af91d` | 14 | First reaction barrier in a strong field: H + H2 at 0.2 B0 perpendicular, 5.946 kcal/mol against 10.082 at zero field (FCI, London orbitals, double-zeta) | No independent London-orbital cross-check in a perpendicular field; larger basis; no reaction saddle found at 0.5 and 1.0 B0 |
+| `turchin` | `22f7344` | 22 | Self-application terminates without the offline step on a three-clause interpreter (312-rule compiler, from the run log, not a theorem); 33 of 34 modules build in one run | `Scp(sc, selfInterp)` for a recursive source language; `Scp(sc, sc)` |
+| `sentient-rights` | `465e82a` | 22 | Exact finite safety-game solver with losing witnesses (textbook, by its own account), custody and consent instances; whole tree builds; Rust runs Lean-printed contracts | Coalitions whose members see different things; constitution to safety predicate |
+| `gorodok` | `dc25d1b` | 9 | A data-driven town kernel and a 200-run census; Lean theorem covers the older engine only | One engine; the kernel's calibration law |
+| `casaudit` | `02cc8bb` | 23 | Certified elementary-integrability decisions for sums of rational multiples of exponentials (120 run: 50 yes, 70 no); 3,826-job build; 36 of 36 live checks | The `j = 0` term; logarithmic extensions; CAS output to statement |
+| `ochevidnost` | `ee55a8b` | 13 | Frozen engine on unseen pp. 59–61: 4 of 47 steps (1 unaided); teeth require refutation of the mutated statement | An engine measured on a page neither it nor its author has seen |
+| `feasnum` | `982a834` | 23 | Graded calculus with an exact reach bound, which it states is a small-model argument; build and replays recorded | A base theory (Mycielski 3.2 analogue); one calculus, not two |
+| `launchloop` | `0002557` | 5 | Closed-loop simulation: five spin-ups, five wall contacts, no launch | A turn-to-track matching section that survives the spin-up |
+| `orthogonal` | `516aa29` | 4 | Matter from the Dichronauts field is not stable once its grain may turn; Lean statement audit (13 of 60 do real work) | A stable solid from the world's own field |
+| `nexus` | `9a4955b` | 17 | Galaxy numbers recomputed independently; tolerance exchange with a machine-checked safety criterion | Exchange at 126 relays; Lean and Rust still separate |
+| `alchemy` | `47c2cea` | 5 | Two branches merged; two cubical axis orders still do not finish | Finish `ijk` and `jik`; unseeded emergence |
+| `femtosecond` | `a61d1ff` | 1 | No-packet GKR proof of the hand model, tests pass | Count the verifier's operations; blind forgery attempt |
+| `saltwater` | `11aa953` | 0 | Brine separates before boiling at 100 bar; flowing-fuel benchmark reproduced | Energy deposited at criticality for a reflected design |
+| `magmatter` | `d9fb462` | 0 | Atoms across seven core models; supercritical pairs | The periodic table; unbuilt merged tree |
+| `noreaction` | `3c5a245` | 0 | Evolved warp bubble disperses; negative-mass bound for a pocket drive | Newest Lean fails to build; a matter model that holds together |
+| `starkeeper` | `17aaf0d` | 0 | Thirty stellar tracks; flyby ensembles | Solar response measurement left running with nobody to collect it |
+| `dislocation` | `f253ef7` | 0 | Growth-front model: two arches that coexist, then close; no replicator | Unmerged bug-fix branch; main search has no result |
+| `toposophy` | `33c44c7` | 0 | Optimiser over 39 orders of magnitude in mass | A gate with gain, not a passive fork |
 
 ---
 
