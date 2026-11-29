@@ -5,7 +5,7 @@
 > address, CU figure and quote below was read from those files, not reconstructed. Where a fact could not be
 > verified, the text says so.
 >
-> **Scope boundary.** `/Users/ember/hellas` (hellas-ai upstream checkouts) is not inventoried here. That is a survey scope note, not a usage rule: projects should read those repos and depend on their crates at pinned git revs rather than re-implement them (Ember, 2026-11-28); just don't push to them. Upstream checkouts
+> **Scope boundary.** `/Users/ember/hellas` holds clones of open-source GitHub repos (github.com/hellas-ai and friends). It is not surveyed in this strand. Use it like any other open-source code: read it, depend on its crates, fork it. Upstream checkouts
 > (`mina-rust`, `openmina`, `snarky`, `o1js`, `proof-systems`, `nockchain`, `mina-state-proof`, `minataur2`,
 > `o1js-groth16`, `zkbox`) are third-party code kept as reading material. Each is labelled with its owner, and
 > any Ember commits inside it are counted separately.
