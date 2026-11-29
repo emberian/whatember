@@ -746,7 +746,7 @@ Three findings recur across independent instruments:
 | `~/dev/path-of-angels` | ember (7 commits, 08-04 → 05) | interactive web series / game platform with Lean semantics under `metatheory/Dregg2/Games/PathOfAngels/`. Off-strand, but it is a *home for minds* in fiction ("persistent attendants") | `L2` |
 | `~/sig/superintelligent.group` | a friend | security hardening only. Memory: "never run any of its code on the host" | n/a |
 | `~/PARAHEPTARCH/interface.cathedral.bucket` | Phoebe | archive seeding via Transmission RPC on :9091 | n/a |
-| `/Users/ember/hellas` | not ember's property | biographical context only | n/a |
+| `/Users/ember/hellas` | hellas-ai upstream (not inventoried here) | depend on its crates at pinned revs instead of re-implementing them; don't push to it | n/a |
 
 ---
 
