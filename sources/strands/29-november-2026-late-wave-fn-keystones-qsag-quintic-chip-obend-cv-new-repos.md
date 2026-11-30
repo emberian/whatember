@@ -351,7 +351,7 @@ Diff since `aab42d2`: 27 files, +1,690 / -277.
 
 ### 3. `/Users/ember/dev/qsag` (and `/Users/ember/dev/qsag-wt`)
 
-**What it is.** A Rust and Lean 4 suite for post-quantum threshold signing, signature aggregation by sumcheck and WHIR over the quintic Goldilocks extension, and classical-to-post-quantum key migration.
+**What it is.** A zero-dependency Rust and Lean 4 suite for post-quantum threshold signing, signature aggregation by sumcheck and WHIR over the quintic Goldilocks extension, and classical-to-post-quantum key migration.
 
 **HEAD.** `1966b087e` on `main`, equal to `origin/main`, 2026-11-23. 98 commits in window: 78 on `main`, 20 on side branches. Total reachable 121. Working tree clean.
 
