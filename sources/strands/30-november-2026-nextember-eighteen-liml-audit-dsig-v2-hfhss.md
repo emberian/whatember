@@ -205,8 +205,8 @@ From `nextember/wave2/README.md`, which marks what the harvester saw:
 **Checked by this reader** (counts at `a13d69f`):
 
 - "10-crate Rust workspace": `Cargo.toml` lists 10 members.
-- "zero-external-dependency": every `[dependencies]` entry in the ten crates is a `path` dependency on a sibling crate.
-- "Zero-Mathlib Lean 4.36.0": `lean/lean-toolchain` is `v4.36.0`; `lean/lake-manifest.json` has no packages.
+- "zero-external-dependency": every `[dependencies]` entry in the ten crates is a `path` dependency on a sibling crate. (True then; not a goal. dsig-v2 has since taken upstream `catena-lang` and its README no longer claims it.)
+- "Zero-Mathlib Lean 4.36.0": `lean/lean-toolchain` is `v4.36.0`; `lean/lake-manifest.json` has no packages. (True then; avoiding Mathlib was never a goal, and the module headers no longer say it.)
 - "`0 sorry`, `0 native_decide`": the words occur only inside doc comments of three files (`rg -n '\bsorry\b|native_decide' lean`); no `axiom` declaration.
 - Size: 45 Lean files, about 43,400 lines, 1,040 lines beginning `theorem` or `lemma`, and 157 occurrences of `#tooth`; about 43,500 lines of Rust.
 
@@ -220,7 +220,7 @@ From `nextember/wave2/README.md`, which marks what the harvester saw:
 
 **Modeled against measured, as the README marks it** (tags defined in its §1):
 
-- `[Modeled]`: the TPU v6e matrix-FHE figures ("2.08 ms/block", "10.3 µs per 256² matrix", "3.0× H100"; "TPU v6e roofline; no accelerator run"); the vFHE proving overhead (1.88×); the continual-learning step (0.989 s/step); and the ASIC (44.94 mm², "ASAP7 wire/area model of the PE array only; not synthesized or placed").
+- `[Modeled]`: the TPU v6e matrix-FHE figures ("2.08 ms/block", "10.3 µs per 256² matrix", "3.0× H100"; "TPU v6e roofline; no accelerator run"; the H100 and B200 ratios are external head-to-head verdicts and have since been dropped from the direction); the vFHE proving overhead (1.88×); the continual-learning step (0.989 s/step); and the ASIC (44.94 mm², "ASAP7 wire/area model of the PE array only; not synthesized or placed").
 - `[Reported]`: 0.42 ms CPU per matrix-HSS matvec ("source run not archived").
 - `[Mechanized]`: named Lean theorems, among them `traced_axis_hss_commutes`, `first_axis_hss_counterexample`, `damgard_divisible_modulus_carry_rounding`, `symphony_approx_slack_forgery`.
 - `[Measured]`: only what is in `validation/results/`.
