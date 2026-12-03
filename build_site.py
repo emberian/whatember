@@ -9,10 +9,25 @@ import html
 import os
 import re
 
-ROOT = "/Users/ember/dev/whatember"
+ROOT = os.path.dirname(os.path.abspath(__file__))
 SOURCES = os.path.join(ROOT, "sources")
 
 PUBLIC_GH_REPOS = {
+    "dragons-breath": "https://github.com/emberian/dragons-breath/blob/main/",
+    "dreggference": "https://github.com/emberian/dreggference/blob/main/",
+    "hfhss": "https://github.com/emberian/hfhss/blob/dev/",
+    "llama-dark-pouw": "https://github.com/emberian/llama-dark-pouw/blob/dark-pouw/",
+    "dsig-v2": "https://github.com/emberian/dsig-v2/blob/main/",
+    "panzk": "https://github.com/emberian/panzk/blob/main/",
+    "keygate": "https://github.com/emberian/keygate/blob/main/",
+    "aikwua": "https://github.com/emberian/aikwua/blob/main/",
+    "nextember": "https://github.com/emberian/nextember/blob/main/",
+    "live-image-ml": "https://github.com/emberian/liml/blob/main/",
+    "qsag-chip": "https://github.com/emberian/qsag-chip/blob/main/",
+    "dregg-sig": "https://github.com/emberian/dregg-sig/blob/dev/",
+    "landd": "https://github.com/emberian/landd/blob/main/",
+    "agentenvs": "https://github.com/emberian/agentenvs/blob/main/",
+    "defcon-table": "https://github.com/emberian/defcon-table/blob/main/",
     "qsag": "https://github.com/emberian/qsag/blob/main/",
     "obend": "https://github.com/emberian/obend/blob/dev/",
     "obebuilder": "https://github.com/emberian/obebuilder/blob/dev/",
@@ -383,7 +398,7 @@ def page_shell(filename, title, description, hero_html, subtabs, panels_html, fo
       <a class="brand" href="index.html">
         <span class="brand-mark">W</span>
         <span>whatember</span>
-        <small>what ember is up to · Nov 2026</small>
+        <small>what ember is up to · Dec 2026</small>
       </a>
       <nav class="main-nav" aria-label="Primary navigation">
         {"".join(nav_links)}
@@ -460,8 +475,8 @@ def build_all():
         init_nov12_md = f.read()
     tab_1e_header = (
         '<div class="callout" style="margin-top:0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">'
-        '<div><div class="callout-title">Cathedral Charter &amp; Master Initiatives Register (Updated Nov 14, 2026 · <code>obend</code> Wave C3 + <code>obb v6</code>/<code>v7</code>)</div>'
-        '<div>Consolidated cathedral architecture (<code>O1</code>–<code>O7</code>, <code>StageBInstances.lean</code> sealed with <code>0 *Obligations</code>), <code>obb v6</code>/<code>v7</code> anti-vacuity lints &amp; <code>JudgeReceipt</code>s, <code>Oracle7</code> severance, and cross-fleet initiative status.</div></div>'
+        '<div><div class="callout-title">Cathedral Charter &amp; Master Initiatives Register (Updated Dec 3, 2026 · 10-Repo Active Constellation + <code>obend</code> Cathedral)</div>'
+        '<div>Active Dec 3, 2026 ten-repository constellation (§0: <code>dragons-breath</code>, <code>dreggference</code>, <code>qsag</code>, <code>hfhss</code>, <code>llama-dark-pouw</code>, <code>panzk</code>, <code>dsig-v2</code>, <code>keygate</code>, <code>zkml-research</code>, <code>aikwua</code>) alongside the consolidated cathedral architecture (<code>O1</code>–<code>O7</code>, <code>StageBInstances.lean</code> sealed with <code>0 *Obligations</code>) and cross-fleet register.</div></div>'
         '<div style="display:flex;gap:8px;">'
         '<a class="btn btn-primary" href="https://github.com/emberian/whatember/blob/main/INITIATIVES.md" target="_blank" rel="noopener">Initiatives Register ↗</a>'
         '<a class="btn btn-ghost" style="color:var(--ink);border-color:var(--line);" href="https://github.com/emberian/whatember/blob/main/PROGRAM-2026-11-12-obend-cathedral-and-trimodel-roadmap.md" target="_blank" rel="noopener">Program Charter ↗</a>'
@@ -491,6 +506,21 @@ def build_all():
         prefix="idx-nov28",
         dossier_badge="Dossier 30 · 27 to 28 November 2026: nextember and its eighteen repositories, live-image-ml after its audit, dsig-v2, hfhss",
         raw_dossier_file="strands/30-november-2026-nextember-eighteen-liml-audit-dsig-v2-hfhss.md",
+    )
+    tab_1j_monograph = render_markdown_to_monograph(
+        read_lines("strands/31-december-2026-dragons-breath-solana-devnet-passkeys-streamreinspire.md", 1),
+        prefix="idx-dec03",
+        dossier_badge="Dossier 31 · 29 November to 3 December 2026: dragons-breath, Live Solana Devnet Custody and Inference Channels, Browser Passkey Proofs, and GPU StreamReinsPIRe (40 KB)",
+        raw_dossier_file="strands/31-december-2026-dragons-breath-solana-devnet-passkeys-streamreinspire.md",
+    )
+    dec03_banner_html = (
+        '<div class="callout" style="margin:0 0 28px 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">'
+        '<div><div class="callout-title">Dec 3, 2026 · <code>dragons-breath</code>, Live Solana Devnet <code>SBPFv3</code> Custody &amp; Channels, Browser <code>WebAuthn prf</code> Passkeys &amp; GPU <code>StreamReinsPIRe</code></div>'
+        '<div><strong><code>dragons-breath</code></strong> (<code>dc42c71</code>) splits exact <code>M31</code> tensor contractions across straggling/Byzantine devices (<code>DRGBRTH1</code>, <code>4,640 B</code> weightless Ramp + <code>RAA</code> Dual-LPN, <code>SmolLM2-135M</code> with <code>393,923</code> poisoned answers caught &amp; <code>0</code> honest blamed, <code>43</code> Lean 4.36 theorems). <strong><code>dreggference</code></strong> (<code>32a343f</code>) and <strong><code>qsag</code></strong> (<code>c80a6178</code>) run live on Solana Devnet (<code>84,957 CU</code> 1-tx PQ spend, <code>28.3k</code>/<code>42.3k CU</code> 2-tx <code>$DREGG</code> channel, <code>132,110 CU</code> <code>PTJ1</code> cheat conviction). <strong><code>hfhss</code></strong> (<code>bf148c6</code>) and <strong><code>llama-dark-pouw</code></strong> (<code>f707191ef</code>) ship <code>22.0×</code> RDNA3.5 <code>StreamReinsPIRe</code>, Maverick RAA, <code>C127</code> 1-limb uplift, and two-process TCP GPU workers; <strong><code>panzk</code></strong> (<code>746f7a3</code>) and <strong><code>dsig-v2</code></strong> (<code>08775e7</code>) prove 1-tap <code>WebAuthn prf</code> vaults + <code>DRGCHN01</code> delegation in browser <code>wasm32 +simd128</code>.</div></div>'
+        '<div style="display:flex;gap:8px;">'
+        '<a class="btn btn-primary" href="sources/strands/31-december-2026-dragons-breath-solana-devnet-passkeys-streamreinspire.md" target="_blank">Read Dossier 31 ↗</a>'
+        '<a class="btn btn-ghost" style="color:var(--ink);border-color:var(--line);" href="https://github.com/emberian/dragons-breath" target="_blank" rel="noopener">dragons-breath ↗</a>'
+        "</div></div>"
     )
     nov28_banner_html = (
         '<div class="callout" style="margin:0 0 28px 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">'
@@ -529,6 +559,7 @@ def build_all():
     <section id="tab-exec" class="tab-panel active" role="tabpanel">
       {exec_cards_html}
       <hr style="margin:42px 0;border:0;border-top:2px solid var(--line);" />
+      {dec03_banner_html}
       {nov28_banner_html}
       {nov27_banner_html}
       {nov14_banner_html}
@@ -558,11 +589,14 @@ def build_all():
     <section id="tab-nov28" class="tab-panel" role="tabpanel">
       {tab_1i_monograph}
     </section>
+    <section id="tab-dec03" class="tab-panel" role="tabpanel">
+      {tab_1j_monograph}
+    </section>
     """
     index_html = page_shell(
         "index.html",
         "whatember — what ember is up to",
-        "Working notebook and open map of what Ember is up to across post-quantum custody (qsag), OBend silicon & language, compiler auditing, verifiable compute, neurobiology, and swarm continuity.",
+        "Working notebook and open map of what Ember is up to across confidential inference & droplet computing (dragons-breath, dreggference, hfhss), post-quantum custody (qsag), semantic zkVMs & passkeys (panzk, dsig-v2), OBend silicon & language, compiler auditing, and swarm continuity.",
         hero_idx,
         [
             ("tab-exec", "1A · Workshop Map & Open Directions"),
@@ -574,6 +608,7 @@ def build_all():
             ("tab-nov27", "1G · Late Nov 2026 Wave (fn, qsag-chip, obend, cv)"),
             ("tab-campaign", "1H · End-of-Month Campaign (24 projects)"),
             ("tab-nov28", "1I · Nov 28 2026 (nextember, LIML, dsig-v2, hfhss)"),
+            ("tab-dec03", "1J · Dec 3 2026 (dragons-breath, Devnet, Passkeys, StreamReinsPIRe)"),
         ],
         index_panels,
         "01 · Overview & Workshop Map",
@@ -905,16 +940,16 @@ def build_all():
     atlas_html = page_shell(
         "atlas.html",
         "07 · Searchable Master Atlas: Repositories, Posters & Theorem Signatures — whatember",
-        "Complete searchable index and primary-source theorem/code signature atlas of Ember's repositories, 65+ technical posters, and 28 source dossiers.",
+        "Complete searchable index and primary-source theorem/code signature atlas of Ember's repositories, 65+ technical posters, and 31 source dossiers.",
         hero_at,
         [
             ("tab-repos", "7A · Repositories & Primary-Source Code/Theorem Signatures"),
             ("tab-microsites", "7B · `dregg.net` Route & Information Architecture Atlas"),
             ("tab-posters", "7C · 65+ Posters: Typst EN/ZH Series, HTML Broadsides & 49 ASCII Posters"),
-            ("tab-papers", "7D · All 28 Raw Primary-Source Dossiers (`sources/01..28`)"),
+            ("tab-papers", "7D · All 31 Raw Primary-Source Dossiers (`sources/01..31`)"),
         ],
         atlas_panels,
-        "07 · Searchable Master Atlas (Full Dossier 06 §5–§6 & 28-Dossier Index)",
+        "07 · Searchable Master Atlas (Full Dossier 06 §5–§6 & 31-Dossier Index)",
     )
     with open(os.path.join(ROOT, "atlas.html"), "w", encoding="utf-8") as f:
         f.write(atlas_html)
@@ -1179,7 +1214,7 @@ def build_all():
     with open(os.path.join(ROOT, "triage.html"), "w", encoding="utf-8") as f:
         f.write(triage_html)
 
-    print("Successfully compiled all 10 HTML monograph pages across all 30 dossiers!")
+    print("Successfully compiled all 10 HTML monograph pages across all 31 dossiers!")
 
 
 if __name__ == "__main__":
