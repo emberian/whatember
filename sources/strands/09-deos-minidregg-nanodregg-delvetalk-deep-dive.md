@@ -19,7 +19,7 @@ a dregg thing", 10-01).
 | DelveTalk memory (12) | `~/.claude/projects/-Users-ember-dev-delvetalk/memory/` | the `foundation` takeover, "horseshit", posting-first, tulip privacy |
 | obend memory (16) | `~/.claude/projects/-Users-ember-dev-obend/memory/` | modularity-first, no naive harness, ground-yourself-before-fanout |
 | DreggNet memory (30) | `~/.claude/projects/-Users-ember-dev-DreggNet/memory/` | abandon-vs-operate, converged architecture, firmament/seL4, drorb |
-| claudesplosion memory (4) | `~/.claude/projects/-Users-ember-dev-claudesplosion/memory/` | staffing (Sonnet fan-out, Opus review), hbox push route |
+| claudesplosion memory (4) | `~/.claude/projects/-Users-ember-dev-claudesplosion/memory/` | staffing (Sonnet fan-out, Opus review), host-A push route |
 | review corpus | `~/dev/claudesplosion/{00..23,mini-1..6,99-SYNTHESIS,bakeoff/VERDICT}.md` | the 23+6 lane review, the bake-off numbers |
 | retros | `~/dev/redregg/work/{RETRO-20261008,DECISIONS-FOR-EMBER-20261008,OB-WORLD-DESIGN-20261008,ARCHITECTURE-20261016,CYCLE-TIME-20261016,RECOVERY-20261016}.md` | why Mini was slow; why the swarm was frozen |
 | the Discord bridge synthesis | `~/dev/aidev/docs/synthesis/bridge.md` §7, raw export `~/Downloads/bridge-corpus/dregg-metaconsequences-arendt-context-Bridge-1518087741525459064.txt` | the three unanswered holes, verbatim |
@@ -283,7 +283,7 @@ subagents for independent work, plain Opus for source review") is its staffing r
 **Struggling / Needs Ember's Human Attention.** Bread's J8 may be expressible with a "latch" law; the
 lane "wrote the law out but did not run it". Bread's 200 s Lean init per process (issue #86) was
 narrowed to 8 s by `6ecf9dfc1` on 10-01. Persvati's 160 bake-off predecessor directories stay by
-Ember's decision (`persvati-datamodel-dirs-stay.md`).
+Ember's decision (`host-C-datamodel-dirs-stay.md`).
 
 ---
 
@@ -324,7 +324,7 @@ polarity-only audit and was then proved false (`OB2_depth_composition_false`, th
   one store `Π₀ a, Option (V a.1)`, one patch type, sparse Merkle root with openings, history = fold +
   checkpoint + suffix, conservation as the kernel of a homomorphism. `wave-s4` UMBRELLA GREEN with
   journey J0–J8 + K4. Product M3–MJ (provisioning, ssh shell, Hermes via MCP, grain running, M7
-  byte-identical candidate). dregg-workhorse chosen as the first public Mini node.
+  byte-identical candidate). host-E chosen as the first public Mini node.
 - 10-01 (`project-no-proof-system-in-mini-admission.md`): *"Nothing at admission verifies a proof.
   `Pred.witnessed vk` COMPILES TO CONSTANT FALSE in the policy circuit."* Decision: proofs stay an empty
   optional carrier slot; Selvage stays research. Scope addendum: Mini's user compute is NOCK programs
@@ -388,7 +388,7 @@ tear' and never started it (ember, 2026-10-13: 'are we just stuck in an attracto
 web, and ssh ON). **[2026-11-14 Update]**: Rather than freezing on Nov 11, `minidregg` remained **actively developed
 through Nov 14, 2026** (`origin/main` `c60818647`, `append-growth` `5e05cf4fc`, `315` lane entries in `minidregg-lanes`),
 advancing retained-mode append-growth indexing and `HostRefinesWorldCore` refinement alongside `obend` (see
-[Dossier 28 §4.2](file:///Users/ember/dev/whatember/sources/strands/28-november-2026-midmonth-wave-qsag-obend-c3-compiler-audit-spice.md)). README today: *"Lean decides what is allowed.
+[Dossier 28 §4.2](https://github.com/emberian/whatember/blob/main/sources/strands/28-november-2026-midmonth-wave-qsag-obend-c3-compiler-audit-spice.md)). README today: *"Lean decides what is allowed.
 Rust handles the physical edges … `World.admit` in `Kernel/World.lean` is the model of a world
 transition; `Kernel/HostRefinesWorldCore.lean` proves that the Host's deployed path
 (`DurableDataIntent.execute`) refines it."*
@@ -418,7 +418,7 @@ ground's snapshot, not a re-hash", `c4ecabe0f` "hold served cell state in a pers
   `board/{README,RULINGS,REDS,COSTS}.md`, `board/seats/*.md` (apps-hermes, build-loop, explorer,
   host-execution, infra, member-side, privacy, read-path, store-retained), no integrator agent.
 
-**Maturity Level:** **L4 Deployed** (demo at demo.dregg.online on dregg-forge nspawn `demo`, rehearsal 3
+**Maturity Level:** **L4 Deployed** (demo at demo.dregg.online on host-D nspawn `demo`, rehearsal 3
 lineage; batch 4 `b9450147f` the green fallback) with a **L3** kernel (`deployed_refines_step` proved).
 Main is red (5) on 11-01.
 
@@ -508,7 +508,7 @@ of 33 passages and 14 credited hands).
 
 **Deployments.** gsb at `https://gsb.fg-goose.online` (by invitation, did:web repository) and the open
 town **obend** at `https://obend.fg-goose.online` (live 10-14 ~00:55 UTC, data
-`/var/lib/delvetalk-open/v1`), both on dregg-workhorse, both edition 20 (`160d4cab`: "both towns serve
+`/var/lib/delvetalk-open/v1`), both on host-E, both edition 20 (`160d4cab`: "both towns serve
 ca9e5b645192 (foundation 37640349, edition 20)"). Carries replaced wipes from 10-12 (no-wipe gate:
 genesis refuses over a living town without `--wipe-with-the-owners-word`).
 
@@ -645,7 +645,7 @@ Testground: kernel compiled to WebAssembly (0.8 MB gz, a write in ~10 ms, byte-i
 visitor's own follower refuses them by name. 10-27 confinement: bwrap replaced by Landlock + two seccomp
 allowlists (`7ec9456`).
 
-**Wind-down** (`project-nanodregg-wound-down.md`, 10-27 ~19:40Z): unlanded work on hbox (`~/nd-land`,
+**Wind-down** (`project-nanodregg-wound-down.md`, 10-27 ~19:40Z): unlanded work on host-A (`~/nd-land`,
 `/tank/dregg-build/nanodregg/wt`) — causal pins, the apex/wiring stack (spec4, built not pushed), the
 bytes meter KERNEL-78, ops landings, the bar's fsync cut, carry, EXACT, SURFACE-2; three outside critiques
 unread. Ember's retrospective: *"too many parallel lanes, each stutter-stepping … the program-logic and
@@ -669,7 +669,7 @@ Lean grew to 269K in eleven days.
 reading of laws, graded effects, and the lying-writer testground are the strongest design results of
 October; obend's GROUNDING lists nano's `decisions/lang.md` (7,285 lines, LANG-8..95) as a source.
 
-**Struggling / Needs Ember's Human Attention.** The hbox `~/nd-land` stacks are unlanded and their lanes
+**Struggling / Needs Ember's Human Attention.** The host-A `~/nd-land` stacks are unlanded and their lanes
 were killed mid-step; resuming them needs `cv` adoption of transcripts, which only Ember can authorize
 since the project is frozen.
 
@@ -705,7 +705,7 @@ Ember's obend rulings (memory): modular from day one — every file a `module`, 
 iteration times and utter lack of useful modularity"* (10-29); *"naive measurements often become folly
 … let's take the strongest/best version of the ideas, let's not have named gaps"*; grounding reads are
 done by the synthesizer, not fanned out (*"Fanning out reading work is how we fail to actually have what
-we need in our context window"*). Builds on hbox; dregg-build2 was given to obend on 10-31.
+we need in our context window"*). Builds on host-A; dregg-build2 was given to obend on 10-31.
 
 The last Claude commits are the `Lower` series (Opus, 10-31 20:48–21:15): `8895193` "Lower (1): Lean-lite,
 the fragment of Lean's kernel terms lowered to Core4" → `8344cdf` "lower_sound, by simulation, and two
@@ -873,7 +873,7 @@ Verbatim from the raw export:
 | Mini first / head | `e6a32c4c3` 08-07 / `c4ecabe0f` 10-31; green `83e926874`; batch 4 `b9450147f` |
 | Mini drain status | main `5896a594`, kernel train `8e37e22d`; resumed main `2c27b08b` |
 | Mini seat/infra | `cd493933f` 10-31 |
-| bake-off trees | `persvati:/home/ember/build/bakeoff-20260929/`, `hbox:/tank/dregg-build/bakeoff-20260929/` |
+| bake-off trees | `host-C:/home/ember/build/bakeoff-20260929/`, `host-A:/tank/dregg-build/bakeoff-20260929/` |
 | Bread landing 09-30 | `c4fb8e9c7 → 292829518` (110 commits) |
 | delvetalk v1 | `adda16ec` → `625da35e` |
 | delvetalk2 foundation | head `fb217996`; edition 20 roll `160d4cab`; Bend origin `dcab86da8f…` |

@@ -78,7 +78,7 @@ Rules that make the ladder real (they are the lessons already paid for, now as g
 - **No mirrors, no twins.** A Rust reimplementation that is "equivalent" to the Lean is a mirror unless the
   equivalence is a theorem or a byte-identity receipt.
 - **Refute-then-repair.** A refutation lane must land the repaired statement in place.
-- **Counts over clocks.** Field-op counters are the cost model; hbox wall clock is a calibration.
+- **Counts over clocks.** Field-op counters are the cost model; host-A wall clock is a calibration.
 - **Narrow tests.** `-E 'test(...)'`, never bare `-p`.
 
 ## 2. The portfolio, placed on the ladder, grouped by governance claim
@@ -90,7 +90,7 @@ or correct its own rung with a witness.
 
 | Construction | Where | Rung now | Next rung gate |
 |---|---|---|---|
-| Commit-then-audit theorem (three legs, adaptive, fail-closed) | `minidregg/Selvage/AuditSampling.lean` | L1 (0 sorry) | L2: instantiate the abstract checker with FlashProve's `cp_verify` as the audited proof (ε_chk from their theorem), a drand/pqvrf beacon as the ε_beacon leg, and a Blake3 MMR of request commitments as the ε_bind leg; emit a Rust auditor whose alarm routes through the Lean predicate. L3: run it over 10k Maverick requests on hbox/VCF cluster with injected corruptions; publish `E[C_τ]` vs 1/q. |
+| Commit-then-audit theorem (three legs, adaptive, fail-closed) | `minidregg/Selvage/AuditSampling.lean` | L1 (0 sorry) | L2: instantiate the abstract checker with FlashProve's `cp_verify` as the audited proof (ε_chk from their theorem), a drand/pqvrf beacon as the ε_beacon leg, and a Blake3 MMR of request commitments as the ε_bind leg; emit a Rust auditor whose alarm routes through the Lean predicate. L3: run it over 10k Maverick requests on host-A/VCF cluster with injected corruptions; publish `E[C_τ]` vs 1/q. |
 | Native-format exactness (MXFP4 13-bit block dots, E8M0 spread) | `zkml-research/phase0`, `docs/mx-formats.md` | L1/L2 (measured, census) | L2: a Lean statement that an MXFP4 block dot in the prover field equals the OCP reference, order-independent; L3: FlashProve proves a *4-bit conversion*; show the delta between their integer model and the shipped MXFP4 gpt-oss checkpoint as a concrete Zamir-style steering budget, or show it is zero. |
 | Model identity registry v2 (per-expert Poseidon2 roots, router binding) | `zkml-research/registry`, `notes/moe-router-binding.md` | L1 design, v1 tool L3 | L2: implement v2 commitment for gpt-oss-20b in the prover field; prove `R_{ℓ,e}` opening binds the active expert; L3: cross-check against FlashProve's published Maverick commitment ID (can one registry entry name both?). |
 | Boundary-not-interior matmul (sumcheck virtualization, 78-308x) | `Assurance/ZkmlMatmulSumcheck.lean`, `boundary_exchange_rate.py` | L1 + counts | L2 via COMPOSITIONS C1 (Dumas-Kaltofen-Villard certificates + proved FS compiler): Freivalds/rank certificates as the audited object. SASH already uses Freivalds for weights; ours is the proved transform. |
@@ -115,7 +115,7 @@ or correct its own rung with a witness.
 | Multi-vendor quote verifier | `tee-verify` (Nitro, SNP, TDX) | L2 (audited 07-25) | L3: verify a live Tinfoil/Lucid TDX quote and an NVIDIA CC GPU attestation report (H100 CC mode) offline; publish the parsed evidence. L4: VCF cluster, bare metal, B300 TEE-I/O. |
 | Residual trust forgery experiment | `degg-research/.../residual_trust.rs` | L3 | L4: same construction over AIAB's one-bit report (what can an honest-looking enclave forge if the logger omits?). |
 | Verified HTTP dataplane / in-path device | `orb`, `ServeExportServes.lean`, `drorb` | L2 (1,868-byte verified loop) | L3: an in-path "receipt NIC" that commits flow-header hashes to an MMR (Lucid's TAP evidence plane) running the verified loop. Long horizon; name it, do not start it before G-A/G-B L3s. |
-| Side-channel workload identification | none | L0 | Decide: ignore (their physics, not ours) or reproduce 2609.00309 on hbox GPUs with their released dataset as an L0->L1 scouting note. I recommend ignore until a VCF slot exists. |
+| Side-channel workload identification | none | L0 | Decide: ignore (their physics, not ours) or reproduce 2609.00309 on host-A GPUs with their released dataset as an L0->L1 scouting note. I recommend ignore until a VCF slot exists. |
 
 ### G-D. "Every agent action was admitted, metered and receipted" (agent provision)
 
@@ -170,7 +170,7 @@ without a construction above that consumes the answer.
 2. Lane A: AuditSampling checker instantiation + Rust auditor + beacon leg. Gate: L2 with injected-corruption
    counts matching `1/q` within sampling error.
 3. Lane B: substring-at-position certificate (Lean statement + Rust receipt + verifier CLI) over `AttestedAutomatonWeld8`.
-   Gate: L2, then the 1M-document Count=0 run on hbox under `swarm-build`.
+   Gate: L2, then the 1M-document Count=0 run on host-A under `swarm-build`.
 4. Lane C: `mmr-evidence/v1` behind AIAB's `InputVerifier` interface, with the equivocation test. Gate: L2;
    hand to Quinn as a PR against a fork.
 5. Root: F7 note (tolerance is a channel, for recompute), and the C8 ruling draft for you to sign.

@@ -4,10 +4,10 @@
 > **2026-11-14 Ground-Truth Audit Errata (see [`Dossier 28`](sources/strands/28-november-2026-midmonth-wave-qsag-obend-c3-compiler-audit-spice.md)):**
 > Direct source inspection across `~/dev` uncovered seven places where this Nov 7 grep-based dig falsely marked already-implemented work as *"not started / exists nowhere"*, or cited already-repaired defects:
 > 1. **Directive 5 (`wp`-style circuit derivation):** `breadstuffs/metatheory/Dregg2/Circuit/Derive/{WpGenerator,WpDescriptor}.lean` (`derive_sat_iff_exec`) and `DirectLogicProgramIR2` (`520727fb2`) already existed (now also `Obend/Logic/CircuitDerive.lean`).
-> 2. **Directive 6 (Proof repair / patching):** Missed `/Users/ember/dev/lean-transport` (`34aa8f5`, `44fae29` on Nov 7) and `breadstuffs/metatheory/Dregg2/Metatheory/CertifiedPresentation{Change,FibredCCC}.lean` (now also `Obend/Repair/*`).
+> 2. **Directive 6 (Proof repair / patching):** Missed `~/dev/lean-transport` (`34aa8f5`, `44fae29` on Nov 7) and `breadstuffs/metatheory/Dregg2/Metatheory/CertifiedPresentation{Change,FibredCCC}.lean` (now also `Obend/Repair/*`).
 > 3. **Directive 10 (DAG PCD):** `minidregg` `lane/pcdsystem` (`c3c2012c3`) mechanized `Selvage/DagPcd.lean` (now also `Obend/SymbolicZk/DagPcd.lean`).
 > 4. **Directive 14 (Datalog execution certificates):** `breadstuffs/metatheory/Dregg2/Datalog/{FixpointCert,StratifiedCert,Aggregates,SafeCoincidence,JoinClosure}.lean` + `lake exe datalog-check` had already landed on `breadstuffs` `main` Nov 5–6 (`1ea68b56f..64e2caf1b`; now also `Obend/Logic/DatalogCert.lean`).
-> 5. **Directive 17 (Solana in Lean):** `/Users/ember/dev/dclutch` (`6967e79cb`, 256 Lean 4 files / 76.6K LOC, `0 sorry`) models Solana SBF ELF lifting (`qedsvm`) and 8 Solana SBF programs in Lean 4.
+> 5. **Directive 17 (Solana in Lean):** `~/dev/dclutch` (`6967e79cb`, 256 Lean 4 files / 76.6K LOC, `0 sorry`) models Solana SBF ELF lifting (`qedsvm`) and 8 Solana SBF programs in Lean 4.
 > 6. **Directive 19 (Hypergraph rewriting):** Missed `breadstuffs/metatheory/Dregg2/Hyperedge.lean` and `obend/lean/Obend/Hardware/{OpenHypergraph,Square,Hvm}.lean`.
 > 7. **`Selvage/Commitment.lean` injective binding claim:** Repaired in `minidregg` `7b3468acf` via `Selvage/AuthMapCommitment.lean` (`opened_word_or_collision`, now also in `zkml-research/selvage`). And Directive 23 (turn-level non-STARK proving modalities) is now shipped on `breadstuffs` `origin/main` `18b3abebf` (`Turn::is_coordination` → `not_required`).
 
@@ -20,7 +20,7 @@ Trigger (ember, 2026-11-07, `cc:78fef112-a52f-425f-8503-f3fa24ff087c`):
 
 **Method.** I took ember's typed prompts from every Claude Code `history.jsonl` root (`~/claude`, `~/medium-old-claude`,
 `~/claude-bup-2-16`, `~/claude-mid-pyana`, `~/.claude-2026-06-26`, `~/.claude-2026-08-04`,
-`~/.claude-10-03`, live `~/.claude`, and the persvati mirror in `aidev/raw/persvati`) plus `~/.codex/history.jsonl`.
+`~/.claude-10-03`, live `~/.claude`, and the host-C mirror in `aidev/raw/host-C`) plus `~/.codex/history.jsonl`.
 I kept the dregg-family project directories (breadstuffs, minidregg, DreggNet, zkml-research, degg-research,
 redregg, whatember, drorb, dregg-microsites), and also prompts from `~`, aidev, obend and dragons-clutch that hit
 proof-system or governance keywords. Then I deduplicated the set and filtered it to substantive prompts. That left
@@ -57,7 +57,7 @@ has drifted from view.
   the 08-14 retraction in `zkml-research/docs/COST-MODEL.md`, prompted by ember: "THE CLOCK DATA IS NOT SOUND". But
   the next gates in `INITIATIVES.md` are mostly runs: row 14 wants "one hour on a B300/B200", row 17 wants a Kaggle
   dry run for each workload, and row 3 is waiting on a run of record. The three experiments that
-  `SWARM-2026-11-05-SYNTHESIS.md` asks for first are all hbox runs. No row in the register is an analytic
+  `SWARM-2026-11-05-SYNTHESIS.md` asks for first are all host-A runs. No row in the register is an analytic
   construction. §2 below lists the ones ember asked for.
 
 ### 2. Exactly one circuit, derived from Lean, and never a hand-written AIR
@@ -256,7 +256,7 @@ has drifted from view.
   (2026-11-06, `cc:78fef112-…`). Earlier: "isn't things going to get expensive at actual-realistic market sizes..?"
   (2026-07-17, DreggNet, `cc:c18f4027-…`) and "what if the data was already primarily resident on the GPU?" (07-18,
   same).
-- **Status: partly done.** Register row 18 is at L0→L1, with deviceless TPU compiles on hbox and a bound calculator.
+- **Status: partly done.** Register row 18 is at L0→L1, with deviceless TPU compiles on host-A and a bound calculator.
   The "synthetic" part of the request, a static check that proves a kernel sits at its bound, is the next gate and has
   not been built.
 
@@ -385,7 +385,7 @@ executable consumer. None of them needs a GPU.
    `COST-MODEL.md`'s counts (field multiplications, hash permutations, queries, opening sizes) into a total function of
    `(field, extension, blowup, queries, grinding, regime)`, with security drawn from `TwoRegimeQueryBudget`. Then prove
    that the chosen parameters are Pareto-minimal over a finite grid. Checking the grid with `#guard` or a compiled exe
-   is fine (memory: compiled checks over the kernel). This replaces the hbox `recursion_tower_profile` sweep as the
+   is fine (memory: compiled checks over the kernel). This replaces the host-A `recursion_tower_profile` sweep as the
    thing that decides F2. The run becomes a single calibration.
 
 4. **A lower bound for a DeFi relation** (directive 16). State and prove, for a given arithmetization class (degree d,
@@ -461,7 +461,7 @@ executable consumer. None of them needs a GPU.
    (10-28, for fn2), and natural transformations and "where structure survives transportation" (11-06, codex). The
    program has many measurements and few derivations.
 6. **Against naive empiricism.** The 08-14 clock retraction, 10-27, 10-29, 10-31 and today. Ember respects
-   measurement ("perf numbers on `hbox`", 07-14), but wants it to calibrate a model, not stand in for one.
+   measurement ("perf numbers on `host-A`", 07-14), but wants it to calibrate a model, not stand in for one.
 7. **Frontier research, then our own synthesis.** "we don't want to merely fart out something any grad student could
    have done" (08-06); "implementing good ideas that just never have been combined yet (either because nobody thought
    of it or because it was too hard before AI)" (08-13, `cc:ca67a4c1-…`); "have we learned anything about advancing

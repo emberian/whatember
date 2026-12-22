@@ -1,11 +1,11 @@
 # Strand 12 — Markets & Mechanism Design, Solana Trading Observatories, and the Mina / Kimchi / FRI ZK Vertical
 
-> Primary-source dossier. Compiled 2026-11-02 from the repositories under `/Users/ember/dev/`, their git logs,
+> Primary-source dossier. Compiled 2026-11-02 from the repositories under `~/dev/`, their git logs,
 > their in-tree handoffs, and the Claude memory stores under `~/.claude/projects/*/memory/`. Every commit hash,
 > address, CU figure and quote below was read from those files, not reconstructed. Where a fact could not be
 > verified, the text says so.
 >
-> **Scope boundary.** `/Users/ember/hellas` holds clones of open-source GitHub repos (github.com/hellas-ai and friends). It is not surveyed in this strand. Use it like any other open-source code: read it, depend on its crates, fork it. Upstream checkouts
+> **Scope boundary.** `~/hellas` holds clones of open-source GitHub repos (github.com/hellas-ai and friends). It is not surveyed in this strand. Use it like any other open-source code: read it, depend on its crates, fork it. Upstream checkouts
 > (`mina-rust`, `openmina`, `snarky`, `o1js`, `proof-systems`, `nockchain`, `mina-state-proof`, `minataur2`,
 > `o1js-groth16`, `zkbox`) are third-party code kept as reading material. Each is labelled with its owner, and
 > any Ember commits inside it are counted separately.
@@ -48,9 +48,9 @@
 |---|---|---|---|
 | dragons-clutch (gen-1) | WAVE runtime ELF `0d52c561…` (2,149,672 B), 101 gates (`2,424` `main` / `4,878` `market-theory-support4` / `11,176` `--all` commits) | **Compost/Superseded** (by design) | Publication host only; the `dclutch/` subtree cut is manual |
 | dclutch (gen-2) | Cohort 17, 8 programs, integer complete-set collateral + KKT LP duality + Base-2 Q62 LMSR (zero float Bregman projection) | **L4 Deployed (devnet)**, partly L3 | Fresh all-eight cohort from current source; ProgramTests that compile but have never run (`degg-research` at `8af679e`, 113 commits) |
-| joshibot | Hardened sentinel + Lean `joshi-oracle` kernel + desk | **L4** (desk on hbox), sentinel deliberately dead | Desk substrate collapse finished 09-03; research substrate move still owed |
+| joshibot | Hardened sentinel + Lean `joshi-oracle` kernel + desk | **L4** (desk on host-A), sentinel deliberately dead | Desk substrate collapse finished 09-03; research substrate move still owed |
 | joshi | 37-crate Rust observatory, Jupiter study corpus | **L2 Prototype**, Frozen-for-Rethink | No signer, by design; Jupiter: the one survivor needs order-book capture |
-| ltshitcoims | Runbook / FINDINGS / ATTRACTOR / units | **L4 ops notes** | Disk-full incident class on hbox root |
+| ltshitcoims | Runbook / FINDINGS / ATTRACTOR / units | **L4 ops notes** | Disk-full incident class on host-A root |
 | Lean Kimchi/Pickles verifier (breadstuffs) | Accepts real Devnet block 539508 | **L3** (arithmetic core) | P4 transcript-equality binding (the crux) and the Wrap group check |
 | plonky3-bn254-wrap / dregg-gnark-wrap | Step 1 green; Groth16 scaffold verifies | **L2** | Step 2: emit OuterStarkConfig from the recursion fork |
 | p3rec-* | 24 upstream-shaped fixes on Plonky3-recursion | **L3** | 2 general fixes drafted for upstream, never sent |
@@ -65,7 +65,7 @@
 
 | Fact | Value | Source |
 |---|---|---|
-| Path | `/Users/ember/dev/dragons-clutch` | — |
+| Path | `~/dev/dragons-clutch` | — |
 | Remote | `github.com/emberian/dragons-clutch` | `dclutch-successor-repo-topology.md` |
 | Commits, all refs | **11,176** | `git rev-list --all --count` |
 | Refs/branches | 379 (≈300 stale `agent/*`) | `git branch -a \| wc -l` |
@@ -191,7 +191,7 @@ PYTH-FIXTURE-001 and PRICE-GATE-HULL-001. The last carried *"Requirement and sha
 
 | Fact | Value |
 |---|---|
-| Path | `/Users/ember/dev/dclutch` (no remote; published through the dragons-clutch subtree) |
+| Path | `~/dev/dclutch` (no remote; published through the dragons-clutch subtree) |
 | Commits | **6,864** all refs; 6,831 on `main` |
 | Span | 2026-08-24 → 2026-09-09 |
 | Last implementation commit | `9ae8e0dab` "trading: admit exact reused Direct fee account; leaves frame ratchet red" |
@@ -280,7 +280,7 @@ Built from `dclutch-cohort13-first-fill.md`, which is the densest primary log of
 | **15** 22:45 | `1cae26fd6` | Scale factor in `StatisticSpecV1` (Lean-first), slot-free caller authority, retirement griefing fix | — |
 | 15, 09-04 05:50 | — | **Epoch rent change**: devnet rent fell 6,333 → 5,080 lamports/byte at epoch 1141. Every `== rent.minimum_balance(len)` check became a time bomb. Fixed by **decision 0030 "rent is fixed when an account is funded"** (the persisted rate is a u32 in the ledger header; five Lean theorems) | — |
 | 15, 07:30 | — | **First stranger payout on an honest selector.** `C9dLhWj7…`, $103.97, 200 atoms to the stranger's ATA `EorpstZ…` | — |
-| **16** 09-05 13:30 | `f2ae6bf75` | First **simplified** tree: 8 programs, one accelerator. Built by the named builder on hbox; ProgramData = (128+45+elf) × 5,080 to the lamport | deployer 29.74 SOL |
+| **16** 09-05 13:30 | `f2ae6bf75` | First **simplified** tree: 8 programs, one accelerator. Built by the named builder on host-A; ProgramData = (128+45+elf) × 5,080 to the lamport | deployer 29.74 SOL |
 | 16.1 18:45 | — | Finding: a market pins its **execution release set** at offset 208, and artifact release ids hash the ELF **and** the deploy slot, so **any upgrade forces re-release and re-found** | activation 521,895 CU, 115 CU off the offline harness |
 | 16.1d 21:40 | — | Spine runs end to end on `BMK3BY41…`: "the first stranger payout on this protocol" (600 atoms; Hoard to 0) | — |
 | **17** 09-06 08:15 | **`932edc83f`**, gate `a98ed988…` | Four links moved. Market `9e8fTH75…` reaches Retiring, then stays stuck there because of a terminal-order defect | deployer 26.57 SOL |
@@ -318,15 +318,15 @@ programs from **12 → 8**, crates from **94 → 33**, `--check/--converge` twin
 ("an index … NEVER append to GOAL.md again"). The ≈0.44 M-line "no-rewrite" deletion ledger was only partly executed:
 *"the 55 workspaces / 71 lockfiles (272k lines) remain the single biggest lever (WORKSPACE-ONE lane)."* The laptop
 hard-faulted with about 24 GiB free during the swarm. The rule since then is waves of four or fewer locally, with program
-builds on hbox `/tank`.
+builds on host-A `/tank`.
 
 The attractor: *"every fact has exactly one author and every claim is either generated from the tree or dated and owned."*
 
 ### 2.8 Reproducibility: the builder is an artifact
 
-`dclutch-repro-builder-is-an-artifact.md` (REPRO lane, `d5e178217`): 9 of 10 ELFs differed between hbox and the Mac
+`dclutch-repro-builder-is-an-artifact.md` (REPRO lane, `d5e178217`): 9 of 10 ELFs differed between host-A and the Mac
 because (1) platform-tools' prebuilt stdlib embeds Anza's CI paths and (2) cargo's `-C metadata` hashes host proc-macro units
-(61 of 76 units). The fix was to name **one builder artifact**: platform-tools v1.53 on Linux/x86_64. hbox, persvati and the Mac
+(61 of 76 units). The fix was to name **one builder artifact**: platform-tools v1.53 on Linux/x86_64. host-A, host-C and the Mac
 running a linux/amd64 container then produced byte-identical output for all ten roles. *"converge by swarmcycles of tuning would
 never have converged — the subject had to change from a host to an artifact."*
 
@@ -356,7 +356,7 @@ The 09-07 handoff names the never-run tests: *"claims-split-merge's five, the De
 founder-bond's two, batch-spine's three gates … a Dealer fill on `main` died partway through while all fourteen of its
 hostiles refused correctly. **A refusal-only campaign is green on a broken route.**"*
 
-Runtime state at pause: five hbox validators **SIGSTOPped** (PIDs 440761, 443622, 751542, 4106046, 4166530, on RPC ports
+Runtime state at pause: five host-A validators **SIGSTOPped** (PIDs 440761, 443622, 751542, 4106046, 4166530, on RPC ports
 46024/30400/31100/43144/28783). A `/tank/dregg-build/dclutch*` cleanup (PID 1251893) was running with 27 GiB free. About **190 dirty
 paths** remain in the live tree: *"Never stash, reset, clean, blanket-stage, or blanket-commit them."*
 
@@ -392,7 +392,7 @@ gated by **decision 0026 "mainnet follows assurance"**.
   question left.
 - **Devnet SOL.** About 26.57 SOL on hand against a ≈41 SOL rent quote, and the faucet did not answer. Funding a fresh cohort is
   outside agent authority.
-- **hbox `/tank` was full**, and the authorized cleanup was still running at pause. Agents must not start a second one (see the
+- **host-A `/tank` was full**, and the authorized cleanup was still running at pause. Agents must not start a second one (see the
   CLAUDE.md disk-pressure rule).
 - **The ~190 dirty paths** need sorting by slice owner. The handoff's dirty-tree ownership table is the map. It mixes interrupted
   semantic work with "formatting noise", and only a human or a careful single lead should commit it.
@@ -413,7 +413,7 @@ gated by **decision 0026 "mainnet follows assurance"**.
 - **The sentinel is dead by choice.** Ember: *"keep the sentinel dead, because i already lost all the money i set aside for
   pump and have banned myself from 'tuition' until we've managed to earn some back using Science."*
 
-### 3.2 joshibot (`/Users/ember/dev/joshibot`, 321 commits, `dev`, 2026-08-12 → 09-03, no remote)
+### 3.2 joshibot (`~/dev/joshibot`, 321 commits, `dev`, 2026-08-12 → 09-03, no remote)
 
 **Origin.** "shitcoims Sentinel — a local-first, sell-only Solana position monitor". Its safety posture is strong: no buy function;
 three live gates (`execution.enabled`, `--live`, and a mode-0600 arm file bound to the pubkey); and the Jupiter transaction is treated
@@ -475,7 +475,7 @@ Studies directory: ~40 modules (`callout_volatility`, `crew_persistence`, `crime
 flagship pre-registered study that was never reported, a CPCV purge that is a no-op, and an invented DSR. Its LP null was
 caused by a fee bug: *"Nulls can be artifacts too."* Only `crates/quantmath` may be lifted.
 
-### 3.3 joshi (`/Users/ember/dev/joshi`, 303 commits, `main`, 2026-08-18 → 08-29)
+### 3.3 joshi (`~/dev/joshi`, 303 commits, `main`, 2026-08-18 → 08-29)
 
 **What it is.** A Rust workspace of **37 crates** (`joshi-accounting`, `joshi-epistemic-book`, `joshi-market-state`,
 `joshi-pump-adapter`, `joshi-wallet-topology`, `joshi-wave6-*`, …) and six apps (`collector core g0-harness glass resident up`).
@@ -525,16 +525,16 @@ transferable, and sublicensable licence" over `github.com/emberian/joshimoments`
 `08ffbe9b`) to "Rupert of @ecomerateHQ". It includes a `.sig.json` attestation and `verify_attestation.py`. This is a signed
 gift of the observatory work.
 
-### 3.4 ltshitcoims (`/Users/ember/dev/ltshitcoims`, 8 commits, 2026-09-03)
+### 3.4 ltshitcoims (`~/dev/ltshitcoims`, 8 commits, 2026-09-03)
 
 The notes and state repo for **`@ltshitcoims_bot`**, the $DREGG holders' Telegram desk. Gate: sign a challenge and hold
 ≥ 888,888 $DREGG (operator override 88,888). Group `-5010286089`. Signer page `shitcoims.dregg.studio/sign`. Six sibling
 services post through the bot's outbox: launch-screen digest, movers feed (chart montages), daily wire, watchlist alerts,
-callout archiver, and record. The code lives in `~/dev/joshibot/{desk,dregg_*}`. It is deployed to hbox by
-`rsync --files-from` + `ssh -n` with an import smoke test before restart, and `hbox-units/` holds the only versioned copies
+callout archiver, and record. The code lives in `~/dev/joshibot/{desk,dregg_*}`. It is deployed to host-A by
+`rsync --files-from` + `ssh -n` with an import smoke test before restart, and `host-A-units/` holds the only versioned copies
 of the systemd units.
 
-**`INCIDENT-2026-09-03.md`**: hbox root filled. The screen's score tape went to **zero rows/hour for ~22.5 h**. The gate
+**`INCIDENT-2026-09-03.md`**: host-A root filled. The screen's score tape went to **zero rows/hour for ~22.5 h**. The gate
 crash-looped 44 times (`sqlite3.OperationalError: disk I/O error` at `PRAGMA journal_mode=WAL`). journald lost every log from
 Aug 29 to Sep 2. Ember's report: *"peepl were failing to have their keys verify thru it."*
 
@@ -546,7 +546,7 @@ deletable (`shitcoims_scout`, `shitcoims_sentinel`, `shitcoims_lpexec`); about 1
 
 ### 3.5 Classification (observatories)
 
-**Maturity:** joshibot desk at `L4 Deployed` (hbox, real users gated by token holdings). Sentinel and executor `Frozen-for-Rethink`
+**Maturity:** joshibot desk at `L4 Deployed` (host-A, real users gated by token holdings). Sentinel and executor `Frozen-for-Rethink`
 by Ember's ruling (the "tuition ban"). joshi at `L2 Prototype` / `Frozen-for-Rethink`. ltshitcoims is `L4` ops documentation.
 
 **Unclosed cycles & missing links**
@@ -571,7 +571,7 @@ by Ember's ruling (the "tuition ban"). joshi at `L2 Prototype` / `Frozen-for-Ret
 **Struggling / needs Ember's human attention**
 - **When to lift the tuition ban** is Ember's decision alone. The written criterion is "earn some back using Science", and no
   study has yet shown positive expected value.
-- **The disk-full class on hbox root** (`/` reached 100% on 09-02/03 and again during dClutch on 09-03, per `hbox-use-tank.md`).
+- **The disk-full class on host-A root** (`/` reached 100% on 09-02/03 and again during dClutch on 09-03, per `host-A-use-tank.md`).
   The ops fix (journald caps, services writing under `/tank`) needs Ember's sign-off on the box.
 - **The Rupert license grant** is outward-facing and irrevocable. Any follow-on contributions are covered by "any future
   contribution", which Ember should keep in mind before pushing to `joshimoments`.
@@ -604,7 +604,7 @@ connection gater. `mina-stealth-fixes` has 59 Ember commits, and `proof-systems`
 
 ### 4.2 Ember-originated ZK artifacts
 
-#### verimina (`/Users/ember/dev/verimina`, March 2024)
+#### verimina (`~/dev/verimina`, March 2024)
 
 Seven `.thy` files: `Aggregation Ouroboros OuroborosGenesis OuroborosPraos OuroborosSamasika Verimina ZkappLogic`. **Six are
 empty.** `Verimina.thy` is 11 lines:
@@ -869,7 +869,7 @@ mainnet deploy and freezing the upgrade authority are Ember's decisions.
 
 | # | Action | Vertical | Agent-doable? | Gate |
 |---|---|---|---|---|
-| 1 | Isolate the dirty Structured `CheckedInfrastructureV1` import; run the focused Direct SBF test from `9ae8e0dab`; run A↔B reciprocal trades on one fresh hbox validator under `/tank` | dclutch | yes | check `df -h /tank` and the cleanup log first; no second cleanup |
+| 1 | Isolate the dirty Structured `CheckedInfrastructureV1` import; run the focused Direct SBF test from `9ae8e0dab`; run A↔B reciprocal trades on one fresh host-A validator under `/tank` | dclutch | yes | check `df -h /tank` and the cleanup log first; no second cleanup |
 | 2 | Derive the accepted-route campaign matrix from the generated `routes.md`; run claims-split-merge ×5, founder-bond ×2, batch-spine ×3, Dealer non-null fill | dclutch | yes | filtered tests only (`--test-threads=1`) |
 | 3 | Wire `FriFoldConsistencyDichotomy` as a fifth leg of `epsFriAdv_compose` | breadstuffs FRI | yes (research lane) | statements audited for vacuity |
 | 4 | P4 transcript-equality binding under a hardness-style sponge assumption | Lean Pickles | yes | prove the floor satisfiable and **not refutable** at real params |
@@ -896,7 +896,7 @@ mainnet deploy and freezing the upgrade authority are Ember's decisions.
   `build-by-inspection-converge-later.md`, `rulings-are-usually-missing-facts.md`, `verified-facts-wrong-inference.md`,
   `stale-nested-checkout-hazard.md`, `lane-budget-cap.md`, `ember-rules-by-reversal-not-approval.md`, `fail-closed-is-not-absolution.md`
 - `-Users-ember-dev-joshibot/memory/`: all 6 (`joshibot-fabricated-cost-basis`, `joshibot-harden-dont-rewrite`,
-  `marketfabric-untrusted-not-slop`, `ember-income-structure`, `persvati-box`, `MEMORY`)
+  `marketfabric-untrusted-not-slop`, `ember-income-structure`, `host-C-box`, `MEMORY`)
 - `-Users-ember-dev-joshi/memory/`: both (`ltshitcoims-notes-repo`, `MEMORY`)
 - `-Users-ember-dev-dragons-net/memory/`: all 3. These cover the NNTP/Lean `dn-compiler` work with PR #33 by wisper-dev, which is out of
   this vertical's scope and recorded only for completeness
@@ -918,5 +918,5 @@ mainnet deploy and freezing the upgrade authority are Ember's decisions.
 - dreggfi-report `README.md`; dregg-otc `README.md`; modulus-go-round-onepager `main.typ`
 
 **Not verified in this pass:** the contents of the eight `MECHANISM_*` design notes beyond their titles; whether `dregg-otc` was ever
-deployed to mainnet; the current state of breadstuffs' Pickles rungs after 2026-07-31; and whether the hbox `/tank` cleanup (PID 1251893)
+deployed to mainnet; the current state of breadstuffs' Pickles rungs after 2026-07-31; and whether the host-A `/tank` cleanup (PID 1251893)
 finished. Check each of these before acting on it.

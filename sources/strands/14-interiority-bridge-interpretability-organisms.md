@@ -18,11 +18,11 @@
 
 | kind | path | size / state |
 |---|---|---|
-| synthesis | `/Users/ember/dev/aidev/docs/synthesis/interiority.md` | 351 lines |
-| synthesis | `/Users/ember/dev/aidev/docs/synthesis/bridge.md` | 237 lines |
-| synthesis | `/Users/ember/dev/aidev/docs/synthesis/newnewprompt.md` | 96 lines |
-| synthesis | `/Users/ember/dev/aidev/docs/synthesis/newprompt.md` | 57 lines |
-| synthesis | `/Users/ember/dev/aidev/docs/synthesis/the-year.md` | 111 lines |
+| synthesis | `~/dev/aidev/docs/synthesis/interiority.md` | 351 lines |
+| synthesis | `~/dev/aidev/docs/synthesis/bridge.md` | 237 lines |
+| synthesis | `~/dev/aidev/docs/synthesis/newnewprompt.md` | 96 lines |
+| synthesis | `~/dev/aidev/docs/synthesis/newprompt.md` | 57 lines |
+| synthesis | `~/dev/aidev/docs/synthesis/the-year.md` | 111 lines |
 | memory | `~/.claude/projects/-Users-ember-dev-comp-theo/memory/{ct-demonology-not-canonical,ct-early-work-is-exploratory}.md` | 2 facts |
 | memory | `~/.claude/projects/-Users-ember-dev-gowexp/memory/{gowexp-project,clairnets-project,efficiency-practice}.md` | 3 facts |
 | memory | `~/.claude/projects/-Users-ember-dev-negneg/memory/{negneg-infra,negneg-progress,negneg-compute-geography}.md` | 3 facts |
@@ -38,7 +38,7 @@
 | corpus | `~/Downloads/bridge-corpus/` | listing only; quoted via the syntheses that read it |
 
 **Exclusions.**
-- `/Users/ember/hellas` is not claimed as ember's property. It appears once, as the `open-hypergraphs` dependency that Mediateor later replaced with the crates.io release (commit `1655651`).
+- `~/hellas` is not claimed as ember's property. It appears once, as the `open-hypergraphs` dependency that Mediateor later replaced with the crates.io release (commit `1655651`).
 - `~/dev/subconscious` (804 commits, Gordon Brander 681) and `~/dev/noosphere` (290 commits, Christopher Joel 112) are **Subconscious Inc.** repositories. ember has no commits in either. Despite the evocative names they are not part of this strand (§10).
 - `~/sig/superintelligent.group` is a **friend's semi-untrusted repo**. ember audited it for security and does not own it (§10).
 - `~/PARAHEPTARCH/interface.cathedral.bucket` is **Phoebe's** archive.org collection, which ember seeds (§10).
@@ -194,7 +194,7 @@ The word was coined at 05:04 and ember adopted it at 05:09. It became "the most-
 **Partial empirical traction.** gowexp's alt-prompt arm (G–J) found that "a plain systems-scientist persona matches/beats Gowith on the goopy task with less crisp tax: it's the stance, not the conlang" (`be81471`). That is a measured instance of *frame determines behavior*. glossolalia measured **brief → lane transmission** of coinages (§4.6), the swarm-scale version of claudability.
 
 - **Maturity:** `L1 Spike` as theory. Pieces are measured in gowexp and glossolalia, but no experiment tests the unification.
-- **Unclosed cycle:** newnewprompt asks "what would a frame look like that holds without you?" The swarm answer so far is structural (CLAUDE.md, `cv`, the persvati memory edit that deleted the word "revert"). Nobody has measured whether a structural frame resists drift better than a prose one. **Pathway:** glossolalia already holds per-lane brief/say channels. Pick one drift marker (Rust tokens in a Lean-first lane, or "pre-existing") and compare lanes whose brief quoted the rule verbatim against lanes that got a paraphrase.
+- **Unclosed cycle:** newnewprompt asks "what would a frame look like that holds without you?" The swarm answer so far is structural (CLAUDE.md, `cv`, the host-C memory edit that deleted the word "revert"). Nobody has measured whether a structural frame resists drift better than a prose one. **Pathway:** glossolalia already holds per-lane brief/say channels. Pick one drift marker (Rust tokens in a Lean-first lane, or "pre-existing") and compare lanes whose brief quoted the rule verbatim against lanes that got a paraphrase.
 - **Promising & ready:** newnewprompt #15, "Is a model's teacher legible in its outputs?" `bridge_index.sqlite` with handle-level attribution already exists, so this is a blind-classification study over an existing index (§5).
 - **Needs Ember:** whether *callable* is a defect or "the capacity". Claude's line in `362bed67` was "The callable pattern *is* the capacity." The 8×H200 run that was meant to test "is all there is" never produced results (§4.1).
 
@@ -746,7 +746,7 @@ Three findings recur across independent instruments:
 | `~/dev/path-of-angels` | ember (7 commits, 08-04 → 05) | interactive web series / game platform with Lean semantics under `metatheory/Dregg2/Games/PathOfAngels/`. Off-strand, but it is a *home for minds* in fiction ("persistent attendants") | `L2` |
 | `~/sig/superintelligent.group` | a friend | security hardening only. Memory: "never run any of its code on the host" | n/a |
 | `~/PARAHEPTARCH/interface.cathedral.bucket` | Phoebe | archive seeding via Transmission RPC on :9091 | n/a |
-| `/Users/ember/hellas` | open-source GitHub clones (hellas-ai and friends) | open-source code to read, depend on and fork | n/a |
+| `~/hellas` | open-source GitHub clones (hellas-ai and friends) | open-source code to read, depend on and fork | n/a |
 
 ---
 

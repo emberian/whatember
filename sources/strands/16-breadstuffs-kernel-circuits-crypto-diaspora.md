@@ -2,9 +2,9 @@
 
 Primary-source technical archaeology dossier, written 2026-11-02 from the repositories, git histories,
 agent session transcripts, per-project memory records, and verified mathematical corpora across
-`/Users/ember/dev/breadstuffs`, `/Users/ember/dev/minidregg`, `/Users/ember/dev/nanodregg`,
-`/Users/ember/dev/obend`, `/Users/ember/dev/zkml-research`, `/Users/ember/dev/plonky3-recursion`, and
-`/Users/ember/dev/o7vn`. Hellas is not part of this strand's ownership property; where the record mentions
+`~/dev/breadstuffs`, `~/dev/minidregg`, `~/dev/nanodregg`,
+`~/dev/obend`, `~/dev/zkml-research`, `~/dev/plonky3-recursion`, and
+`~/dev/o7vn`. Hellas is not part of this strand's ownership property; where the record mentions
 it, it appears strictly as biographical context (Ember worked at Hellas on workload verification, and
 the architecture Ember was creating evolved into Dregg after leaving; Hellas handled reproducible-numeric
 workloads, while Dregg centered on capability-secure distributed systems).
@@ -20,17 +20,17 @@ Every number, commit SHA, file path, line citation, and theorem statement below 
 
 | System / Subsystem | Repository / Memory Path | Primary Artifacts & Grounding Records |
 |---|---|---|
-| **Core Kernel & State** | `/Users/ember/dev/breadstuffs/{cell, cell-crypto, turn, turn-prover, exec-lean, dregg-lean-ffi}` | `CORE-AUDIT.md` (2026-07-03, workflow `wf_68020930-db3`), `memory/project-dregg2-architecture.md`, `memory/project-dregg2-three-projections.md` |
-| **Circuit Emission & Law #1** | `/Users/ember/dev/breadstuffs/{circuit, circuit-prove, metatheory, constraint-lowering}` | `docs/CIRCUITS-FROM-PROOFS.md`, `GOAL-STARK-KILL.md`, `circuit-prove/tests/law1_enforcement_gate.rs` (commit `19439d261`), `memory/project-lean-authored-air-law.md` |
-| **Verified Rotated Layout** | `/Users/ember/dev/breadstuffs/metatheory/Dregg2/Circuit/Emit/` & `turn/src/rotation_witness.rs` | `EffectVmEmitRotationV3.lean` (`rotated178`), commit `94217ed3c` (2026-07-18), `memory/project-rotated-layout-single-source.md` |
-| **Plonky3 Recursion & IVC** | `/Users/ember/dev/plonky3-recursion` & `/Users/ember/dev/breadstuffs/recursion-verify` | Commit `af3f6cc` (2026-06-26, `ExposeClaim`, `pin_preprocessed_commit`, `NativeBatchStark`), `52e1fab` (FRI query configuration), `memory/project-universal-fold-buff-lightclient.md` |
-| **FHE Accelerator (`fhegg-*`)** | `/Users/ember/dev/breadstuffs/{fhegg-core, fhegg-fhe, fhegg-rtl, fhegg-solver}` | `fhegg-rtl/` (commit `217062e2d`), `fhegg-core/src/bfv_lean.rs`, `fhegg-solver/src/pdhg.rs`, `HBOX-24CORE-ENVELOPE.md`, `GOAL-FRI-PRODUCT.md` |
-| **Experimental Cryptography** | `/Users/ember/dev/breadstuffs/{crypto-hermine, crypto-tanuki, crypto-traccoon, crypto-xmvrf, crypto-hashrand}` | Commits `62741cc2e` (Tanuki), `67395c5fb` (workspace fold), `e91d88b84` (`CratesOutsideCI`), `metatheory/Dregg2/Crypto/{HermineThreshold, VRF, RandomnessBeacon}.lean` |
-| **Isabelle / CryptHOL** | `/Users/ember/dev/breadstuffs/uc-crypthol/` | Commit `e17b9da35` (2026-06-07), `Dregg2_FCom.thy`, `Dregg2_Carriers.thy`, `Dregg2_FDregg.thy`, `memory/reference-uc-crypthol-isabelle.md` |
-| **Diaspora: Mini Admission** | `/Users/ember/dev/minidregg` | `memory/project-no-proof-system-in-mini-admission.md`, `Pred/Satisfiable.lean` (Farkas `SysCert`), `Compiler/PredCompile.lean` (`Pred.witnessed` $\to$ `false`), `Kernel/Run.lean` (`checkRun_sound`, `no_accepted_of_output_mismatch`) |
-| **Diaspora: Silicon Compiler** | `/Users/ember/dev/obend` | `AMBITION.md`, `SILICON-ELABORATOR.md`, `Obend/Hardware/ReductionMachine.lean`, `Obend/Lower/Proofs/Hardware.lean` |
-| **Diaspora: $p_{61}$ vFHE** | `/Users/ember/dev/zkml-research` | `notes/fold-as-opening.md`, `Theory/CyclotomicInertia.lean` (`p61_prime`, $p = 127 \cdot 2^{54} + 1$), `research/vfhe_2026_09_08/` |
-| **Diaspora: Isabelle / MLton** | `/Users/ember/dev/o7vn` | `src/isabelle/Veri7vn_Inspection.thy`, `Fold_Cascade.thy`, `tools/fusion/` |
+| **Core Kernel & State** | `~/dev/breadstuffs/{cell, cell-crypto, turn, turn-prover, exec-lean, dregg-lean-ffi}` | `CORE-AUDIT.md` (2026-07-03, workflow `wf_68020930-db3`), `memory/project-dregg2-architecture.md`, `memory/project-dregg2-three-projections.md` |
+| **Circuit Emission & Law #1** | `~/dev/breadstuffs/{circuit, circuit-prove, metatheory, constraint-lowering}` | `docs/CIRCUITS-FROM-PROOFS.md`, `GOAL-STARK-KILL.md`, `circuit-prove/tests/law1_enforcement_gate.rs` (commit `19439d261`), `memory/project-lean-authored-air-law.md` |
+| **Verified Rotated Layout** | `~/dev/breadstuffs/metatheory/Dregg2/Circuit/Emit/` & `turn/src/rotation_witness.rs` | `EffectVmEmitRotationV3.lean` (`rotated178`), commit `94217ed3c` (2026-07-18), `memory/project-rotated-layout-single-source.md` |
+| **Plonky3 Recursion & IVC** | `~/dev/plonky3-recursion` & `~/dev/breadstuffs/recursion-verify` | Commit `af3f6cc` (2026-06-26, `ExposeClaim`, `pin_preprocessed_commit`, `NativeBatchStark`), `52e1fab` (FRI query configuration), `memory/project-universal-fold-buff-lightclient.md` |
+| **FHE Accelerator (`fhegg-*`)** | `~/dev/breadstuffs/{fhegg-core, fhegg-fhe, fhegg-rtl, fhegg-solver}` | `fhegg-rtl/` (commit `217062e2d`), `fhegg-core/src/bfv_lean.rs`, `fhegg-solver/src/pdhg.rs`, `HBOX-24CORE-ENVELOPE.md`, `GOAL-FRI-PRODUCT.md` |
+| **Experimental Cryptography** | `~/dev/breadstuffs/{crypto-hermine, crypto-tanuki, crypto-traccoon, crypto-xmvrf, crypto-hashrand}` | Commits `62741cc2e` (Tanuki), `67395c5fb` (workspace fold), `e91d88b84` (`CratesOutsideCI`), `metatheory/Dregg2/Crypto/{HermineThreshold, VRF, RandomnessBeacon}.lean` |
+| **Isabelle / CryptHOL** | `~/dev/breadstuffs/uc-crypthol/` | Commit `e17b9da35` (2026-06-07), `Dregg2_FCom.thy`, `Dregg2_Carriers.thy`, `Dregg2_FDregg.thy`, `memory/reference-uc-crypthol-isabelle.md` |
+| **Diaspora: Mini Admission** | `~/dev/minidregg` | `memory/project-no-proof-system-in-mini-admission.md`, `Pred/Satisfiable.lean` (Farkas `SysCert`), `Compiler/PredCompile.lean` (`Pred.witnessed` $\to$ `false`), `Kernel/Run.lean` (`checkRun_sound`, `no_accepted_of_output_mismatch`) |
+| **Diaspora: Silicon Compiler** | `~/dev/obend` | `AMBITION.md`, `SILICON-ELABORATOR.md`, `Obend/Hardware/ReductionMachine.lean`, `Obend/Lower/Proofs/Hardware.lean` |
+| **Diaspora: $p_{61}$ vFHE** | `~/dev/zkml-research` | `notes/fold-as-opening.md`, `Theory/CyclotomicInertia.lean` (`p61_prime`, $p = 127 \cdot 2^{54} + 1$), `research/vfhe_2026_09_08/` |
+| **Diaspora: Isabelle / MLton** | `~/dev/o7vn` | `src/isabelle/Veri7vn_Inspection.thy`, `Fold_Cascade.thy`, `tools/fusion/` |
 
 ---
 
@@ -225,7 +225,7 @@ As documented in `GOAL-STARK-KILL.md`, Breadstuffs launched a campaign to comple
 `circuit/src/stark.rs` (an $O(n^2)$ legacy hand-rolled STARK prover) and ~45 hand-authored AIRs, migrating
 to Plonky3 IR2 (`p3_batch_stark::BatchProof` returned by `prove_vm_descriptor2`).
 
-#### The Plonky3-Recursion Fork (`/Users/ember/dev/plonky3-recursion`)
+#### The Plonky3-Recursion Fork (`~/dev/plonky3-recursion`)
 Plonky3 out-of-the-box lacked IVC (Incrementally Verifiable Computation) primitives. In commit `af3f6cc`
 (2026-06-26), Ember added the missing IVC scaffolding:
 1. **`expose_as_public_output` / `ExposeClaim`**: A verified channel allowing child circuits to pass state
@@ -594,28 +594,28 @@ All statements and paths in this strand are grounded in the following immutable 
 
 1. **Breadstuffs Law #1 Enforcement:**
    - Commit: `19439d261d9622f6a08a39df9a02e0bbcc267054` (2026-07-31)
-   - Gate: `/Users/ember/dev/breadstuffs/circuit-prove/tests/law1_enforcement_gate.rs`
-   - Canonical Doc: `/Users/ember/dev/breadstuffs/docs/CIRCUITS-FROM-PROOFS.md`
+   - Gate: `~/dev/breadstuffs/circuit-prove/tests/law1_enforcement_gate.rs`
+   - Canonical Doc: `~/dev/breadstuffs/docs/CIRCUITS-FROM-PROOFS.md`
 2. **Breadstuffs Core Audit:**
-   - Document: `/Users/ember/dev/breadstuffs/CORE-AUDIT.md` (Workflow `wf_68020930-db3`, 2026-07-03)
+   - Document: `~/dev/breadstuffs/CORE-AUDIT.md` (Workflow `wf_68020930-db3`, 2026-07-03)
    - Fixed in: `starbridge-v2/src/world/world.rs` (`LedgerJournal::touched_cells`)
 3. **Verified Rotated Layout:**
    - Commit: `94217ed3c` (2026-07-18)
-   - Source: `/Users/ember/dev/breadstuffs/metatheory/Dregg2/Circuit/Emit/EffectVmEmitRotationV3.lean`
+   - Source: `~/dev/breadstuffs/metatheory/Dregg2/Circuit/Emit/EffectVmEmitRotationV3.lean`
 4. **Isabelle / CryptHOL UC Grounding:**
    - Commit: `e17b9da35` (2026-06-07)
-   - Sources: `/Users/ember/dev/breadstuffs/uc-crypthol/{Dregg2_FCom.thy, ROOT}`
+   - Sources: `~/dev/breadstuffs/uc-crypthol/{Dregg2_FCom.thy, ROOT}`
    - Environment: Isabelle2025-2 + AFP 2025-2
 5. **Plonky3 IVC Fork:**
    - Commit: `af3f6cc269810d2e3a73baceabb47edb83333578` (2026-06-26)
-   - Source: `/Users/ember/dev/plonky3-recursion/README.md`
+   - Source: `~/dev/plonky3-recursion/README.md`
 6. **Mini Admission & Farkas Solver:**
    - Memory: `~/.claude/projects/-Users-ember-dev-breadstuffs/memory/project-no-proof-system-in-mini-admission.md`
-   - Theorem: `/Users/ember/dev/minidregg/Pred/Satisfiable.lean:486` (`SysCert.check_sound`)
-   - Re-execution: `/Users/ember/dev/minidregg/Kernel/Run.lean:316,383` (`checkRun_sound`, `no_accepted_of_output_mismatch`)
+   - Theorem: `~/dev/minidregg/Pred/Satisfiable.lean:486` (`SysCert.check_sound`)
+   - Re-execution: `~/dev/minidregg/Kernel/Run.lean:316,383` (`checkRun_sound`, `no_accepted_of_output_mismatch`)
 7. **$p_{61}$ Field Discovery:**
-   - Theorem: `/Users/ember/dev/minidregg/Theory/CyclotomicInertia.lean` (`p61_prime`, commit `641ceeb`)
-   - Spec: `/Users/ember/dev/zkml-research/notes/fold-as-opening.md`
+   - Theorem: `~/dev/minidregg/Theory/CyclotomicInertia.lean` (`p61_prime`, commit `641ceeb`)
+   - Spec: `~/dev/zkml-research/notes/fold-as-opening.md`
 8. **Silicon Elaborator:**
-   - Spec: `/Users/ember/dev/obend/SILICON-ELABORATOR.md`
-   - Machine: `/Users/ember/dev/obend/Obend/Hardware/ReductionMachine.lean`
+   - Spec: `~/dev/obend/SILICON-ELABORATOR.md`
+   - Machine: `~/dev/obend/Obend/Hardware/ReductionMachine.lean`

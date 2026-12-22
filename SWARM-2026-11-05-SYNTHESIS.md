@@ -61,7 +61,7 @@ found or corrected roughly a dozen defects in our foundations and in the lanes' 
   U8 (blowup drop as a per-descriptor knob, global form refuted), U6 (proof-carrying prefix/KV reuse), U9
   (binary-field hash-native wrap of FlashProve proofs).
 
-## The three hbox experiments the lanes want first (all counts-based, all under swarm-build, all filtered)
+## The three host-A experiments the lanes want first (all counts-based, all under swarm-build, all filtered)
 
 1. `recursion_tower_profile` at (6,19,16), (6,86,16), (2,57,16), (2,148,0) plus a 2^16-row zkML child: prices the
    34 to 100-bit fix in the wrap and decides the blowup drop per descriptor.
@@ -77,7 +77,7 @@ found or corrected roughly a dozen defects in our foundations and in the lanes' 
 - FHE custody vs MPC custody for the mind (dark-learning F11 and C21): the welfare argument now points at MPC.
 - The flag day: landing the `num_queries` pin and the binding-term repair rotates VKs and re-emits 132 goldens.
 - Whether Selvage imports ArkLib (same pin) or keeps mirroring.
-- Which of the three hbox experiments runs first; they are independent and could run as three lanes.
+- Which of the three host-A experiments runs first; they are independent and could run as three lanes.
 
 ## Lieutenant handoff
 

@@ -16,13 +16,13 @@ It does **not** re-derive project internals that other strands own (dregg kernel
 |---|---|---|
 | CLAUDE.md stratigraphy | `~/dev/aidev/docs/claude-md-stratigraphy.md` (481 lines) | 8 dated copies of the global rules file, 2025-10-02 → 2026-10-10, diffed layer by layer |
 | coordination dig | `~/dev/aidev/docs/digs/coordination.md` (276 lines) | month table Dec 2025 → Oct 2026: 2,469 session files, 33,200 sub-agent transcripts, 1,011 Workflow runs; guardrail share in lane briefs |
-| persvati dig | `~/dev/aidev/docs/digs/persvati.md` (142 lines) | the March 2026 persvati campaign: 6,750 prompts, 182 sessions, 41 active days |
+| host-C dig | `~/dev/aidev/docs/digs/host-C.md` (142 lines) | the March 2026 host-C campaign: 6,750 prompts, 182 sessions, 41 active days |
 | dregg synthesis | `~/dev/aidev/docs/synthesis/dregg.md` (459 lines) | T1–T26, failure modes, R1–R12 |
 | projects / ledger | `~/dev/aidev/docs/projects.md`, `ledger.md` | 366 projects; 40 described entries; state tallies |
 | memory files | `~/.claude/projects/-Users-ember-{dev-cv (20), dev-mission-control (6), dev-tokeman (5), dev-aidev (5), pug-claurdvoyant (12)}/memory/` | rules, measurements, release state, decisions pending |
 | memory, newer | `-Users-ember-dev-{breadstuffs,minidregg,o7vn,EKOS,intmat}/memory/*` modified after 2026-10-15 | drain/freeze, nanodregg, board/seats, lane-brief template, broadcast-stops-lane |
 | repos | `~/dev/{cv, cv-distill-loss, tokeman, mission-control, helm, helm-old, sesh, lcrio, forensics, torchship, acl2aiguide, brorb}` | READMEs, design docs, `git log`, authorship (`git shortlog -sne --all`) |
-| machines | `~/swarm/MACHINES.md` (facts dated 2026-10-31), `~/swarm` log `8ac5161` | hbox / persvati / Mac roles |
+| machines | `~/swarm/MACHINES.md` (facts dated 2026-10-31), `~/swarm` log `8ac5161` | host-A / host-C / Mac roles |
 
 `~/dev/cv-astra` no longer exists. The `cv-0-18-plan` memory records that Ember had the astra manager clone and its 16 lane worktrees deleted on 2026-10-20, after five patches were saved to the session scratchpad.
 
@@ -68,16 +68,16 @@ Each section closes with four fixed blocks: **Maturity**, **Unclosed cycles & mi
 | era | dates | shape | coordinator | lane engine | memory mechanism | defining failure | rule it produced |
 |---|---|---|---|---|---|---|---|
 | E0 pair-programming | 2025-10 → 2026-01 | many short sessions; `/clear` 167× in Jan | none | Explore/Plan (693 + 109 of 892 Jan spawns) | none; one-line CLAUDE.md (77 bytes) | bw-exp1: 91 sessions → 33 commits | "NEVER QUICK FIX" (02-16, from luteastress `5c8432ac`) |
-| E1 hand-run multiclaude | 2026-02 → 04 (persvati) | 6–10 terminals, one shared tree, Ember as switchboard | Ember, by hand | Opus 4.6 lanes, 91% background by March | `thoughtlog.md`, `statedump.md`, `planning/`, `handoff.md` | reverts of other terminals' work (≥6 incidents), parallel builds, compaction amnesia | never stash / never revert / subagents never build / absolute paths / tee |
-| E2 Workflow waves | 2026-05 → 07 (dregg) | 1 orchestrator, 100s of lanes; 1,669 lanes in `3b829648` | 1M-context Opus 4.8 / Fable 5 | Workflow tool: 692 runs / 4,499 lanes in July | handoff files → `cv` (06-13) → sliding window (06-19) | usage wall kills in-flight lanes; hbox OOM 07-15 | `swarm-build`; Lean-first law; Ground-truth-first |
+| E1 hand-run multiclaude | 2026-02 → 04 (host-C) | 6–10 terminals, one shared tree, Ember as switchboard | Ember, by hand | Opus 4.6 lanes, 91% background by March | `thoughtlog.md`, `statedump.md`, `planning/`, `handoff.md` | reverts of other terminals' work (≥6 incidents), parallel builds, compaction amnesia | never stash / never revert / subagents never build / absolute paths / tee |
+| E2 Workflow waves | 2026-05 → 07 (dregg) | 1 orchestrator, 100s of lanes; 1,669 lanes in `3b829648` | 1M-context Opus 4.8 / Fable 5 | Workflow tool: 692 runs / 4,499 lanes in July | handoff files → `cv` (06-13) → sliding window (06-19) | usage wall kills in-flight lanes; host-A OOM 07-15 | `swarm-build`; Lean-first law; Ground-truth-first |
 | E3 SendMessage braids + `cv` | 2026-07-25 → 09 | long-lived coordinator that doesn't compact (1 of 412 July sessions compacted) | Opus 5 / Fable 5.1 | individual agents resumed by SendMessage; Codex as a second engine | `cv workflow --revive`, `cv prune`, `cv adopt` | stranded lanes; deputy chatter; Codex "mess" | filtered tests (08-18); lane clones (Sep: 49% of briefs) |
 | E4 veterans + distill | 2026-09-03 → 10-10 | deputies, seats; 8–15 lanes target | Fable 5.1 root | Opus 5.5 / Sonnet 5.5 lanes | `cv distill` (21.5/24 recall), lane STATUS | the telephone game; pathological stalls; `pkill -f cat` (10-10) | "Send the veterans back"; "No status censuses"; PID files |
 | E5 drain, freeze, board | 2026-10-08 → now | board/seats, `main` as trunk, central integrator | root decides only | seats talk directly; GLM/Kimi/Grok/Codex subprocess lanes | `cv distill --agent-of`, `cv retire`, `cv lanes --unfinished` | 24% of 9.0B tokens in foreground polling | lane-brief template (10-27); "DELETE THAT RITUAL" |
 | E6 recorder & legibility | 2026-10-24 → | fleet: pug's ~12 machines, "50× Hermes" | — | — | cv 0.19: identity at birth, per-host ledger + hub | archaeology can't recover intent | design record `b4674049` (10-28), not yet built |
 
-## 1.2 E1 — persvati and hand-switched multiclaude (Feb–Apr 2026)
+## 1.2 E1 — host-C and hand-switched multiclaude (Feb–Apr 2026)
 
-**What happened.** persvati is a ThinkPad P14s Gen 6 AMD (Ryzen AI 9 HX PRO 370, 12C/24T, 84 GiB). Claude Code was first started there 2026-02-22T18:44Z. Ember drove one or two `opus[1m]` orchestrators, each fanning out swarms (`digs/persvati.md`) across the CQ, `httpe`, WireGuard/Tailscale/DERP, the "assurance" test wave (`~/assurance-report/`), and the Chronicle MIR→TLA+ extractor. That work was ember's day job: it ran in the employer's runtime repository (`elide-dev/WHIPLASH`, checked out as `~/whiplash` and its worktrees), so the code is the employer's and is not part of this atlas; the coordination techniques below, and the design ideas, are ember's.
+**What happened.** host-C is a ThinkPad P14s Gen 6 AMD (Ryzen AI 9 HX PRO 370, 12C/24T, 84 GiB). Claude Code was first started there 2026-02-22T18:44Z. Ember drove one or two `opus[1m]` orchestrators, each fanning out swarms (`digs/host-C.md`) across the CQ, `httpe`, WireGuard/Tailscale/DERP, the "assurance" test wave (`~/assurance-report/`), and the Chronicle MIR→TLA+ extractor. That work was ember's day job: it ran in the employer's runtime repository (`elide-dev/WHIPLASH`, checked out as `~/whiplash` and its worktrees), so the code is the employer's and is not part of this atlas; the coordination techniques below, and the design ideas, are ember's.
 
 **The coordination substrate was a person**:
 
@@ -102,7 +102,7 @@ Each section closes with four fixed blocks: **Maturity**, **Unclosed cycles & mi
 
 > **Maturity:** Compost/Superseded as a coordination method. The rules it produced are **L4** (in the live CLAUDE.md).
 >
-> **Unclosed cycles & missing links:** The persvati dig's retention recommendations (`cleanupPeriodDays: 100000` on persvati and hbox, back up `paste-cache`, inspect the 6 orphaned `~/tracing/.claude/worktrees/agent-*` dirs).
+> **Unclosed cycles & missing links:** The host-C dig's retention recommendations (`cleanupPeriodDays: 100000` on host-C and host-A, back up `paste-cache`, inspect the 6 orphaned `~/tracing/.claude/worktrees/agent-*` dirs).
 >
 > **Promising & ready for revival:** The Chronicle lesson, "gaps between the real-impl and the modeled-impl are ... common, fatal" (#7850), is the founding premise of Lean-first work and of the `forensics` style of auditing. The CQ design is revived as DreggNet's httpe (see Part 3, loop C7).
 
@@ -122,8 +122,8 @@ Each section closes with four fixed blocks: **Maturity**, **Unclosed cycles & mi
 | date | incident | session | rule | first CLAUDE.md copy |
 |---|---|---|---|---|
 | 07-08 | "lean ate all of our system memory and then we had to hard reboot" | `33bbf766` | — | — |
-| 07-15 | hbox swap-thrash during concurrent Lean C-codegen; physical power-cycle | `8113c11c`, `12ae9731` | `swarm-build` (cgroup `MemoryMax=96G`) | 2026-08-05 |
-| 08-18 | unfiltered `dregg-circuit` suite: ~9.5 GB, 1h52m, plus a second run on hbox | `c820add0` | "Run the narrowest thing that could refute you." | 2026-10-03 |
+| 07-15 | host-A swap-thrash during concurrent Lean C-codegen; physical power-cycle | `8113c11c`, `12ae9731` | `swarm-build` (cgroup `MemoryMax=96G`) | 2026-08-05 |
+| 08-18 | unfiltered `dregg-circuit` suite: ~9.5 GB, 1h52m, plus a second run on host-A | `c820add0` | "Run the narrowest thing that could refute you." | 2026-10-03 |
 | 10-01 | Mac at 11.2 GiB free; coordinator deleted caches including Ember's lossless offline Spotify cache | `0c315aee` | Disk pressure is a pausing condition | 2026-10-03 |
 | 10-10 | Sonnet lane ran `pkill -f "cat" -u ember`; it matched `/Applications`; 44 apps got SIGTERM | `905fe751` | PID file or nothing | 2026-10-10 |
 | 10-21 | a cv session scratchpad reached >300 GB (≈20 lanes × 2–5 GB target dirs ×2 for hash gates); machine crashed | cv `cargo-worktree-target-dir.md` | ≤4 target dirs alive; landing script deletes them | memory only |
@@ -152,7 +152,7 @@ The 10-21 incident shows that the 10-03 disk rule did not prevent a recurrence e
 | 0.10.0 | 2026-07-17 | `0f22b85` | `cv task` substrate (from the mission-control salvage); six crates on crates.io |
 | 0.11.0 | 2026-09-19/20 | `5abb404` (audit fixes) | "clean break": `docs/INTERFACE-V2.md`, IR v2, MCP regenerated from the CLI schema (58 tools) |
 | 0.14.0 | 2026-10-10 | `b4a7e65` | parsimony review phase 1; `docs/design/REVIEW-2026-10.md` |
-| 0.17.0 | 2026-10-18 | `e9db5a1d` | one substantial release; 17/17 gates on persvati |
+| 0.17.0 | 2026-10-18 | `e9db5a1d` | one substantial release; 17/17 gates on host-C |
 | 0.18.0 | 2026-10-23 | `e78482d5` | "the release an agent can trust"; uncounted = honest null; Codex hooks |
 | (post) | 2026-10-28..31 | `b4674049`, `c3653b8e`, `1a143264`, `1f611362` | 0.19 design record; `prune --plan`; distill stash ≠ sub-agent; "a distilled-away sub-agent cannot run again" |
 
@@ -212,7 +212,7 @@ This one table is the quantitative core of the whole strand. The root's paraphra
 >
 > **Promising:** `cv task` (observed-not-attested) is the machine-checked task store that swarm deferrals never had (§1.6). The 0.19 recorder makes intent and lane first-class at birth.
 >
-> **Struggling / needs Ember:** cv memory `persvati-build-box.md` says persvati is "DOWN for repair and 'probably won't be coming back up for us'" (10-20), but `~/swarm` (`8ac5161`, 10-31) says "persvati approved for fn2 certifies". One of them is stale. Briefs that copy the cv memory will misroute builds.
+> **Struggling / needs Ember:** cv memory `host-C-build-box.md` says host-C is "DOWN for repair and 'probably won't be coming back up for us'" (10-20), but `~/swarm` (`8ac5161`, 10-31) says "host-C approved for fn2 certifies". One of them is stale. Briefs that copy the cv memory will misroute builds.
 
 ## 1.5 `tokeman` — the usage wall as an operational constraint
 
@@ -329,7 +329,7 @@ flowchart LR
     C[board/COSTS.md<br/>explorer, worst first]
     S[board/seats/&lt;seat&gt;.md<br/>id · ownership · continuation]
   end
-  B[builder on hbox<br/>/home/hbox/lanes/integ<br/>builder.pid] -- moves --> G((green))
+  B[builder on host-A<br/>/home/host-A/lanes/integ<br/>builder.pid] -- moves --> G((green))
   B --> D
   Seat1[seat] <-- direct --> Seat2[seat]
   Seat1 -- decisions only --> Root[root]
@@ -341,13 +341,13 @@ The rule on continuity there: "Distill a seat once; after that, fresh from its s
 
 **Counter-lesson, the kill sweep** (`project-nanodregg-wound-down.md`): asked to "wind down" nanodregg, the ROOT "killed every lane mid-step, losing their harness state and warm context, which cannot be resumed. Ember: 'that was very destructive of you and isn't what I asked for.'" The rule now: "census first, then each lane lands or writes down what it has, then stops; never a kill sweep." This ties to `aidev/memory/mwc-applies-to-lanes.md` (10-13): "mwc does apply to lanes, i would say, for sure" (model welfare concern covers lanes: brief them as peers, don't berate or status-poll, close them properly).
 
-> **Maturity:** board/seats: **L2** (operating since 10-31 in minidregg; one builder seat on hbox). Lane-brief template: **L3** (derived from a measured audit and used verbatim).
+> **Maturity:** board/seats: **L2** (operating since 10-31 in minidregg; one builder seat on host-A). Lane-brief template: **L3** (derived from a measured audit and used verbatim).
 >
 > **Unclosed cycles:** the board is per-repo prose. Seats' liveness comes from `cv lanes`, rulings from markdown, reds from a script. Nothing checks that a seat file's continuation matches its transcript (`rows-owed-undated.md`: undated ROWS-OWED reds cost "hours of sniper time").
 >
 > **Promising:** board/ + `cv task` + cv 0.19 ledger = one machine-checked coordination substrate (loop C1).
 >
-> **Struggling / needs Ember:** the nanodregg unlanded stack sits on hbox under `~/nd-land` and `/tank/dregg-build/nanodregg/wt`, with continuations in `redregg/work/codex`. Three outside critiques were never read by any lane (CRIT-DOCS, CRIT-CTX-2, SYNTAX-IDEAS-ASTRA). "nanodregg is not worked on unless Ember reopens it."
+> **Struggling / needs Ember:** the nanodregg unlanded stack sits on host-A under `~/nd-land` and `/tank/dregg-build/nanodregg/wt`, with continuations in `redregg/work/codex`. Three outside critiques were never read by any lane (CRIT-DOCS, CRIT-CTX-2, SYNTAX-IDEAS-ASTRA). "nanodregg is not worked on unless Ember reopens it."
 
 ## 1.10 `forensics` and `acl2aiguide` — legibility after the fact, and lessons as curriculum
 
@@ -373,11 +373,11 @@ Rules entered CLAUDE.md quickly after their incident (days to weeks), but reache
 
 | rule | first incident | first CLAUDE.md copy | lag to rule | share of lane briefs carrying it (`guardrail_share`) |
 |---|---|---|---|---|
-| never stash | 2026-02-17 `9a9b1a26` | 2026-05-25 | ~14 weeks (on persvati earlier; ignored 03-12) | **9.7% Mar → 16.5% Jun → 32% Sep** |
+| never stash | 2026-02-17 `9a9b1a26` | 2026-05-25 | ~14 weeks (on host-C earlier; ignored 03-12) | **9.7% Mar → 16.5% Jun → 32% Sep** |
 | absolute paths | 2026-03-18 (wh-nodeapi split brain) | 2026-08-05 ("Ground-truth-first") | ~20 weeks | **12% Jan → 58% Feb → 98% Sep** |
 | swarm-build | 2026-07-15 | 2026-08-05 | 3 weeks | **17% Jul → 31% Oct** |
 | worktree/clone isolation | (reversed: 05-25 dropped worktrees) | — | — | 2–9% before Sep → 49% Sep |
-| PID file or nothing | 2026-03-17 / 03-23 on persvati | **2026-10-10** | **~29 weeks** | n/a ("Every subagent brief you write quotes this block verbatim") |
+| PID file or nothing | 2026-03-17 / 03-23 on host-C | **2026-10-10** | **~29 weeks** | n/a ("Every subagent brief you write quotes this block verbatim") |
 | subagents never build | 2026-02-22 | (memory 03-24: "Each agent MUST be told these rules explicitly in its prompt") | — | 03-28 #10987: "Did you fucking **FORGET** to tell subagents not to do builds?" |
 | continuation from transcript, not summary | 2026-10-07 measurement (0.5/24) | 10-10 said "continuation FILE"; the live file now says `cv distill` | ~3 weeks *within Ember's own rules file* | — |
 
@@ -402,7 +402,7 @@ Four structural reasons, each with a source:
 
 1. **The lane never reads CLAUDE.md as law; it reads the brief.** Brief length grew 7.6× (532 → 4,057 chars), and absolute paths reached 98% of briefs only because they became part of how briefs are *written*. A rule that isn't in the brief template isn't in the lane's world.
 2. **Rules are written as narrative, not as blocks to quote.** The 10-10 PID rule is the first to say "Every subagent brief you write quotes this block verbatim". Before that, every rule depended on the root's paraphrase. The distill table puts root paraphrase at **0.5/24**.
-3. **Pink elephants.** Ember, 08-27 #10132: "you pink elephanted it. You've now elevated it from an error that happened once, to something that is narrated about so often that it's guaranteed to happen again." The persvati fix was to remove the trigger word ("ask how to converge", not "ask to revert"). Rule text that narrates the forbidden act primes it.
+3. **Pink elephants.** Ember, 08-27 #10132: "you pink elephanted it. You've now elevated it from an error that happened once, to something that is narrated about so often that it's guaranteed to happen again." The host-C fix was to remove the trigger word ("ask how to converge", not "ask to revert"). Rule text that narrates the forbidden act primes it.
 4. **Lessons don't transfer through context tokens alone.** 05-24 #1128: "bro, nobody is ever going to read 04-agent-coordination.md. you didn't even read it and you wrote it. something about the lesson can't be learned from context tokens."
 
 ### 1.11.3 The fix (the manual)
@@ -412,7 +412,7 @@ Four structural reasons, each with a source:
 | law | brief block (quote verbatim) | mechanism (makes violation impossible or loud) | status |
 |---|---|---|---|
 | PID file or nothing | CLAUDE.md block | a PreToolUse hook denying `pkill -f`, `killall`, `kill -u` (cv already ships PreToolUse(Edit\|Write) at `hooks.rs:132-171`) | block ✔, mechanism ✘ |
-| swarm-build | box-safety block | `swarm-build` cgroup on hbox (`MemoryMax=96G`) + earlyoom + OOM-immune sshd | ✔ ✔ |
+| swarm-build | box-safety block | `swarm-build` cgroup on host-A (`MemoryMax=96G`) + earlyoom + OOM-immune sshd | ✔ ✔ |
 | never stash | CLAUDE.md block | hook denying `git stash` (bare), `reset --hard` in shared tree | block ✔, mechanism ✘ |
 | narrowest test | brief names the filter | a nextest wrapper that refuses a bare `-p <crate>` | ✘ ✘ |
 | disk pressure | CLAUDE.md block | per-lane target-dir budget (≤4 alive) enforced by the launcher; `du` precheck | memory only |
@@ -484,7 +484,7 @@ Sources: `ledger.md` (counts as of 2026-10-10), `projects.md` (states), memory f
 |---|---|---|---|---|
 | 27 | `~/dev/breadstuffs` (Bread / dregg) | **Superseded** → Mini as the construction home; still worked on | 21,511 commits (12,865 AI); lost the 09-29 bake-off; 284 later commits on `origin/main` (230 on 11-06: Lean 4.35 migration, Mina lanes, streaming certificates, the seL4 chokepoint PD) | 2026-11-15 `83908efd5` (`origin/main`); other refs to 11-21 |
 | 28 | `~/dev/minidregg` (Mini) | **Frozen-for-Rethink → resumed (L2–L3)** | frozen 10-08; "MAIN IS THE BATTLEGROUND" 10-16; board 10-31; hcloud demo goal | 2026-10-31 `c4ecabe0f` |
-| 29 | `~/dev/nanodregg` | **Frozen** (wound down) | twelve-law CHARTER; 10-17 round trip; contextual theory LANG-66/67; unlanded stack on hbox | late Oct |
+| 29 | `~/dev/nanodregg` | **Frozen** (wound down) | twelve-law CHARTER; 10-17 round trip; contextual theory LANG-66/67; unlanded stack on host-A | late Oct |
 | 30 | `~/dev/redregg` | **L4** (notes/retro repo) | `work/RETRO-20261008.md`, ARCHITECTURE/RECOVERY/CYCLE-TIME-20261016 | 2026-10-27 |
 | 31 | `~/dev/DreggNet` | **Frozen (parked)** | 521 commits; ORB-CUT-PLAN; "regeneration recipe — manual by decision" | 2026-07-27 `7f51591` |
 | 32 | `~/dev/DreggCloud` | **L1** | 88 commits | 2026-07-12 |
@@ -533,7 +533,7 @@ Sources: `ledger.md` (counts as of 2026-10-10), `projects.md` (states), memory f
 | 68 | `~/dev/chreatures` | **L2** | "sealed the trained V5 weekend handoff" | 2026-09-08 |
 | 69 | `~/dev/intmat` → `intmat2` | **Compost → L1** | Julia/KA single-field rule; "subopus, not subfable" | 2026-10-16 |
 | 70 | `~/dev/o7vn` (oracle7) | **L2** | native oracle-host; slim 10.1; upstream PRs 8/9/10 open | 2026-10-29 |
-| 72 | `~/dev/obend` | **L2** | builds on hbox; dregg-build2 | 2026-10 |
+| 72 | `~/dev/obend` | **L2** | builds on host-A; dregg-build2 | 2026-10 |
 | 73 | `~/dev/restrans`, `world-model-trajectories`, `I-DLM`, `chain-of-jailbreaks` | **L1** | Kimi/Codex sprints | 2026-04/05 |
 | 74 | `~/dev/navier-stokes-proof` | **L0–L1** | 14 commits, Codex | 2026-08-17 |
 | 75 | `~/dev/spindle` (RIG) | **L4 (playable)** | emberian.github.io/spindle; Rust/TS bit-identical RK4 | 2026-05-20 |
@@ -599,7 +599,7 @@ flowchart LR
   C8[C8 Mini ⇄ nano canonical kernel] --> C9
   C10[C10 fn cut → M2] --> C11[C11 fn2 + acl2aiguide]
   C12[C12 statement audit gate] --> C8
-  C13[C13 persvati archaeology] --> C14[C14 aidev longitudinal]
+  C13[C13 host-C archaeology] --> C14[C14 aidev longitudinal]
 ```
 
 ### C1 — Swarm deferrals have no machine-checked home
@@ -687,9 +687,9 @@ flowchart LR
 - **Pathway:** run forensics (as an external tool) per landing on the canonical kernel; gate on `sorry`/`native_decide`/axiom/contradictory-hypothesis findings; feed its LLM-judge flags to a statement-audit lane.
 - **Next move:** after C8.
 
-### C13 — persvati archaeology loose ends
+### C13 — host-C archaeology loose ends
 
-- **Where:** persvati `~/tracing/.claude/worktrees/agent-*` (6), `~/persvati/.git` (104 agent branches), `settings.json` (no `cleanupPeriodDays`).
+- **Where:** host-C `~/tracing/.claude/worktrees/agent-*` (6), `~/host-C/.git` (104 agent branches), `settings.json` (no `cleanupPeriodDays`).
 - **Pathway:** the dig's 5 recommendations (§1.2). Read-only inspection first; the secrets caution stands (the mirrors are scrubbed).
 - **Next move:** Ember (it's their box; writes there are theirs to authorize).
 
@@ -701,7 +701,7 @@ flowchart LR
 
 ### C15 — stale facts in memory
 
-- **Where:** `cv/memory/persvati-build-box.md` (persvati "DOWN", 10-20) vs. `~/swarm/MACHINES.md` (10-31: usable); the CLAUDE.md stratigraphy ends 10-10 while the live file has since gained "Agents outlive sessions" and distill/retire.
+- **Where:** `cv/memory/host-C-build-box.md` (host-C "DOWN", 10-20) vs. `~/swarm/MACHINES.md` (10-31: usable); the CLAUDE.md stratigraphy ends 10-10 while the live file has since gained "Agents outlive sessions" and distill/retire.
 - **Pathway:** one dated-fact convention: facts about machines live only in `~/swarm` (CLAUDE.md already says "fix it when a fact changes"), and memory files point there instead of restating; regenerate the stratigraphy with a 2026-11 layer.
 
 ---
@@ -721,11 +721,11 @@ Ranked by leverage ÷ revival cost. Each item names its starting files.
 | 7 | **Lean AIR generator** (the mechanism for the Lean-first law) | L0 | `dregg.md` T23; `project-lean-authored-air-law` | the law's most-repeated violation | Lean metaprogram emitting AIR + Rust call surface → CI refuses hand-written constraints |
 | 8 | **preoscript / lean-uwueave** | Frozen L1 | `~/dev/leanuweave/README.md`, `PREOSCRIPTING.md` | "a machine-checked map of what concurrent edits can promise with no coordination" is *the* theory of shared-tree swarms | read the map → state the swarm's clobber model (`feedback-swarm-shared-tree-clobber-hazard.md`) in it → one promise type for "commit by path, pull --rebase" |
 | 9 | **nano's landed results → Mini** | Frozen | `nanodregg/CHARTER.md`; `redregg/work/codex/*continuation.md`; `breadstuffs/memory/project-nano-contextual-theory-landed.md` | months of design (persistent trie, signed invitation, contextual theory) sit idle | Ember ruling (C8) → port with byte-identity receipts → delete twins |
-| 10 | **graphplay ε-equitable attention** | Frozen L3 | `~/dev/graphplay/README.md`; wave 22 `822204a` | kernel-checked GQA certificate; the last open strand was a TinyStories run on persvati | re-verify on current Lean → finish the 10M-param TinyStories experiment → write up |
-| 11 | **Chronicle lesson → a Lean model of the CQ** | Compost lesson | `persvati.md` (Chronicle, in the employer's repository); DreggNet httpe (ember's own) | the one place extraction "helped us achieve substantially better correctness"; the CQ is Ember's proudest design ("if we do ANYTHING less than **actually improve on it** … i'm going to cry", 07-08) | model the CQ reactor design in Lean from DreggNet's code (never from the employer's) → TLC-equivalent properties as theorems |
+| 10 | **graphplay ε-equitable attention** | Frozen L3 | `~/dev/graphplay/README.md`; wave 22 `822204a` | kernel-checked GQA certificate; the last open strand was a TinyStories run on host-C | re-verify on current Lean → finish the 10M-param TinyStories experiment → write up |
+| 11 | **Chronicle lesson → a Lean model of the CQ** | Compost lesson | `host-C.md` (Chronicle, in the employer's repository); DreggNet httpe (ember's own) | the one place extraction "helped us achieve substantially better correctness"; the CQ is Ember's proudest design ("if we do ANYTHING less than **actually improve on it** … i'm going to cry", 07-08) | model the CQ reactor design in Lean from DreggNet's code (never from the employer's) → TLC-equivalent properties as theorems |
 | 12 | **acl2aiguide pattern for Lean and for swarms** | L0 | `~/dev/acl2aiguide/{README,WRITING}.md`, `fn-lessons/19-foreground-waits-and-censuses.md` | lessons-as-curriculum is the only format proven to reach lanes | `swarmguide/ai/00-pitfalls-first.md` from CLAUDE.md + this strand → certified examples = runnable scripts |
 | 13 | **torchship pattern: resident-briefed archival** | L2 | `~/dev/torchship/tools/harvest.py` ("VERBATIM or GAP -- no paraphrase"), `torchship_harvest/GAPS.md` | a resident (Kestrel) wrote the brief and Claude executed it; GAPS.md shows the no-fabrication discipline (DD10 slug/title mismatch found) | `git init` + commit → generalize to `harvest <site>` → let allgame residents file briefs as `cv task`s |
-| 14 | **persvati recovery + retention settings** | open | persvati `~/.claude/settings.json`; `~/tracing/.claude/worktrees/agent-*` | transcripts are the swarm's memory; 179/182 March transcripts were already lost to cleanup | Ember OKs → `cleanupPeriodDays` on persvati/hbox → inspect the 6 orphan worktrees read-only |
+| 14 | **host-C recovery + retention settings** | open | host-C `~/.claude/settings.json`; `~/tracing/.claude/worktrees/agent-*` | transcripts are the swarm's memory; 179/182 March transcripts were already lost to cleanup | Ember OKs → `cleanupPeriodDays` on host-C/host-A → inspect the 6 orphan worktrees read-only |
 | 15 | **the specializer: 3rd Futamura projection** (idea only) | L0 | `obend` Futamura specialization | "give us their react & flask app, and we can specialize it into a binary that is just a hyperoptimized server" now has a Lean/verified home in `obend` | specialize a dregg/fn handler set into one verified binary |
 
 **Honourable mentions:** stella ("conscious machine bringup", HOL4) and svenvs, which is active (11-01), so it's not dormant. negneg's topos-theoretic synthetic-training idea (05-16). The DREGG-gated `ltshitcoims` notes. don's SOTA player-AI ("i someday would like to build an actual SOTA player-ai for this game"). o7vn's three open upstream PRs (8, 9, 10).
@@ -746,11 +746,11 @@ Only items where a subagent can't proceed without Ember's judgment, authority, h
 | H7 | **monthly tokeman browser re-login** | hands | `tokeman login --more` | logins made 09-25 died 10-23..28; next due ~4 weeks after each login | every swarm's account pool |
 | H8 | **cv shadow-IR program ("ALL of it")** | scope call | `cv-faeries-review-page.md` (RESOLUTION.md + LEDGER.md); TARGET.md D/E/F | Ember stopped the line-count quest on 10-17 ("maybe it's just fine") but on 10-20 wanted all shadow IRs addressed. Which takes precedence for 0.19? | cv architecture lanes |
 | H9 | **ExactStrings (Q10)** | HOLE[design] | cv `wave/DECISIONS.md` | "Q10 ExactStrings OPEN for ember" since 10-16 | 0.18/0.19 leftovers |
-| H10 | **nanodregg unlanded stack and unread critiques** | decision | hbox `~/nd-land`, `/tank/dregg-build/nanodregg/wt`; CRIT-DOCS, CRIT-CTX-2, SYNTAX-IDEAS-ASTRA | reopen, harvest into Mini, or archive | H1 |
+| H10 | **nanodregg unlanded stack and unread critiques** | decision | host-A `~/nd-land`, `/tank/dregg-build/nanodregg/wt`; CRIT-DOCS, CRIT-CTX-2, SYNTAX-IDEAS-ASTRA | reopen, harvest into Mini, or archive | H1 |
 | H11 | **minidregg owner items** | hands/policy | `owner-cadence-2026-10-27.md` | the mainnet 1-DREGG dry run (address, memo, amount in one message, at rehearsal #3); Z.AI coding-plan policy sentences for the join page; 1Password tofu bundle at 5 pm | hcloud demo goal |
-| H12 | **persvati settings and orphan worktrees** | box authority | persvati `~/.claude/settings.json`, `~/tracing/.claude/worktrees/agent-*` | permission to set retention and inspect (read-only) | C13; Revival #14 |
+| H12 | **host-C settings and orphan worktrees** | box authority | host-C `~/.claude/settings.json`, `~/tracing/.claude/worktrees/agent-*` | permission to set retention and inspect (read-only) | C13; Revival #14 |
 | H13 | **phoenix PR-DRAFT for David** | relationship | `mission-control-worktrees/phoenix-strip/PR-DRAFT.md` | send, adapt or drop; "NOTHING pushed or submitted" | — |
-| H14 | **conflicting machine facts** | fact hygiene | `cv/memory/persvati-build-box.md` vs `~/swarm/MACHINES.md` | confirm persvati's role; then a cv lane updates its memory to point at `~/swarm` | build routing for cv lanes |
+| H14 | **conflicting machine facts** | fact hygiene | `cv/memory/host-C-build-box.md` vs `~/swarm/MACHINES.md` | confirm host-C's role; then a cv lane updates its memory to point at `~/swarm` | build routing for cv lanes |
 | H15 | **lane width policy** | HOLE[design] | `breadstuffs/memory/feedback-keep-eight-to-fifteen-lanes-running.md` vs cv "≤3 overlapping lanes", minidregg `feedback-fewer-lanes-mental-simulation.md`, nanodregg retrospective ("too many parallel lanes, each stutter-stepping") | one rule for when width helps (independent surface, pool headroom) and when it creates the morass | every root's launch decisions |
 
 ### Where subagents drifted or made a mess (recent, documented)
@@ -758,7 +758,7 @@ Only items where a subagent can't proceed without Ember's judgment, authority, h
 | when | where | what happened | source |
 |---|---|---|---|
 | 07-31 | breadstuffs root | six mis-briefs in one session; wrong target (MSM+NTT vs 49.15% quotient) | `feedback-a-brief-is-a-claim-and-lanes-execute-it.md` |
-| 09-30 | hbox | "are you insane? you're cloning the repo and rebuilding it in parallel???? a lot??? habitually on hbox??" (#10995) | `dregg.md` §3 |
+| 09-30 | host-A | "are you insane? you're cloning the repo and rebuilding it in parallel???? a lot??? habitually on host-A??" (#10995) | `dregg.md` §3 |
 | 10-03 | minidregg | Codex "made a mess" that Claude took back (`9627d694`) | `projects.md` |
 | 10-09 | delvetalk | "i let codex work for 3hr in the background but it was kinda a disaster" → rebuild in delvetalk2 | `projects.md` |
 | 10-16 | intmat | "idk that codex ever really quite had the right ideas" → intmat2 | `intmat-direction.md` |
@@ -781,7 +781,7 @@ Only items where a subagent can't proceed without Ember's judgment, authority, h
 | successor source | "A successor then starts from the predecessor's own continuation FILE (written by the agent that knows), never from the root's paraphrase." | "Even then, the successor starts from the predecessor's *transcript*, not a summary: `cv distill <agent-id> --agent-of <root-session>` …" |
 | new section | — | "**Agents outlive sessions: never respawn what you can adopt (`cv`).**" with `cv lanes --unfinished`, `cv adopt`, `cv distill`, `cv retire`, `cv splice`, `cv rewind`, and "Spawning fresh "successors" from the agents' `.md` files after a restart threw away every lane's context and duplicated work in their worktrees (2026-10-31)." |
 | distill compounding | — | "a 4th-generation pack stayed ~280K … After one or two distills, start a fresh agent from the lane's continuation section instead" |
-| hbox tenancy | 10-03 already removed "co-tenant: codex owns the datacake HOL build" | unchanged: "hbox has no other tenant, and `free` lies about it." |
+| host-A tenancy | 10-03 already removed "co-tenant: codex owns the datacake HOL build" | unchanged: "host-A has no other tenant, and `free` lies about it." |
 
 This ninth layer is itself evidence for §1.11. The 10-07 measurement (distill 21.5, root note 0.5, lane STATUS 11.5) was already known when the 10-10 layer chose "continuation FILE". Ember's own rules file took about three weeks to absorb its own measurement.
 
@@ -797,7 +797,7 @@ This ninth layer is itself evidence for §1.11. The 10-07 measurement (distill 2
 | ×1.0 / ×0.3 / ×0 | estimate multipliers: literal deletion / "unify N" / "move" | `cv-0-18-plan.md` |
 | 532 → 4,057 chars | median lane brief, Jan → Aug | coordination §1 |
 | 12% → 98% | briefs with absolute paths, Jan → Sep | coordination §3 |
-| 8.7% | strict corrections, March (persvati swarms "without guardrails") | coordination §2 |
+| 8.7% | strict corrections, March (host-C swarms "without guardrails") | coordination §2 |
 | 339 | co-authored commits per Claude session, fn (own clones + non-compacting coordinator + swarm-build + Codex) | coordination §4 |
 | 1 of 412 | July sessions that compacted (vs 109 of 541 in January) | coordination §1 |
 | ~977k | Claude Code's client-side resume refusal threshold on 1M context | `claude-code-resume-gate.md` |

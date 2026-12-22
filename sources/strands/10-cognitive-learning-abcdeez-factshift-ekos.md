@@ -786,7 +786,7 @@ also records ember's authorisation: "we should feel free to open issues on upstr
    + conflicting legacy fixture)          │ the model ANSWERS panels: scope.decision 59/59,
          │                                │ conflicts.unit 16/16, 0 unexplained
          ▼                                ▼
-  map/  verekos-map (Lean) ───────► admitted cells on a fresh minidregg Store on hbox
+  map/  verekos-map (Lean) ───────► admitted cells on a fresh minidregg Store on host-A
    (byte-identical to the deleted        │ under laws/ L-obj, L-rev, L-run, L-src (Pred values)
     slice1/mapper.py, receipts 95/95)    ▼
                                    slice1/ — seven receipts (pinned birth; law refusals;
@@ -852,7 +852,7 @@ itself … it shows the diff code runs, nothing more." Only two of the eleven ke
 **Milestones reached on 2026-10-19** (memory and PLAN): M0.5 scoreboard; **M1a** reader-local compile ("a friend's
 client syncs the slice-1 world with its own signed reads and answers find/before/disagree with live-re-checked
 pins"); W7 transclusion on a current host ("24/24 and 143/143 journey rows"); **M2 slice 1** (EKOS compile landed as
-admitted cells on hbox, "tipbin binaries at d94a8817", all seven receipts). After that came the twin deletion (W24:
+admitted cells on host-A, "tipbin binaries at d94a8817", all seven receipts). After that came the twin deletion (W24:
 the Lean mapper reproduces `mapper.py` "byte for byte", receipts 65/65 → 71/71 → 95/95; W25 deleted
 `slice1/mapper.py`, `slice1/laws.py`, `reader/vendor/mapper.py` in `bddd85f`) and the re-pin to typeclass carriers
 (`79b0445 world: the model over minidregg's own records`).
@@ -890,7 +890,7 @@ SML. On the evening of 2026-10-19 ember and the root agreed to drop it: "all ker
 > "What does not carry over: The scoreboard panels and controls are EKOS's unit tests as data. … The EKOS findings
 > and the upstream issues stay filed; nothing more is sent."
 
-State at closeout: branch `dev`, pushed, "Everything builds. No lane is running. hbox run roots under
+State at closeout: branch `dev`, pushed, "Everything builds. No lane is running. host-A run roots under
 `~/verekos-runs/` (about 140 MB) are left as evidence; the two Stores are stopped."
 
 ### 7.5 Cycles, revival, attention: VerEKOS
@@ -919,7 +919,7 @@ State at closeout: branch `dev`, pushed, "Everything builds. No lane is running.
   commit is cited as having received it, and `world/` still pins minidregg at `dcab86da`. ember must choose: a
   `Theory.Claims` module inside minidregg, or keep `verekos/world` as a library minidregg imports. The
   no-twins rule forbids both existing at once.
-- The day ran ~5 parallel lanes across Opus, Sonnet, GLM and Grok, plus hbox Stores. The memory records that ember
+- The day ran ~5 parallel lanes across Opus, Sonnet, GLM and Grok, plus host-A Stores. The memory records that ember
   had to step in twice: "quiet upstream now, recenter on our own creation", and mixing in Sonnet/Opus "so we do not
   drift into a lower-intelligence basin". Any revival should re-read `notes/R1-review.md` and the design §11
   corrections ledger before launching lanes.
@@ -934,7 +934,7 @@ State at closeout: branch `dev`, pushed, "Everything builds. No lane is running.
 - `lunar-logseq` has 236 commits, all `[logseq-plugin-git:commit] <ISO time>`, from 2023-03-14 → 03-31. Remote: the
   local bare repo `~/shitheap/lunar-logseq.git`. It holds 40 org-mode pages and 9 journals for the **lunar.town**
   collective: `'ember.org`, `'grissess.org`, `'thajohns___onboard.org`, `'alif.org`, `Onboarding.org`,
-  `Onboarding%3A___%3ABootstrapping.org`, `Infra.org`, `hbox.org`, `VPN.org`, `VM___Agent.org`, `GPT-4.org`,
+  `Onboarding%3A___%3ABootstrapping.org`, `Infra.org`, `host-A.org`, `VPN.org`, `VM___Agent.org`, `GPT-4.org`,
   `Conferences___seL4 Summit___2023.org`, `Meetings___2023-03-20 alif+ember.org`, `QUERIES.org`,
   `organizational blocks.org`, `Halcyox Scaling Exercise.org`, `ASIC.org`. Onboarding asks: "How should we think
   about evaluating /how well/ our onboarding procedures causes people to: 1. Feel welcomed 2. Get effective
@@ -946,7 +946,7 @@ State at closeout: branch `dev`, pushed, "Everything builds. No lane is running.
   thajohns (Thomas Johnson) and tom (Thomas Withiam).
 
 This is the earliest knowledge-ecosystem artefact in the vertical: a *collective* graph with onboarding, meetings
-and problem reports. `hbox.org` shows hbox was already shared infrastructure in 2023. **Promising:** it is a real,
+and problem reports. `host-A.org` shows host-A was already shared infrastructure in 2023. **Promising:** it is a real,
 small, multi-author corpus (human-authored, with org `CLOCK` logbooks) that could test VerEKOS's claim model
 (per-author pins, review status, read scope per member) without any EKOS dependency. Publishing anything from it
 needs consent from grissess, thajohns and alif.

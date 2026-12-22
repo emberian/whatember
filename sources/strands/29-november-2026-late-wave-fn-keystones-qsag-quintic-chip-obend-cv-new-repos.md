@@ -1,6 +1,6 @@
 # Dossier 29 · Late November 2026: `fn` Keystones, `qsag` Quintic Cut and `qsag-chip`, `obend` after Stage-2C, `cv` 0.20 Candidate, and the New Small Repos
 
-**Window:** 2026-11-14 to 2026-11-27. **Method:** four read-only readers went over the repositories under `/Users/ember/dev` on 2026-11-27. Nothing was built or tested for this dossier, so every "green", "passes" or timing figure is the named repository's own record and is marked that way; every count was produced by the command quoted beside it. Parts A, B and C below are the readers' reports, kept in their own words.
+**Window:** 2026-11-14 to 2026-11-27. **Method:** four read-only readers went over the repositories under `~/dev` on 2026-11-27. Nothing was built or tested for this dossier, so every "green", "passes" or timing figure is the named repository's own record and is marked that way; every count was produced by the command quoted beside it. Parts A, B and C below are the readers' reports, kept in their own words.
 
 ## What changed since Dossier 28, in one page
 
@@ -40,7 +40,7 @@ Command: `git rev-parse --abbrev-ref HEAD; git rev-parse --short=10 HEAD; git lo
 
 ---
 
-### 1. `/Users/ember/dev/fn`
+### 1. `~/dev/fn`
 
 **What it is.** A persistent event log, NNTP server and durable stream engine whose every protocol, storage and authorization decision is computed by guard-verified ACL2 functions over one nested stobj (`fn2-core`), with a small SBCL + C host for I/O and a Lean 4 metatheory in `meta/`.
 
@@ -50,7 +50,7 @@ Command: `git rev-parse --abbrev-ref HEAD; git rev-parse --short=10 HEAD; git lo
 - There is no local `main` branch any more (`git branch -a | rg -w main` returns only `lane/assurance-master-request-join` and `remotes/origin/fn2/main`). The register's "`main`/`dev` @ `9849fcebe`" is out of date on both counts.
 - Since the register tip: `git rev-list --count 9849fcebe..origin/dev` = 675; `git diff --shortstat 9849fcebe origin/dev` = 1,405 files, +183,549 / −7,703.
 - Commit days, all refs (`git log --since=2026-11-14 --all --format=%cd --date=short | sort | uniq -c`): 11-14: 1,337 · 11-15: 1,411 · 11-21: 16 · 11-22: 606 · 11-23: 330 · 11-24: 131. **Nothing on Nov 16–20, nothing after Nov 24.** On `origin/dev` alone: 80 / 116 / 6 / 33 / 147 / 46 (428 total).
-- Fleet residue: 109 worktrees (`git worktree list | wc -l`, under `build/lanes/`), 2,504 branch refs (`git branch -a | wc -l`), 777 local `lane/*` branches, 637 local branches with a tip on or after 11-14. `du -sk build` = 35,090,244 KB (about 33.5 GiB). `df -h /Users/ember`: 155 Gi free of 7.3 Ti, 98% used. One untracked directory: `.spw/`.
+- Fleet residue: 109 worktrees (`git worktree list | wc -l`, under `build/lanes/`), 2,504 branch refs (`git branch -a | wc -l`), 777 local `lane/*` branches, 637 local branches with a tip on or after 11-14. `du -sk build` = 35,090,244 KB (about 33.5 GiB). `df -h ~`: 155 Gi free of 7.3 Ti, 98% used. One untracked directory: `.spw/`.
 - Author of every window commit shown by `git log --all --format=%an | sort | uniq -c`: ember arlynx (commits carry agent co-author trailers; lane names such as `carbon-*`, `gemini-m1`, "Hydrogen commit" and "Forge" refer to agent lanes and the certification host).
 
 #### 1.2 Measured counts
@@ -117,8 +117,8 @@ Regexes are anchored at line start, so they undercount indented or macro-generat
 
 #### 1.5 Next steps (about three days, large compute)
 
-1. **Regenerate the obligation ledger and add a satisfiability witness per discharged keystone.** Run `tools/certify.sh --export-owed` on hbox under `swarm-build` at `origin/dev`; for each of the 73, add a theorem that `X-HYPS` holds on an initialized or reachable state. Gate: `docs/OWED.md` reports at least 73 admitted proofs and the diff names every row; a removed-hypothesis mutant per keystone fails.
-2. **Land the Nov 24 trench lanes and fast-forward the checkout.** `lane/trench-range-finish`, `lane/trench-commit-b-owed`, `lane/trench-fix-resources`, `lane/macros-up`. Gate: one record-certified run of the union on Forge/hbox at a single sha, listed in `docs/design/receipts/`.
+1. **Regenerate the obligation ledger and add a satisfiability witness per discharged keystone.** Run `tools/certify.sh --export-owed` on host-A under `swarm-build` at `origin/dev`; for each of the 73, add a theorem that `X-HYPS` holds on an initialized or reachable state. Gate: `docs/OWED.md` reports at least 73 admitted proofs and the diff names every row; a removed-hypothesis mutant per keystone fails.
+2. **Land the Nov 24 trench lanes and fast-forward the checkout.** `lane/trench-range-finish`, `lane/trench-commit-b-owed`, `lane/trench-fix-resources`, `lane/macros-up`. Gate: one record-certified run of the union on Forge/host-A at a single sha, listed in `docs/design/receipts/`.
 3. **Durability spine.** `books/commit-durable-all.lisp` and `books/recovery*.lisp`: find the stronger inductive turn invariant the audit asked for (J5/F/X/Q plus slot coverage), register the two refuting traces from `508e7570a` with `defsquare-refuted`, then discharge `fn2-env-dur-turn-preserves` → `fn2-recovery-chain-complete` → `fn2-commit-ack-implies-durable`. Gate: three `fn2-owed-discharge` forms accepted by `fn2-square-rowp`.
 4. **Close `fn2-resource-no-deadlock`.** Restrict observation handlers on parked rows (`books/executor.lisp`, router `:from` handling) per `9268ad655`, then prove the per-writer lemmas in `books/resources-owed*.lisp`. Gate: discharge plus a tooth where an un-`:from` observe on a parked row is rejected.
 5. **Run the native milestone.** The "Native APPEND and restart — 2026-11-22" fixture: two socket APPENDs, STATUS, kill, restart, STATUS, two byte-exact FETCHes, NNTP ARTICLE/HEAD cross-check. Files: `host/native-*.lisp`, `tests/` native fixtures, `docs/design/NATIVE-APPEND-FETCH.md`. Gate: a receipt in `docs/design/receipts/` naming sha, profile and image key.
@@ -126,14 +126,14 @@ Regexes are anchored at line start, so they undercount indented or macro-generat
 
 #### 1.6 Roadmap and obligation docs
 
-- `/Users/ember/dev/fn/docs/design/ASSURANCE-PLAN-20261113.md` (running execution plan; newest section 2026-11-22)
-- `/Users/ember/dev/fn/docs/design/ASSURANCE-AUDIT-20261113.md`
-- `/Users/ember/dev/fn/docs/design/ASSURANCE-COMPLETION-GATE.md`
-- `/Users/ember/dev/fn/docs/design/FINISH-20261113.md`
-- `/Users/ember/dev/fn/docs/OWED.md` (generated; stale since 2026-11-08)
-- `/Users/ember/dev/fn/docs/release-gates.md` (17-gate matrix; states no release was ever cut)
-- `/Users/ember/dev/fn/docs/design/NATIVE-APPEND-FETCH.md`, `/Users/ember/dev/fn/docs/design/SQUARE-EVIDENCE.md`, `/Users/ember/dev/fn/docs/design/BRIDGE-GENERATED.md`
-- `/Users/ember/dev/fn/docs/design/receipts/` (per-qualification records)
+- `~/dev/fn/docs/design/ASSURANCE-PLAN-20261113.md` (running execution plan; newest section 2026-11-22)
+- `~/dev/fn/docs/design/ASSURANCE-AUDIT-20261113.md`
+- `~/dev/fn/docs/design/ASSURANCE-COMPLETION-GATE.md`
+- `~/dev/fn/docs/design/FINISH-20261113.md`
+- `~/dev/fn/docs/OWED.md` (generated; stale since 2026-11-08)
+- `~/dev/fn/docs/release-gates.md` (17-gate matrix; states no release was ever cut)
+- `~/dev/fn/docs/design/NATIVE-APPEND-FETCH.md`, `~/dev/fn/docs/design/SQUARE-EVIDENCE.md`, `~/dev/fn/docs/design/BRIDGE-GENERATED.md`
+- `~/dev/fn/docs/design/receipts/` (per-qualification records)
 - Note: these paths show the local `dev` copies; read the `origin/dev` versions with `git show origin/dev:<path>`.
 
 ---
@@ -185,31 +185,31 @@ The two probes in `RepairQualificationGate.lean` assert that upstream's `second_
 
 #### 2.7 Roadmap and obligation docs
 
-- `/Users/ember/dev/universal-protection-theory/PHYSICAL-CORRESPONDENCE-GAPS.md`
-- `/Users/ember/dev/universal-protection-theory/CHALLENGE.md`
-- `/Users/ember/dev/universal-protection-theory/HANDOFF-TO-NEXT-AGENT.md`
-- `/Users/ember/dev/universal-protection-theory/PHYSICAL-VERIFICATION-CHECKLIST.md`
-- `/Users/ember/dev/universal-protection-theory/evidence/physical-bridges/README.md` and `/Users/ember/dev/universal-protection-theory/evidence/physical-bridges/assurance-ledger.json`
-- `/Users/ember/dev/universal-protection-theory/evidence/obend-bridge/README.md` (ember's)
-- `/Users/ember/dev/universal-protection-theory/QUORUM-ROSTER.md`
+- `~/dev/universal-protection-theory/PHYSICAL-CORRESPONDENCE-GAPS.md`
+- `~/dev/universal-protection-theory/CHALLENGE.md`
+- `~/dev/universal-protection-theory/HANDOFF-TO-NEXT-AGENT.md`
+- `~/dev/universal-protection-theory/PHYSICAL-VERIFICATION-CHECKLIST.md`
+- `~/dev/universal-protection-theory/evidence/physical-bridges/README.md` and `~/dev/universal-protection-theory/evidence/physical-bridges/assurance-ledger.json`
+- `~/dev/universal-protection-theory/evidence/obend-bridge/README.md` (ember's)
+- `~/dev/universal-protection-theory/QUORUM-ROSTER.md`
 
 ---
 
-### 3. `/Users/ember/dev/compiler-audit`
+### 3. `~/dev/compiler-audit`
 
-Adversarial soundness audit of ACL2 and its Common Lisp hosts (SBCL, Clozure CL), every finding backed by a standalone reproducer. `main` @ `797a890858`, 43 commits, 3,625 tracked files, 119 directories under `repros/`. One window commit, `797a890` (11-23, "a new repro", 3 files, +103): `repros/acl2-8.7-linear-equal-null-lst-segv/`. It shows the `:null-lst` escape in `add-linear-lemma` is reachable **without** `:trigger-terms`, so the upstream fix for GitHub #2055 (`53b2a8160c`) does not cover it: an `(equal (f x) (g x))` `:linear` rule in a goal whose type-alist makes both sides non-numeric leads to `(cadar :null-lst)` at `(safety 0)` and a raw SIGSEGV. The repro README says it was hit in `fn`'s `books/assembly-callbacks-bt.lisp`. It is classed as robustness, not soundness. The new repro is not mentioned in `README.md`, `LEDGER.md` or `ACL2-BUG-REPORT.md` (`rg -c 'linear-equal-null'` returns nothing), so the published total is still 126 classes. Next: fold it into the ledger and crash count, and file it upstream as a follow-up to #2055. Open-work docs: `/Users/ember/dev/compiler-audit/LEDGER.md`, `/Users/ember/dev/compiler-audit/STRATEGY.md`, `/Users/ember/dev/compiler-audit/ACL2-BUG-REPORT.md`.
+Adversarial soundness audit of ACL2 and its Common Lisp hosts (SBCL, Clozure CL), every finding backed by a standalone reproducer. `main` @ `797a890858`, 43 commits, 3,625 tracked files, 119 directories under `repros/`. One window commit, `797a890` (11-23, "a new repro", 3 files, +103): `repros/acl2-8.7-linear-equal-null-lst-segv/`. It shows the `:null-lst` escape in `add-linear-lemma` is reachable **without** `:trigger-terms`, so the upstream fix for GitHub #2055 (`53b2a8160c`) does not cover it: an `(equal (f x) (g x))` `:linear` rule in a goal whose type-alist makes both sides non-numeric leads to `(cadar :null-lst)` at `(safety 0)` and a raw SIGSEGV. The repro README says it was hit in `fn`'s `books/assembly-callbacks-bt.lisp`. It is classed as robustness, not soundness. The new repro is not mentioned in `README.md`, `LEDGER.md` or `ACL2-BUG-REPORT.md` (`rg -c 'linear-equal-null'` returns nothing), so the published total is still 126 classes. Next: fold it into the ledger and crash count, and file it upstream as a follow-up to #2055. Open-work docs: `~/dev/compiler-audit/LEDGER.md`, `~/dev/compiler-audit/STRATEGY.md`, `~/dev/compiler-audit/ACL2-BUG-REPORT.md`.
 
-### 4. `/Users/ember/dev/svenvs`
+### 4. `~/dev/svenvs`
 
-A HOL4/CakeML/Candle architecture for a runtime safety envelope whose every layer is replaceable only through a proof-checked gate. **The local checkout is stale and unrelated to the remote:** `main` @ `06f03ebc23` (11-01), while `origin/main` @ `42244a3` (11-24) has 95 commits and `git merge-base main origin/main` returns nothing, so the remote history was rewritten. A detached worktree at `42244a3` lives under `~/.gemini/antigravity-cli/worktrees/7b8891ea-w16p/l8-svenvs`. Four window commits: `7af7cd7` (gate Pancake optimization at the native backend), `b5a5097` (compose sound Pancake passes; strict claim verification across tiers — its message reports a clean hbox run of 257/257, 189/189 and 20/20, and that withholding any of 56 cited HOL signatures fails), `f38e4e6` (CakeML's verified parser reads Obend's five Pancake kernels `keccakF1600`, `cshake256`, `beltLatch`, `macaroonVerify`, `kmac256`; 23 `EVAL` vectors), `42244a3` (native inputs checked against saved HOL4 proofs). At `origin/main`: 185 files, 69 `*Script.sml`, 19,001 lines, 952 `^(Theorem|Triviality) ` declarations; 25 textual hits for `cheat|mk_thm|new_axiom`, and the five that survive a "zero/no/free" filter are all comments. What the Pancake claims cover (`CLAIMS.md` lines 136–142): evaluator-result preservation for the passes, and vector agreement on concrete inputs; they do not claim the kernels are correct cryptography beyond those vectors. Next: reset or re-clone the local checkout (owner decision, since local `main` holds 90 commits not on the remote), then extend vector theorems to functional specs for the kernels. Docs: `/Users/ember/dev/svenvs/CLAIMS.md`, `/Users/ember/dev/svenvs/ARCHITECTURE.md` (read the `origin/main` versions).
+A HOL4/CakeML/Candle architecture for a runtime safety envelope whose every layer is replaceable only through a proof-checked gate. **The local checkout is stale and unrelated to the remote:** `main` @ `06f03ebc23` (11-01), while `origin/main` @ `42244a3` (11-24) has 95 commits and `git merge-base main origin/main` returns nothing, so the remote history was rewritten. A detached worktree at `42244a3` lives under `~/.gemini/antigravity-cli/worktrees/7b8891ea-w16p/l8-svenvs`. Four window commits: `7af7cd7` (gate Pancake optimization at the native backend), `b5a5097` (compose sound Pancake passes; strict claim verification across tiers — its message reports a clean host-A run of 257/257, 189/189 and 20/20, and that withholding any of 56 cited HOL signatures fails), `f38e4e6` (CakeML's verified parser reads Obend's five Pancake kernels `keccakF1600`, `cshake256`, `beltLatch`, `macaroonVerify`, `kmac256`; 23 `EVAL` vectors), `42244a3` (native inputs checked against saved HOL4 proofs). At `origin/main`: 185 files, 69 `*Script.sml`, 19,001 lines, 952 `^(Theorem|Triviality) ` declarations; 25 textual hits for `cheat|mk_thm|new_axiom`, and the five that survive a "zero/no/free" filter are all comments. What the Pancake claims cover (`CLAIMS.md` lines 136–142): evaluator-result preservation for the passes, and vector agreement on concrete inputs; they do not claim the kernels are correct cryptography beyond those vectors. Next: reset or re-clone the local checkout (owner decision, since local `main` holds 90 commits not on the remote), then extend vector theorems to functional specs for the kernels. Docs: `~/dev/svenvs/CLAIMS.md`, `~/dev/svenvs/ARCHITECTURE.md` (read the `origin/main` versions).
 
-### 5. `/Users/ember/dev/leanuweave`
+### 5. `~/dev/leanuweave`
 
-A machine-checked map of which invariants concurrent replicas can keep without coordination, with a Rust runtime for authenticated moves. `dev` @ `6168516bc2`, 169 commits, toolchain Lean v4.30.0; 518 `.lean` files, 121,047 lines, 4,986 theorem lines, 46 `.rs` files. Three window commits, all 11-23: `0a1169f` (cone verdict transport; 3 files, +150), `1c5e026` (certify authenticated moves on their checkpointed predecessor state; 17 files, +2,888 — its message admits "the growing unary clock still fails the single-writer latency target"), and `6168516` (22 files, +1,965), which fixes exactly that by encoding the Lamport clock as a fixed-width 8-byte little-endian word (tags 70/179) while still decoding legacy unary frames, with round-trip, injectivity and domain-separation theorems in `Uwueave/RuntimeAuthV4Kernel.lean`; the message reports single-writer cost going from 6.95× to 0.99× (about 4,303 to 509 µs/commit). `sorry`/`axiom` text: 4 `sorry` lines and 9 `axiom … : False` lines are deliberate canaries under `tests/`; **2 `sorry` terms sit in library code, `Uwueave/Preo/Demo.lean:292` and `:307`** — I did not determine whether they are expected-failure demonstrations. Next: confirm those two, and run the latency benchmark on a second machine. Docs: `/Users/ember/dev/leanuweave/README.md` (I did not locate a dedicated roadmap file).
+A machine-checked map of which invariants concurrent replicas can keep without coordination, with a Rust runtime for authenticated moves. `dev` @ `6168516bc2`, 169 commits, toolchain Lean v4.30.0; 518 `.lean` files, 121,047 lines, 4,986 theorem lines, 46 `.rs` files. Three window commits, all 11-23: `0a1169f` (cone verdict transport; 3 files, +150), `1c5e026` (certify authenticated moves on their checkpointed predecessor state; 17 files, +2,888 — its message admits "the growing unary clock still fails the single-writer latency target"), and `6168516` (22 files, +1,965), which fixes exactly that by encoding the Lamport clock as a fixed-width 8-byte little-endian word (tags 70/179) while still decoding legacy unary frames, with round-trip, injectivity and domain-separation theorems in `Uwueave/RuntimeAuthV4Kernel.lean`; the message reports single-writer cost going from 6.95× to 0.99× (about 4,303 to 509 µs/commit). `sorry`/`axiom` text: 4 `sorry` lines and 9 `axiom … : False` lines are deliberate canaries under `tests/`; **2 `sorry` terms sit in library code, `Uwueave/Preo/Demo.lean:292` and `:307`** — I did not determine whether they are expected-failure demonstrations. Next: confirm those two, and run the latency benchmark on a second machine. Docs: `~/dev/leanuweave/README.md` (I did not locate a dedicated roadmap file).
 
-### 6. `/Users/ember/dev/spice-smt-bench`
+### 6. `~/dev/spice-smt-bench`
 
-A Rust compiler (`spice2smt`) from SPICE netlists to SMT-LIB2, dReal ODEs and Lean 4 propositions, with a Lean library that proves the emitted propositions. `main` @ `8e6973d739`, 12 commits total, 10 in the window (11-23 and 11-24); `git diff --shortstat eeafe4b HEAD` = 79 files, +12,705 / −889. 60 `.lean` files (11,909 lines, 604 theorem lines, 0 `sorry`, 0 `axiom`), 13 `.rs` files (11,784 lines), 19 `.sp` decks, 38 `.smt2`. **Two register facts are now wrong.** (a) The register says "3/19 proved"; the README now says "19/19 generated propositions have end-to-end proofs over ℝ … 14 safety envelopes and … witnesses for five faults" (`f5f903a` → `e3e6909` "close all 19 real targets" → `9b23d76` "Enforce real target coverage"). `lean/SpiceSmtBench/Targets.lean` has 22 `*_proved`-style theorems and `lean/Audit.lean` prints their axioms. (b) The register says "Mathlib-free"; `lean/lakefile.toml` now requires `mathlib` v4.35.0, `LeanCert` (`alerad/leancert` pinned at `1aefac66`, described as PR 131) and `harfe/fixed-point-theorems-lean4`, and 10 files import Mathlib. Weaker than the headline: only 6 of the 22 theorems are generic over `TranscendentalField R`; the other 16 are stated for `realTF` only. Transient results hold at the integration sample points each deck specifies, not for continuous time. The README also states that decimal input parsing and constant folding "still use binary64 arithmetic", so the exact-rational lexer the register listed as open is still open. Not verified by me: that `Audit.lean` reports only standard axioms, or that the build is green. Next: exact rational netlist lexer in `src/numeral.rs`; lift the 16 real-only proofs to the generic interface or document why not; continuous-time enclosures for the ODE decks. Docs: `/Users/ember/dev/spice-smt-bench/docs/DESIGN_SPACE.md`, `/Users/ember/dev/spice-smt-bench/docs/PCB_AND_TCAD_MODELS.md`.
+A Rust compiler (`spice2smt`) from SPICE netlists to SMT-LIB2, dReal ODEs and Lean 4 propositions, with a Lean library that proves the emitted propositions. `main` @ `8e6973d739`, 12 commits total, 10 in the window (11-23 and 11-24); `git diff --shortstat eeafe4b HEAD` = 79 files, +12,705 / −889. 60 `.lean` files (11,909 lines, 604 theorem lines, 0 `sorry`, 0 `axiom`), 13 `.rs` files (11,784 lines), 19 `.sp` decks, 38 `.smt2`. **Two register facts are now wrong.** (a) The register says "3/19 proved"; the README now says "19/19 generated propositions have end-to-end proofs over ℝ … 14 safety envelopes and … witnesses for five faults" (`f5f903a` → `e3e6909` "close all 19 real targets" → `9b23d76` "Enforce real target coverage"). `lean/SpiceSmtBench/Targets.lean` has 22 `*_proved`-style theorems and `lean/Audit.lean` prints their axioms. (b) The register says "Mathlib-free"; `lean/lakefile.toml` now requires `mathlib` v4.35.0, `LeanCert` (`alerad/leancert` pinned at `1aefac66`, described as PR 131) and `harfe/fixed-point-theorems-lean4`, and 10 files import Mathlib. Weaker than the headline: only 6 of the 22 theorems are generic over `TranscendentalField R`; the other 16 are stated for `realTF` only. Transient results hold at the integration sample points each deck specifies, not for continuous time. The README also states that decimal input parsing and constant folding "still use binary64 arithmetic", so the exact-rational lexer the register listed as open is still open. Not verified by me: that `Audit.lean` reports only standard axioms, or that the build is green. Next: exact rational netlist lexer in `src/numeral.rs`; lift the 16 real-only proofs to the generic interface or document why not; continuous-time enclosures for the ODE decks. Docs: `~/dev/spice-smt-bench/docs/DESIGN_SPACE.md`, `~/dev/spice-smt-bench/docs/PCB_AND_TCAD_MODELS.md`.
 
 ---
 
@@ -234,15 +234,15 @@ Counting conventions used throughout:
 1. **`dregg-sig` is not a separate codebase.** It is a renamed Rust-only export of `qsag`. Root commit `13bfc91` reads "Baseline: crates copied from qsag cf41f1c working tree" (2026-11-16). `qsag/scripts/sync_dregg_sig.py` defines the bijective rename (`qsag-*` to `dregg-sig-*`), and `python3 -B qsag/scripts/sync_dregg_sig.py --qsag ~/dev/qsag --diff ~/dev/dregg-sig --summary-only` printed `only_in_qsag=0 only_in_dregg_sig=0 semantically_modified=0`. The two Nov 23 "Unify" commits (`qsag` `1966b08`, 16:04:14; `dregg-sig` `36e5f6c`, 16:04:42) are the same change in two namings.
 2. **`qsag` dropped the quartic field.** The register's `GoldilocksExt4` / `Habr24Qrom128` / `BciksJohnsonQrom128` profiles were removed in `1966b08` ("Bury quartic GoldilocksExt4, legacy WhirSecurityRegime wire tags (0..=10)"). The live field is quintic, `F_p[X]/(X^5 - 3)`.
 3. **`qsag` main has 6 Vulkan shaders, not 10** (`git ls-files '*.comp' | wc -l` = 6). The quintic-prover shaders live only on the unmerged branch `astra/vulkan-fp5` / `astra/master`.
-4. **`qsag` main is four days behind its own live work.** 20 commits dated 2026-11-27 sit on 9 side branches in `/Users/ember/dev/qsag-wt/*` (worktrees of `qsag`, not a separate repo). `astra/master` (`9b82276`) is 10 commits ahead of `main` and deletes `hardware/` and `history/` (they became `qsag-chip`).
+4. **`qsag` main is four days behind its own live work.** 20 commits dated 2026-11-27 sit on 9 side branches in `~/dev/qsag-wt/*` (worktrees of `qsag`, not a separate repo). `astra/master` (`9b82276`) is 10 commits ahead of `main` and deletes `hardware/` and `history/` (they became `qsag-chip`).
 5. **`obend` deleted `crates/obend-sel4-verifier` and `crates/obend-pq-mpc`** (commit `900d6504`, 2026-11-24), which the O3 row still lists as shipped. Four other crates were created and deleted inside the window.
 6. **`breadstuffs` local `main` has diverged from `origin/main`**: `git rev-list --left-right --count main...origin/main` = `1 39`. Local `main` (`93f2893d8`) does not contain the register's `18b3abebf`; `origin/main` (`83908efd5`) does.
 7. **`obebuilder` is at `obb 0.8.0`**, not v7 (`Cargo.toml:14`), and `origin/dev` now equals local `dev`.
-8. **`qsag`'s own history calls its first two chip attempts failures**: `/Users/ember/dev/qsag/history/README.md` retires `Dregg-180` and the Nangate45/ASAP7 runs with a written post-mortem.
+8. **`qsag`'s own history calls its first two chip attempts failures**: `~/dev/qsag/history/README.md` retires `Dregg-180` and the Nangate45/ASAP7 runs with a written post-mortem.
 
 ---
 
-### 1. `/Users/ember/dev/obend`
+### 1. `~/dev/obend`
 
 **What it is.** A Lean 4 language, vault, proof spine and Lean-to-hardware stack with a thin Rust host workspace.
 
@@ -281,13 +281,13 @@ Rust crates and line counts (`git ls-files <crate> | rg '\.rs$' | xargs cat | wc
 **Arcs in the window.**
 
 1. **Stage-2C worktrees merged (11-16).** `d3f2de64` (pde-gpu), `8be63aa2` (live-cli), `045e286c` (cubical-core), `2be5d96b` (hw-silicon). All four register worktrees are closed. Follow-ups `c206d103`, `ac160730` replace retired `CofibLUT16` with `FaceIdeal4` in the docs census.
-2. **PDE and continuum ladder (11-21).** `36ad2ad0`..`3065fba9` (`nonlinear-conservation@1` solver, checker, emitters behind `obend pde`), `0b1a4dfc` (Lax-Wendroff consistency and Q32 weak convergence), `cf989016` (Friedrichs symmetric-hyperbolic energy, Kreiss-Oliger, 3+1 Z4c), `8eca2b12` (discrete Hodge-Whitney complex, Buchberger completion), `f7144cf9` (Lax-Tadmor entropy, SBP-SAT bounds). The statement of scope is `/Users/ember/dev/obend/LANYON.md` (306 lines): estimates use rational grid data on finite meshes and finite time; regularity enters as finite-difference hypotheses on samples.
+2. **PDE and continuum ladder (11-21).** `36ad2ad0`..`3065fba9` (`nonlinear-conservation@1` solver, checker, emitters behind `obend pde`), `0b1a4dfc` (Lax-Wendroff consistency and Q32 weak convergence), `cf989016` (Friedrichs symmetric-hyperbolic energy, Kreiss-Oliger, 3+1 Z4c), `8eca2b12` (discrete Hodge-Whitney complex, Buchberger completion), `f7144cf9` (Lax-Tadmor entropy, SBP-SAT bounds). The statement of scope is `~/dev/obend/LANYON.md` (306 lines): estimates use rational grid data on finite meshes and finite time; regularity enters as finite-difference hypotheses on samples.
 3. **Semantic knowledge graph (11-21).** `b95a498a` (Databank, SpanParse), `a9164845` (HypergraphChase), `dcf69c0d` (SemanticCert, `semantic-kg@1` Judge), `11ba0ac8` (17-tooth suite).
 4. **Hardware CAE cutover and anti-cosplay sweep (11-21 to 11-23).** `742d46fa` purges Wave-0 CAE fossils; `d7f026c8`, `ccba6e9c` add PinoutEquiv, PlaneSweepDrcLvs, SmallSignalMna; `867f9fe6` 4-tile OSPC prover; `9fd0c951` "eliminate all 23 golden* cosplay fixtures"; `ed6b021d` "amputate 8 low-Hume EDA/physics phantom modules"; `7460bd05` wires RTL vaults to EmitSv, Yosys LEC and Verilator and deletes affine `.sv` decoys; `bd2a274d` rescopes `Circuits` and `GeometryCAM` headers as lumped DRC bounds.
 5. **LAW-M1 encapsulation sweep (11-21 to 11-22).** About 20 commits (`afbd7fd9`, `22b1f755`, `3a373e86`, `01420a15`, `2b6f5b57`, `9704138f`, `fbbc4ed9`, `b1d676ad`, `368a7906`, `920cabcd`, `50a84e82`) seal modules to at most 12 `@[expose]` each with inhabitedness witnesses.
 6. **Vacuity and heartbeat burn-down (11-22 to 11-23).** `1977183f`, `c085e7e9`, `284859e8` ("all 40 Lane-4 uninhabited-premise-risk warnings"), `7e5e998f`; `8472f33d`, `9d8e2e44`, `51d3fae7` shrink `heartbeatBaseline` to `[]` (confirmed at `lean/Obend/Census.lean:836`). The census allow-list is empty, yet 14 overrides remain in `lean/Obend/Apps/`; I did not determine whether the census scans `Apps/`.
 7. **"Sovereign Hardware Environment" gates (11-21 to 11-23).** `86718dde` G1, `ae2299c6` G2, `97ae4a2b` G3, `b5482693` G4, `17f4be53` G5, `d7a046f5` G11, `d6a39879` G12; `7cc8bcd8` ProvenZkmlGate; `40870778` and `56bb236c` SMMU Stage-2 DMA confinement; `dae27e21` Epiphany compositor; `696d553a` anti-Vaz ceremony.
-8. **Quarried Rust crates, added then removed.** `dae8cd03`, `ba650b53`, `3f07402f`, `fc3ed7d5`, `bca767c1`, `8d2c9f7d` added `obend-surfaces`, `obend-lightclients`, `obend-prove-worker`, `obend-oracles-e2ee` and a pure-Rust P-256/RSA/BLS stack. `900d6504` (11-24) removed six "standalone, unverified Rust leaf-island twin crates" with zero callers (its message says about 56.9K lines) and added Charon/Aeneas extraction for `obend-keccak` under `/Users/ember/dev/obend/aeneas/`.
+8. **Quarried Rust crates, added then removed.** `dae8cd03`, `ba650b53`, `3f07402f`, `fc3ed7d5`, `bca767c1`, `8d2c9f7d` added `obend-surfaces`, `obend-lightclients`, `obend-prove-worker`, `obend-oracles-e2ee` and a pure-Rust P-256/RSA/BLS stack. `900d6504` (11-24) removed six "standalone, unverified Rust leaf-island twin crates" with zero callers (its message says about 56.9K lines) and added Charon/Aeneas extraction for `obend-keccak` under `~/dev/obend/aeneas/`.
 9. **Pancake lowering and native crypto (11-21 to 11-24).** `149f4105` ports HOL4 PanSem; `f6188e72` Keccak-f[1600] kernel to Pancake; `348b64cc` cSHAKE256; `25dd6789` BeltLatch transition; `0e885420` macaroon verifier; `8ecd3234` KMAC256; `9f7cfb8d` switches Poseidon2 to the Lean `-64` diagonal in Rust and MPC sponges; `0bee3e53`, `f4ac52ab`, `f146f302`, `39f8de5d` deduplicate Keccak, SHA-2, Ed25519, Goldilocks and hex across the workspace.
 10. **Vault durability and DragonStyle (11-24).** `b4518ec6` (hosted power-loss model, fsync barriers), `b5cb56a0` (durable turn recovery), `a37ae446`, `7b351470` (WorldTree split), `61862de7`/`fef0a54d` (sDDF arena, NVMe persistence), `74f27393` (split-stream partial views), `17e8aff7` (`ZkCapFold`), `eb7868e7` (semidirect GSP, escrow leases).
 11. **Fiber growth (11-27).** `abaf5873` adds `Category/{Chronoport,FiberGrowth,ObservationDescent,Projection}.lean` and `Repair/TrackedFiber.lean` (1,203 insertions); `d3b80067`, `d71edbbb` add mutation teeth.
@@ -301,12 +301,12 @@ Rust crates and line counts (`git ls-files <crate> | rg '\.rs$' | xargs cat | wc
 
 **Open.** The root documents are census-checked descriptions of what exists; none carries an open-obligation list. `rg -i 'open (obligation|gate)|not yet|still open|owed'` over the 12 root `.md` files returned no status lines. The nearest things to a roadmap:
 
-- `/Users/ember/dev/obend/PLAN.md` (76 lines; pipeline and gate table)
-- `/Users/ember/dev/obend/LANYON.md` (PDE scope)
-- `/Users/ember/dev/obend/METATHEORY.md`, `/Users/ember/dev/obend/HARDWARE.md`, `/Users/ember/dev/obend/PHYSICAL.md`, `/Users/ember/dev/obend/NEXT-MATHEMATICA.md`, `/Users/ember/dev/obend/AMBITION.md`
-- `/Users/ember/dev/obend/review/DECISIONS-LEDGER.md`, `/Users/ember/dev/obend/review/VAULT-PERF-RESULTS.md` (neither touched in the window)
-- `/Users/ember/dev/obend/quarry/obend-apex.toml` (331 apex pins)
-- `/Users/ember/dev/obebuilder/quarry/obend-quarry.toml` (donor queue; see section 2)
+- `~/dev/obend/PLAN.md` (76 lines; pipeline and gate table)
+- `~/dev/obend/LANYON.md` (PDE scope)
+- `~/dev/obend/METATHEORY.md`, `~/dev/obend/HARDWARE.md`, `~/dev/obend/PHYSICAL.md`, `~/dev/obend/NEXT-MATHEMATICA.md`, `~/dev/obend/AMBITION.md`
+- `~/dev/obend/review/DECISIONS-LEDGER.md`, `~/dev/obend/review/VAULT-PERF-RESULTS.md` (neither touched in the window)
+- `~/dev/obend/quarry/obend-apex.toml` (331 apex pins)
+- `~/dev/obebuilder/quarry/obend-quarry.toml` (donor queue; see section 2)
 
 **Performance.** No performance document in `obend` was created or changed in the window (`git log --since=2026-11-14 -- review/VAULT-PERF-*.md` is empty). No numbers reported.
 
@@ -321,11 +321,11 @@ Rust crates and line counts (`git ls-files <crate> | rg '\.rs$' | xargs cat | wc
 
 ---
 
-### 2. `/Users/ember/dev/obebuilder`
+### 2. `~/dev/obebuilder`
 
 **What it is.** The Rust lint, judge-receipt and pipeline tool (`obb`) that gates `obend`.
 
-**HEAD.** `45bc88863` on `dev`, equal to `origin/dev`, 2026-11-24. 5 commits in window; 28 total. Workspace version `0.8.0`. 64 tracked files; 41,963 Rust lines. Crates: `obb-broker`, `obb-cli`, `obb-core`, `obb-judge`, `obb-lint`, `obb-quarry`, `obb-state`. Worktree `/Users/ember/pug/.worktrees/obebuilder-v7` still sits at the register's `aab42d2`.
+**HEAD.** `45bc88863` on `dev`, equal to `origin/dev`, 2026-11-24. 5 commits in window; 28 total. Workspace version `0.8.0`. 64 tracked files; 41,963 Rust lines. Crates: `obb-broker`, `obb-cli`, `obb-core`, `obb-judge`, `obb-lint`, `obb-quarry`, `obb-state`. Worktree `~/pug/.worktrees/obebuilder-v7` still sits at the register's `aab42d2`.
 
 **Arcs.**
 
@@ -339,7 +339,7 @@ Diff since `aab42d2`: 27 files, +1,690 / -277.
 
 **Open.** `quarry/obend-quarry.toml` has 40 entries with states `queued_for_upgrade` 28, `uptaken` 5, `retired_slop` 4, `idea_only` 3 (`rg -o 'state = "[a-z_-]+"' | sort | uniq -c`). The only change to that file in the window is the 1,500 to 4,000 threshold text. The register's reconciliation gate has not moved.
 
-**Docs.** `/Users/ember/dev/obebuilder/DESIGN.md`, `/Users/ember/dev/obebuilder/JUDGE.md`, `/Users/ember/dev/obebuilder/PROCESS.md`, `/Users/ember/dev/obebuilder/VAULT.md`, `/Users/ember/dev/obebuilder/plan/README.md`, `/Users/ember/dev/obebuilder/reports/obend-baseline.json`.
+**Docs.** `~/dev/obebuilder/DESIGN.md`, `~/dev/obebuilder/JUDGE.md`, `~/dev/obebuilder/PROCESS.md`, `~/dev/obebuilder/VAULT.md`, `~/dev/obebuilder/plan/README.md`, `~/dev/obebuilder/reports/obend-baseline.json`.
 
 **Next steps.**
 
@@ -349,13 +349,13 @@ Diff since `aab42d2`: 27 files, +1,690 / -277.
 
 ---
 
-### 3. `/Users/ember/dev/qsag` (and `/Users/ember/dev/qsag-wt`)
+### 3. `~/dev/qsag` (and `~/dev/qsag-wt`)
 
 **What it is.** A Rust and Lean 4 suite for post-quantum threshold signing, signature aggregation by sumcheck and WHIR over the quintic Goldilocks extension, and classical-to-post-quantum key migration.
 
 **HEAD.** `1966b087e` on `main`, equal to `origin/main`, 2026-11-23. 98 commits in window: 78 on `main`, 20 on side branches. Total reachable 121. Working tree clean.
 
-**`/Users/ember/dev/qsag-wt` is ten `git worktree`s of `qsag`** (each `.git` is a file pointing at `/Users/ember/dev/qsag/.git/worktrees/<name>`):
+**`~/dev/qsag-wt` is ten `git worktree`s of `qsag`** (each `.git` is a file pointing at `~/dev/qsag/.git/worktrees/<name>`):
 
 | Worktree | Branch @ sha | Ahead of `main` | Dirty files |
 | --- | --- | ---: | ---: |
@@ -389,7 +389,7 @@ Three of these have over 700 uncommitted changed files each. `git diff --shortst
 | SV/Verilog | 195 files, 61,127 lines |
 | `.comp` shaders | 6 |
 
-The 327 sorries are statement stubs for the Lean comparator: `ASSURANCE.md` lists the same three figures as "152 `Qsag.Top` theorems", "103 theorems" and "71 theorems" replayed against solutions. The repo's own census (`/Users/ember/dev/qsag/ASSURANCE.md`, not re-run by me): 401 modules, 148,052 audited declarations (78,465 theorems), 0 rejected, axioms within `{propext, Quot.sound}`, 18/18 kernel accepts across 6 kernels.
+The 327 sorries are statement stubs for the Lean comparator: `ASSURANCE.md` lists the same three figures as "152 `Qsag.Top` theorems", "103 theorems" and "71 theorems" replayed against solutions. The repo's own census (`~/dev/qsag/ASSURANCE.md`, not re-run by me): 401 modules, 148,052 audited declarations (78,465 theorems), 0 rejected, axioms within `{propext, Quot.sound}`, 18/18 kernel accepts across 6 kernels.
 
 **Arcs.**
 
@@ -400,7 +400,7 @@ The 327 sorries are statement stubs for the Lean comparator: `ASSURANCE.md` list
 5. **Banish and unify (11-23).** `14c99c4` moves the retired chip trees into `history/` (335 files). `1966b08` (491 files, +67,840 / -114,783) removes the quartic field and legacy wire tags, rewrites the WHIR extraction in pure quintic (54 extracted definitions), lands the Two-Ring W^X `ASS2-0P5 / Dregg-64` design and `QSAG-NI v2` autonomous verification, and adds `scripts/check_repo_hygiene.py`.
 6. **Unmerged, 11-27.** `c87f5b9` hardware split; `6d95417` splits the paper into Cut-the-Hash and Quintic Hem; `d3a5942` Vulkan quintic prover (five new shaders, `crates/qsag-accel/src/vulkan/fp5.rs`); `7d04cd4` fixed-work Gaussian sampler; `39daf54` framed-channel custody; `faeb946`..`9b82276` durable quorum reservations and staged successor-key release.
 
-**Proved versus open** (from `/Users/ember/dev/qsag/ASSURANCE.md`, table "Specification layer and `Qsag.Top` boundaries", and from the Lean source):
+**Proved versus open** (from `~/dev/qsag/ASSURANCE.md`, table "Specification layer and `Qsag.Top` boundaries", and from the Lean source):
 
 - **Johnson-radius soundness is conditional.** `NonExcludedDecompBound` (`lean/Qsag/Coding/Cwyz26.lean:192`) is a hypothesis. It is proved only for `d + 1 <= B < A`, `|D|(d+1) < B^2` (line 221). `HemRbrSoundness.lean:27` states "Johnson-radius claim preservation remains conditional on NonExcludedDecompBound", and the stage certificate at `HemMultistageCascadeRbr.lean:1341` takes it as `hRest`. The register's open item on `[CWYZ26]` Lemmas 4.5/4.7 has changed name and narrowed; it has not closed.
 - **Signing.** A 4-hop Hülsing reduction and numeric bounds below `2^-128` are machine-checked; the remaining boundary is "concrete hash-function instantiation of `PrfHard`, `SmDtUdHard`, `SmDtTcrHard`, `SmDtPreHard`, `ItsrHard`".
@@ -410,7 +410,7 @@ The 327 sorries are statement stubs for the Lean comparator: `ASSURANCE.md` list
 - **Machine code.** 28 `.rlib` kernels (3,355 instructions) certified for data-independent timing; functional correctness on 26 of 28. The register's "0/16 x86-64 fixtures match" item is reported closed by ASSURANCE (fresh archives match all 19 x86-64 and 9 AArch64 kernels; ELF screen 0 errors, 175/175 self-tests). I did not re-run `scripts/audit_elf_ct.py`.
 - **Silicon.** ASSURANCE states pre-layout slack of -202.93 to -645.59 ns at a 100 ns clock for the autonomous verifier on IHP SG13G2 and Sky130; "ASIC closure needs buffering, CTS, characterized SRAM libraries and extracted interconnect".
 
-**Performance** (`/Users/ember/dev/qsag/docs/PERFORMANCE.md`, measured 2026-11-23, EPYC-Milan 16c/32t, shared host at load 22 to 29):
+**Performance** (`~/dev/qsag/docs/PERFORMANCE.md`, measured 2026-11-23, EPYC-Milan 16c/32t, shared host at load 22 to 29):
 
 | Workload | Proof bytes | Prove | Verify |
 | --- | ---: | ---: | ---: |
@@ -435,11 +435,11 @@ Kernel table on the same branch: Poseidon2-12 Merkle, 2^20 leaves, 4,466.55 ms C
 
 **Docs stating roadmap or obligations.**
 
-- `/Users/ember/dev/qsag/ASSURANCE.md` (the authoritative boundary table)
-- `/Users/ember/dev/qsag/docs/PROOF_ARCHITECTURE.md`, `/Users/ember/dev/qsag/docs/AENEAS_VERIFICATION.md`, `/Users/ember/dev/qsag/docs/SECURITY_AND_CT_PROOFS.md`, `/Users/ember/dev/qsag/docs/BINARY_RLIB_VERIFICATION.md`, `/Users/ember/dev/qsag/docs/CONSTANT_TIME_ASM.md`
-- `/Users/ember/dev/qsag/docs/MIL_STD_ASSURANCE_MATRIX.md` (gap matrix), `/Users/ember/dev/qsag/docs/PERFORMANCE.md`, `/Users/ember/dev/qsag/docs/QUORUM_AND_CONSENSUS_SCALING.md`
-- `/Users/ember/dev/qsag/history/README.md` (chip post-mortem), `/Users/ember/dev/qsag/hardware/fpga/RESULTS.md`, `/Users/ember/dev/qsag/hardware/asic/README.md`
-- `/Users/ember/dev/qsag/crates/qsag-agg/SECURITY.md` (via the `dregg-sig` mirror: 807 lines, `[open]` labels)
+- `~/dev/qsag/ASSURANCE.md` (the authoritative boundary table)
+- `~/dev/qsag/docs/PROOF_ARCHITECTURE.md`, `~/dev/qsag/docs/AENEAS_VERIFICATION.md`, `~/dev/qsag/docs/SECURITY_AND_CT_PROOFS.md`, `~/dev/qsag/docs/BINARY_RLIB_VERIFICATION.md`, `~/dev/qsag/docs/CONSTANT_TIME_ASM.md`
+- `~/dev/qsag/docs/MIL_STD_ASSURANCE_MATRIX.md` (gap matrix), `~/dev/qsag/docs/PERFORMANCE.md`, `~/dev/qsag/docs/QUORUM_AND_CONSENSUS_SCALING.md`
+- `~/dev/qsag/history/README.md` (chip post-mortem), `~/dev/qsag/hardware/fpga/RESULTS.md`, `~/dev/qsag/hardware/asic/README.md`
+- `~/dev/qsag/crates/qsag-agg/SECURITY.md` (via the `dregg-sig` mirror: 807 lines, `[open]` labels)
 
 **Next steps.**
 
@@ -452,7 +452,7 @@ Kernel table on the same branch: Poseidon2-12 Merkle, 2^20 leaves, 4,466.55 ms C
 
 ---
 
-### 4. `/Users/ember/dev/qsag-chip`
+### 4. `~/dev/qsag-chip`
 
 **What it is.** The hardware half of `qsag` (RTL, physical design, FPGA, AWS F2 logic, host driver, hardware Lean) split into its own repository on 2026-11-27.
 
@@ -460,7 +460,7 @@ Kernel table on the same branch: Poseidon2-12 Merkle, 2^20 leaves, 4,466.55 ms C
 
 **Measured.** Files by top directory: `hardware/asic` 933, `history/dregg180-latch-prototype` 351, `hardware/ass2` 180, `hardware/aws_f2` 106, `hardware/fpga` 80, `crates/qsag-ass2` 12, `crates/qsag-f2-host` 4, `lean` 6. SV/Verilog 212 files. Rust 26 files, 14,536 lines. Lean: `Ass2.lean` 54 lines / 1 theorem; `Ass2DitNoninterference.lean` 1,262 / 52; `Ass2Dregg64Codec.lean` 1,103 / 67; `Ass2Dregg64Isa.lean` 1,479 / 64; `Ass2Teeth.lean` 257 / 15; `SiliconEquiv.lean` 2,283 / 54. Total 253 theorems, 0 sorry terms, in 6 files.
 
-**What it claims** (`/Users/ember/dev/qsag-chip/README.md`; not re-run):
+**What it claims** (`~/dev/qsag-chip/README.md`; not re-run):
 
 - `ASS2-0P5 / Dregg-64`: 5 V GF180MCU-D enclave for the wafer.space `SLOT_0P5X0P5` (1,936 x 2,531 µm, 56 pads). A full GDSII streamout in `hardware/ass2/pnr/signoff_x1/` passes Magic DRC, KLayout DRC, Netgen LVS, antenna, density and GDS XOR with 0 violations. The commit upgrades the vault root to 256 bits.
 - `QSAG-NI v2` verifier ASIC: placed and timed with 32 foundry SRAM macros, 92.83 MHz typical on IHP SG13G2 (58.55 MHz slow), 66.87 MHz on Sky130 HD; verifies a 258 KB proof in 3.93M to 3.97M cycles; rejects 588 tamper mutations.
@@ -472,7 +472,7 @@ Kernel table on the same branch: Poseidon2-12 Merkle, 2^20 leaves, 4,466.55 ms C
 - RO-PUF: "No silicon min-entropy bound is claimed from auto-routed standard cells".
 - The numbers disagree with `qsag` main's `ASSURANCE.md`, which reports the same FPGA tops at 33.62 and 29.86 MHz and the ASIC at large negative pre-layout slack. The two documents were written four days apart against different flows; neither has been reconciled with the other.
 
-**Docs.** `/Users/ember/dev/qsag-chip/README.md` (section "Candid Engineering Status & Open Physical Work"), `/Users/ember/dev/qsag-chip/history/README.md`, `/Users/ember/dev/qsag-chip/hardware/ass2/pnr/signoff_x1/metrics.json`, `/Users/ember/dev/qsag-chip/hardware/fpga/RESULTS.md`, `/Users/ember/dev/qsag-chip/hardware/aws_f2/README.md`.
+**Docs.** `~/dev/qsag-chip/README.md` (section "Candid Engineering Status & Open Physical Work"), `~/dev/qsag-chip/history/README.md`, `~/dev/qsag-chip/hardware/ass2/pnr/signoff_x1/metrics.json`, `~/dev/qsag-chip/hardware/fpga/RESULTS.md`, `~/dev/qsag-chip/hardware/aws_f2/README.md`.
 
 **Next steps.**
 
@@ -484,20 +484,20 @@ Kernel table on the same branch: Poseidon2-12 Merkle, 2^20 leaves, 4,466.55 ms C
 
 ---
 
-### 5. `/Users/ember/dev/dregg-sig`, `/Users/ember/dev/dregg-sig-notes`, `/Users/ember/dev/dregg-sig-astra-review`
+### 5. `~/dev/dregg-sig`, `~/dev/dregg-sig-notes`, `~/dev/dregg-sig-astra-review`
 
 **What it is.** The standalone Rust export of `qsag` under the `dregg-sig-*` crate names, without the Lean proofs, extraction or hardware.
 
-**HEAD.** `36e5f6c34` on `dev`, 2026-11-23. 135 commits, all in window (63 on 11-16, 70 on 11-17, 1 on 11-23). Remote `emberian/dregg-sig`. Working tree clean. Seven worktrees under `/Users/ember/dev/dregg-sig-wt/` on branches `astra/{aggclaims,anchors,credpolicy,migrateverify}` and `fable/{collab,collab-lookup,retire}`.
+**HEAD.** `36e5f6c34` on `dev`, 2026-11-23. 135 commits, all in window (63 on 11-16, 70 on 11-17, 1 on 11-23). Remote `emberian/dregg-sig`. Working tree clean. Seven worktrees under `~/dev/dregg-sig-wt/` on branches `astra/{aggclaims,anchors,credpolicy,migrateverify}` and `fable/{collab,collab-lookup,retire}`.
 
 **Measured.** 355 tracked files; 312 Rust files, 352,537 lines; 0 `.lean` files; 15 crates (`accel`, `addr`, `agg`, `asm`, `ass2`, `cli`, `core`, `cred`, `fts`, `hd`, `migrate`, `policy`, `quorum`, `verified`, `whir-verified`). Drift against `qsag` main: zero (command in section 0).
 
 **How it relates to `qsag` and `~/sig`.**
 
-- `qsag` is "the canonical full-assurance superset" and `dregg-sig` "the standalone Rust export" (docstring of `/Users/ember/dev/qsag/scripts/sync_dregg_sig.py`). Wire magics and domain tags (`QSAG.*`, `QSAGHQM2`) are kept byte-identical in both; only package, crate and env-var names change.
+- `qsag` is "the canonical full-assurance superset" and `dregg-sig` "the standalone Rust export" (docstring of `~/dev/qsag/scripts/sync_dregg_sig.py`). Wire magics and domain tags (`QSAG.*`, `QSAGHQM2`) are kept byte-identical in both; only package, crate and env-var names change.
 - For two days (11-16 and 11-17) `dregg-sig` was where the work happened: the zk-Hem ownership relations, Zcash statements, collaborative threshold prover and lookups were written there first. `qsag` has a branch `backport/dregg-sig-findings`. On 11-23 the direction reversed and `dregg-sig` became a projection of `qsag`.
 - Its README says of the verified kernels: "They were written to be extracted to Lean; the proofs are not in this repository."
-- `~/sig` is a directory of other projects (`DreggNet`, `sig-v2`, `superintelligent-*`), and is not a git repository at its top level. `dregg-sig` is not a member of it. The link is procedural: the steering sessions for `dregg-sig` ran as top-level `~/sig` sessions and are logged in `/Users/ember/sig/ember-steers-packet/steers-sig.md` (`SIG-001`, `SIG-002`, 2026-11-17: a second model is asked to take over and audit the code a first model wrote alone). "sig" in `dregg-sig` means signatures. I found no `Cargo.toml` in `~/sig/DreggNet`, `~/sig/sig-v2` or `breadstuffs` that depends on it.
+- `~/sig` is a directory of other projects (`DreggNet`, `sig-v2`, `superintelligent-*`), and is not a git repository at its top level. `dregg-sig` is not a member of it. The link is procedural: the steering sessions for `dregg-sig` ran as top-level `~/sig` sessions and are logged in `~/sig/ember-steers-packet/steers-sig.md` (`SIG-001`, `SIG-002`, 2026-11-17: a second model is asked to take over and audit the code a first model wrote alone). "sig" in `dregg-sig` means signatures. I found no `Cargo.toml` in `~/sig/DreggNet`, `~/sig/sig-v2` or `breadstuffs` that depends on it.
 
 **Arcs.**
 
@@ -507,13 +507,13 @@ Kernel table on the same branch: Poseidon2-12 Merkle, 2^20 leaves, 4,466.55 ms C
 4. **Security accounting (11-17).** `2a64077` bounds calculator; `ea62e9c` "regime docs state the proven levels"; `d267d27`, `8f5c680` proof-size bounds.
 5. **Unify (11-23).** `36e5f6c`: 191 files, +48,747 / -82,505.
 
-**Proved versus open.** `/Users/ember/dev/dregg-sig/crates/agg/SECURITY.md` (807 lines) labels every statement `[cited]`, `[ours]`, `[model]`, `[lean]` or `[open]`, and says "A source file alone is not evidence of a successful Lean build". Items marked open there: the quantum part of the composed bound (line 337) and quantum Fiat-Shamir simulation for hiding (line 433). The README states that composed privacy and concrete knowledge-soundness bounds for zk-Hem are "still unestablished", that network orchestration of the exact-threshold SPDZ OPRF "remains unimplemented", and that the local biscuit consumption store "survives crashes, not adversarial rollback". `/Users/ember/dev/dregg-sig/crates/migrate/SECURITY.md` (92 lines): a migration proof "shows authorisation, nothing more".
+**Proved versus open.** `~/dev/dregg-sig/crates/agg/SECURITY.md` (807 lines) labels every statement `[cited]`, `[ours]`, `[model]`, `[lean]` or `[open]`, and says "A source file alone is not evidence of a successful Lean build". Items marked open there: the quantum part of the composed bound (line 337) and quantum Fiat-Shamir simulation for hiding (line 433). The README states that composed privacy and concrete knowledge-soundness bounds for zk-Hem are "still unestablished", that network orchestration of the exact-threshold SPDZ OPRF "remains unimplemented", and that the local biscuit consumption store "survives crashes, not adversarial rollback". `~/dev/dregg-sig/crates/migrate/SECURITY.md` (92 lines): a migration proof "shows authorisation, nothing more".
 
 **`dregg-sig-notes`** (not a git repo; two files and a prototype directory, dated 11-17):
 
-- `/Users/ember/dev/dregg-sig-notes/zkhem-frontier.md` (409 lines). Measured on hbox against `fc73ecd`: the 1.1M-row BIP-32 statement takes 7.6 s and 903 KiB; about half the time and 72% of the bytes are the four companion tables used for zero knowledge; 2.4 s is one thread running cSHAKE; one witness cell costs 77 codeword elements. Recommendation: keep Goldilocks, redesign masking (the plan that became zk-Hem v2 and the quintic extension).
-- `/Users/ember/dev/dregg-sig-notes/threshold-migration-problem.md` (86 lines): a self-contained research question on whether the cost of threshold migration proofs is fundamental. Records the older ZKBoo path at 58 to 72 MB.
-- `/Users/ember/dev/dregg-sig-notes/frontier-proto/` (a Cargo project with `results/` and `scripts/`).
+- `~/dev/dregg-sig-notes/zkhem-frontier.md` (409 lines). Measured on host-A against `fc73ecd`: the 1.1M-row BIP-32 statement takes 7.6 s and 903 KiB; about half the time and 72% of the bytes are the four companion tables used for zero knowledge; 2.4 s is one thread running cSHAKE; one witness cell costs 77 codeword elements. Recommendation: keep Goldilocks, redesign masking (the plan that became zk-Hem v2 and the quintic extension).
+- `~/dev/dregg-sig-notes/threshold-migration-problem.md` (86 lines): a self-contained research question on whether the cost of threshold migration proofs is fundamental. Records the older ZKBoo path at 58 to 72 MB.
+- `~/dev/dregg-sig-notes/frontier-proto/` (a Cargo project with `results/` and `scripts/`).
 
 **`dregg-sig-astra-review`**: a clone of `dregg-sig` (remote is the local path) frozen at `4523514`, the 14th commit, with an untracked `.astra/` directory holding `review.md`, `review.last.md`, `review.log`, `review.pid`. It is a review snapshot, not a line of development.
 
@@ -543,7 +543,7 @@ obend  --Tower256 packing, latch ABI-->  minidregg (1db75a1db), zkml-research (0
 
 ---
 
-### 8. `/Users/ember/dev/minidregg`
+### 8. `~/dev/minidregg`
 
 **What it is.** A Lean 4 kernel and Rust native host for an authority-cell ledger with append-only stores, Simplex consensus proofs and a certificate prover.
 
@@ -559,11 +559,11 @@ obend  --Tower256 packing, latch ABI-->  minidregg (1db75a1db), zkml-research (0
 4. **Native admission checkpoints (11-23).** `8b019bd95` uses the QSAG Keccak permutation across the native cSHAKE root seam; `f5d8754d8`, `8d8a6ecaf`, `cb2a3279f`, `a211935ea`, `928f7524f` (packed checkpoint authentication preserves Store tags), `32dad36c8`.
 5. **HEAD (11-23).** `3cfc12070`: every transcript test class now needs a collision distinguisher; table-driven tower arithmetic checked against the old recursion on 100,000 random pairs.
 
-**Builder state.** `/Users/ember/dev/minidregg/board/REDS.md` is rewritten each round by an hbox builder. Latest: tip `da18c2ec37cf`, round finished 2026-11-23T20:13Z, "No reds". Rounds earlier that day recorded 7, 5, 6, 5, 2, 7 and 0 reds. **HEAD `3cfc12070` is one commit past the last judged tip**, so its status is unknown.
+**Builder state.** `~/dev/minidregg/board/REDS.md` is rewritten each round by an host-A builder. Latest: tip `da18c2ec37cf`, round finished 2026-11-23T20:13Z, "No reds". Rounds earlier that day recorded 7, 5, 6, 5, 2, 7 and 0 reds. **HEAD `3cfc12070` is one commit past the last judged tip**, so its status is unknown.
 
 **Proved versus open.**
 
-- `/Users/ember/dev/minidregg/GENERALIZE.md`: "Liveness is NOT proved, here or anywhere for Generic Simplex in this repo" (line 147); the committee result covers a committee retaining its old members and "does not prove arbitrary membership replacement" (line 125).
+- `~/dev/minidregg/GENERALIZE.md`: "Liveness is NOT proved, here or anywhere for Generic Simplex in this repo" (line 147); the committee result covers a committee retaining its old members and "does not prove arbitrary membership replacement" (line 125).
 - Flatness (cost of an append as history grows) **fails** on the latest judged tip. From `board/REDS.md`:
 
 | Row | Early ms | Late ms | Ratio | Bound | Verdict |
@@ -577,9 +577,9 @@ obend  --Tower256 packing, latch ABI-->  minidregg (1db75a1db), zkml-research (0
 | flatness-run | no numbers, exit 1 | | | | FAIL |
 
   Flatness "does not gate `green`", which is how a tip with four failing rows reports zero reds.
-- `/Users/ember/dev/minidregg/docs/HOT-PATH-STATE.md` (section dated 2026-11-23): the full gate "stopped the append workload at 100 of 1,000 turns" with submit and propose wall ratios of 2.73 and 4.31 against the 1.59 bound. Cause given: "Each write still rekeys the entry salts, and the subsequent signed resource view still includes the full opening." GET improved from 1,330.09 to 818.68 ms wall. One document written 100 times costs 119.80 ms per late submit; round-robin over ten documents costs 53.73 ms.
+- `~/dev/minidregg/docs/HOT-PATH-STATE.md` (section dated 2026-11-23): the full gate "stopped the append workload at 100 of 1,000 turns" with submit and propose wall ratios of 2.73 and 4.31 against the 1.59 bound. Cause given: "Each write still rekeys the entry salts, and the subsequent signed resource view still includes the full opening." GET improved from 1,330.09 to 818.68 ms wall. One document written 100 times costs 119.80 ms per late submit; round-robin over ten documents costs 53.73 ms.
 
-**Docs.** `/Users/ember/dev/minidregg/docs/APPEND-GROWTH.md` (section "Next, in this order", line 312), `/Users/ember/dev/minidregg/docs/HOT-PATH-STATE.md`, `/Users/ember/dev/minidregg/board/REDS.md`, `/Users/ember/dev/minidregg/GENERALIZE.md`, `/Users/ember/dev/minidregg/docs/LEAN-COHERENCE-STATE.md`, `/Users/ember/dev/minidregg/docs/GENERIC-SIMPLEX-NATIVE.md`, `/Users/ember/dev/minidregg/HANDOFF.md`, `/Users/ember/dev/minidregg/PROJECT.md`. Note that `APPEND-GROWTH.md` line 315 points to a patch in another session's scratchpad under `/private/tmp`, which a reboot can erase.
+**Docs.** `~/dev/minidregg/docs/APPEND-GROWTH.md` (section "Next, in this order", line 312), `~/dev/minidregg/docs/HOT-PATH-STATE.md`, `~/dev/minidregg/board/REDS.md`, `~/dev/minidregg/GENERALIZE.md`, `~/dev/minidregg/docs/LEAN-COHERENCE-STATE.md`, `~/dev/minidregg/docs/GENERIC-SIMPLEX-NATIVE.md`, `~/dev/minidregg/HANDOFF.md`, `~/dev/minidregg/PROJECT.md`. Note that `APPEND-GROWTH.md` line 315 points to a patch in another session's scratchpad under `/private/tmp`, which a reboot can erase.
 
 **Next steps.**
 
@@ -592,7 +592,7 @@ obend  --Tower256 packing, latch ABI-->  minidregg (1db75a1db), zkml-research (0
 
 ---
 
-### 9. `/Users/ember/dev/breadstuffs`
+### 9. `~/dev/breadstuffs`
 
 **What it is.** The large Rust and Lean (`Dregg2`) node, consensus and proving monorepo.
 
@@ -600,23 +600,23 @@ obend  --Tower256 packing, latch ABI-->  minidregg (1db75a1db), zkml-research (0
 
 **Arcs.**
 
-- **`origin/main`, four commits past the register's `18b3abebf`, committed 11-15:** `445570cd4` (`/api/federations` reads the latest root only), `0ed336980` (`/status` and `/health` answer without the state lock), `37f1c8025` (authenticate note-root history rows on all cores), `83908efd5` (boot107 snapshot hardening; its message lists 10 targeted tests on bb2 and says PQ-backed live-lace integration "was not run because this lane lacks a matching Lean archive").
+- **`origin/main`, four commits past the register's `18b3abebf`, committed 11-15:** `445570cd4` (`/api/federations` reads the latest root only), `0ed336980` (`/status` and `/health` answer without the state lock), `37f1c8025` (authenticate note-root history rows on all cores), `83908efd5` (boot107 snapshot hardening; its message lists 10 targeted tests on host-B and says PQ-backed live-lace integration "was not run because this lane lacks a matching Lean archive").
 - **Local only:** `93f2893d8` adds `metatheory/Bfv/ScaleLiftRefinement.lean` (855 lines), `metatheory/Dregg2/Crypto/Deriv/PaddedAbsence.lean` (403) and an `AttestedAutomatonWeld8Closure.lean` (345). Its parent is `f45ef0ba5`, a commit from the early-November line, so this sits on an old base. The third file's path as shown by `git show --stat` was truncated and I could not open it at the guessed location; unverified. The first two each contain one `sorry` word hit (not classified as term or prose).
 
 **BS1 gate check** (`git grep` on `origin/main`): `DREGG_PROVE_WORKERS` appears in `node/src/prove_pool.rs` with "`0` turns ..." semantics documented at line 56 and `tx` is `None` when proving is off (line 111). `DREGG_STORE_CACHE_MB` appears in one Rust file on `origin/main` and in none on local `main`. I found no code matching single-vote-per-heartbeat batching with the patterns I tried; unverified either way.
 
-**Docs.** Not surveyed in depth. The register row and `/Users/ember/dev/breadstuffs/extension/README.md` were the only documents opened.
+**Docs.** Not surveyed in depth. The register row and `~/dev/breadstuffs/extension/README.md` were the only documents opened.
 
 **Next steps.**
 
 1. Rebase `93f2893d8` onto `origin/main` and push, or move it to a lane branch. Gate: `git rev-list --left-right --count main...origin/main` prints `0 0`.
 2. Clear the 56 untracked entries after the owner looks at them (not an agent decision). Gate: `git status --short` empty.
-3. Run the PQ-backed live-lace integration that `83908efd5` skipped, with a matching Lean archive, on bb2 under `swarm-build`. Gate: the named integration test passes.
+3. Run the PQ-backed live-lace integration that `83908efd5` skipped, with a matching Lean archive, on host-B under `swarm-build`. Gate: the named integration test passes.
 4. Confirm or land single-vote-per-heartbeat. Gate: a named test.
 
 ---
 
-### 10. `/Users/ember/dev/zkml-research`
+### 10. `~/dev/zkml-research`
 
 **What it is.** The research workspace for proofs about machine-learning inference and training, plus the resident-custody prototypes.
 
@@ -632,8 +632,8 @@ obend  --Tower256 packing, latch ABI-->  minidregg (1db75a1db), zkml-research (0
 
 **Measured performance recorded in the repo.**
 
-- `/Users/ember/dev/zkml-research/notes/w10-qwen35-all-24-layers-whir-weld.md`: 16-token prompt through all 24 layers of Qwen3.5-0.8B. Weight commitment 19,642.03 ms (cached across turns); online prove 94,689.05 ms; standalone verify 134.00 ms; receipt 3,867,720 B; integer top-1 token equals the `f32` reference; 10 of 10 tamper cases rejected.
-- `/Users/ember/dev/zkml-research/research/w15_resident_house_move/STATUS.md`: complete CLI move median 114.087 ms on M2 Max (target 120 ms), 168.110 ms on shared hbox, 11 samples each; 12 refusal cases pass; Rust and a rebuilt ELF agree on 4,153 byte comparisons against 21 Lean-generated records.
+- `~/dev/zkml-research/notes/w10-qwen35-all-24-layers-whir-weld.md`: 16-token prompt through all 24 layers of Qwen3.5-0.8B. Weight commitment 19,642.03 ms (cached across turns); online prove 94,689.05 ms; standalone verify 134.00 ms; receipt 3,867,720 B; integer top-1 token equals the `f32` reference; 10 of 10 tamper cases rejected.
+- `~/dev/zkml-research/research/w15_resident_house_move/STATUS.md`: complete CLI move median 114.087 ms on M2 Max (target 120 ms), 168.110 ms on shared host-A, 11 samples each; 12 refusal cases pass; Rust and a rebuilt ELF agree on 4,153 byte comparisons against 21 Lean-generated records.
 
 **Proved versus open.** The 24-layer note lists its own non-claims:
 
@@ -641,16 +641,16 @@ obend  --Tower256 packing, latch ABI-->  minidregg (1db75a1db), zkml-research (0
 2. The weight commitment is tied to the checkpoint file by trusted offline setup. Quantization from the published weights to `i16` is not proved.
 3. The evidence is a Rust test and a model audit. No Lean statement is routed through the accept decision.
 
-`/Users/ember/dev/zkml-research/research/w15_resident_house_move/NEXT.md` lists four open items: quiet-host and multi-host timing (the hbox run missed the target); real message replies across a process crash; live billing integration; no in-place upgrade path for earlier log formats.
+`~/dev/zkml-research/research/w15_resident_house_move/NEXT.md` lists four open items: quiet-host and multi-host timing (the host-A run missed the target); real message replies across a process crash; live billing integration; no in-place upgrade path for earlier log formats.
 
-**Docs.** The two files above, plus `/Users/ember/dev/zkml-research/research/wave12_resident_custody/{STATUS,NEXT}.md`, `/Users/ember/dev/zkml-research/research/w13_compact_opening/{STATUS,NEXT}.md`, `/Users/ember/dev/zkml-research/EVIDENCE.txt`, `/Users/ember/dev/zkml-research/README.md`, and the per-wave directories under `/Users/ember/dev/zkml-research/research/` dated 2026-11-20 to 2026-11-22.
+**Docs.** The two files above, plus `~/dev/zkml-research/research/wave12_resident_custody/{STATUS,NEXT}.md`, `~/dev/zkml-research/research/w13_compact_opening/{STATUS,NEXT}.md`, `~/dev/zkml-research/EVIDENCE.txt`, `~/dev/zkml-research/README.md`, and the per-wave directories under `~/dev/zkml-research/research/` dated 2026-11-20 to 2026-11-22.
 
 **Next steps.**
 
 1. **Compose the 24-layer bound.** State and check one theorem for the cascade plus lookup schedule, or repeat the lookup challenge as the note suggests to push the pole term below `2^-128`. Files: `native/qwen35audit/src/full_model_24l_audit.rs` and a Lean file beside the `obend` gate. Gate: one number for the whole receipt.
 2. **Move online proving to the GPU box.** 94.7 s for 16 tokens is the bottleneck; the sumcheck and Merkle kernels already exist in `qsag-accel`. Gate: the same test under 30 s on the RX 6750 XT with a byte-identical receipt.
 3. **Prove the quantization step** from published weights to the committed `i16` table. Gate: tamper case 11, a weight changed after quantization with matching file hash, is rejected.
-4. **Run the house move on three separate hosts** with one durable device each (forge, bb2, hbox). Gate: `NEXT.md` item 1 closed with a sample distribution.
+4. **Run the house move on three separate hosts** with one durable device each (host-D, host-B, host-A). Gate: `NEXT.md` item 1 closed with a sample distribution.
 5. **Clean the working tree**: add ignore rules for PID files and run outputs, decide on `vendor/`. Gate: `git status --short` empty.
 
 ---
@@ -692,7 +692,7 @@ obend  --Tower256 packing, latch ABI-->  minidregg (1db75a1db), zkml-research (0
 
 # Part C: `cv`, `tokeman`, the new small repositories, residents and infrastructure
 
-Measured read-only on 2026-11-27 (about 20:10 EST) from working trees under `/Users/ember/dev`. No builds or tests were run: every "tests pass" below is a repo document's claim, labelled as such. LOC is from `tokei` (build and dependency directories excluded); test counts are `grep -c` of `#[test]` / `def test_` attributes, not executed tests. Commit counts use `git rev-list --count --since=2026-11-14T00:00:00` (note: bare `--since=2026-11-14` means "Nov 14 at the current time of day" and undercounts).
+Measured read-only on 2026-11-27 (about 20:10 EST) from working trees under `~/dev`. No builds or tests were run: every "tests pass" below is a repo document's claim, labelled as such. LOC is from `tokei` (build and dependency directories excluded); test counts are `grep -c` of `#[test]` / `def test_` attributes, not executed tests. Commit counts use `git rev-list --count --since=2026-11-14T00:00:00` (note: bare `--since=2026-11-14` means "Nov 14 at the current time of day" and undercounts).
 
 ### 0. Snapshot
 
@@ -718,18 +718,18 @@ Measured read-only on 2026-11-27 (about 20:10 EST) from working trees under `/Us
 
 **What it is.** One Rust binary that reads every coding-agent harness's session store in place into one typed stream (`Session → Message → Block`), indexes it, reshapes and ports sessions with verification before publishing, and replicates custody packs between machines. Remote `emberian/cv`, MIT OR Apache-2.0.
 
-**HEAD and version.** `main` @ `d9bdf27f` (2026-11-27 20:10 EST), `git describe` = `v0.19.3-258-gd9bdf27f`, 3,086 commits on `main`. Workspace version in `/Users/ember/dev/cv/Cargo.toml` is `0.20.0`; **no `v0.20.0` tag exists** (newest tag is `v0.19.3`, 2026-11-13 21:20 PST). The installed binary reports `cv 0.20.0 (98c2a9b276b3)`. `main` moved twice while this was being measured (`a0e8d53d` → `d9bdf27f`), and the tree has 19 uncommitted files (+3,774/−328 at one sample) in `state/hub`, `custody.rs`, `redact`, `serve.rs`, `archive.rs`, so a session is working there now.
+**HEAD and version.** `main` @ `d9bdf27f` (2026-11-27 20:10 EST), `git describe` = `v0.19.3-258-gd9bdf27f`, 3,086 commits on `main`. Workspace version in `~/dev/cv/Cargo.toml` is `0.20.0`; **no `v0.20.0` tag exists** (newest tag is `v0.19.3`, 2026-11-13 21:20 PST). The installed binary reports `cv 0.20.0 (98c2a9b276b3)`. `main` moved twice while this was being measured (`a0e8d53d` → `d9bdf27f`), and the tree has 19 uncommitted files (+3,774/−328 at one sample) in `state/hub`, `custody.rs`, `redact`, `serve.rs`, `archive.rs`, so a session is working there now.
 
 **Size.** `tokei` over `crates app web tools`: Rust 380 files / 341,272 lines (317,451 code); Python 52 / 9,164; JavaScript 21 / 8,632; Shell 44 / 4,732. 1,513 tracked files. 2,864 `#[test]` attributes under `crates/`. Since `v0.19.3`: 419 files changed, +104,751/−11,692. Authors in window: ember arlynx 260, Caerii 4 (`43821446`, `f4464556`, `37b750fb`, `6edc8472`, all human-turn classification for the Claude desktop app, Antigravity and Codex).
 
 **Cadence.** Commits per day on `main`: 11-13 6, 11-14 126, 11-15 1, 11-20 12, 11-21 23, 11-24 39, 11-25 20, 11-27 37. Three bursts: the 0.20 candidate (11-14), the read/reshape additions plus Antigravity depth (11-20/21), and a "W3" wave (11-24/25, branches `feat/w3a-native-custody-fts`, `feat/w3b-agy-emit-l2`, `feat/w3b2-loopback-l2`, `feat/w3c-distill-bricks-closures`, `feat/w3d-files-readings-doctor`, `feat/w3-converged`, `feat/w3-carbon-fixes-a/-bcd`), then an issue sweep and consolidation on 11-27.
 
 **Docs that state the plan.**
-- `/Users/ember/dev/cv/docs/design/0.20/README.md`: candidate status, eight implemented outcomes, 21 completed lanes, limits. Last edited 11-21, so it does **not** describe the W3 wave or 11-27.
-- `/Users/ember/dev/cv/docs/design/0.20/BACKLOG.md`: task dispositions, "Still open after this pass", issue 33, performance follow-through.
-- `/Users/ember/dev/cv/docs/design/0.20/HANDOFF.md`: distill lifecycle rules and measurements. `/Users/ember/dev/cv/docs/design/0.20/ANTIGRAVITY-COVERAGE.md`: capture matrix.
-- `/Users/ember/dev/cv/CHANGELOG.md` `## Unreleased` (120 lines): the only complete list of what landed after 11-21.
-- `/Users/ember/dev/cv/README.md` (rewritten 11-27: `f6d48237`, `941ccd5a`, `66fd0936`), `/Users/ember/dev/cv/docs/INTERFACE-V2.md`, `/Users/ember/dev/cv/manual/src/cli.md` and `reshaping.md` (both edited 11-27).
+- `~/dev/cv/docs/design/0.20/README.md`: candidate status, eight implemented outcomes, 21 completed lanes, limits. Last edited 11-21, so it does **not** describe the W3 wave or 11-27.
+- `~/dev/cv/docs/design/0.20/BACKLOG.md`: task dispositions, "Still open after this pass", issue 33, performance follow-through.
+- `~/dev/cv/docs/design/0.20/HANDOFF.md`: distill lifecycle rules and measurements. `~/dev/cv/docs/design/0.20/ANTIGRAVITY-COVERAGE.md`: capture matrix.
+- `~/dev/cv/CHANGELOG.md` `## Unreleased` (120 lines): the only complete list of what landed after 11-21.
+- `~/dev/cv/README.md` (rewritten 11-27: `f6d48237`, `941ccd5a`, `66fd0936`), `~/dev/cv/docs/INTERFACE-V2.md`, `~/dev/cv/manual/src/cli.md` and `reshaping.md` (both edited 11-27).
 
 #### 1.1 What is new since `v0.19.3`
 
@@ -828,7 +828,7 @@ The top-level command set did not grow: the section headings of `manual/src/cli.
 
 **Shipped.** `99fd91d` stage 1 workspace; `10342d5`, `c18b089`, `9a3748d`, `fa05dd4` three hardening rounds (metering, revocation, custody, state locking, audit durability, Responses admission); `cb9c1e6` token renewal and stream recovery docs; `ac411cf` reconcile uncertain Git land tickets against the authorized ref; `0f84ef5` `keygate-worker`, a jailed persistent Node/V8 worker pool under Bubblewrap; `58d3732` immediate sends reserved in one durable ticket record.
 
-**Verified vs written** (`/Users/ember/dev/keygate/HARDENING.md`). The doc reports, on a 32-core Linux x86-64 host: `cargo test --workspace` 163 passed, 0 failed, 1 ignored; clippy and fmt clean; 46 of 46 mutation checks caught; 6 of 6 independent reproducers red before fixes. Real boundaries exercised: a full 192 KiB tmpfs (`enospc.rs`), separated uids in a user namespace (`scripts/multiuid-acceptance.sh`), `/proc` memory checks. Measured revoke-to-stream-end: median 463 µs (debug). The README states it **has never been built or run on macOS**. Those test counts predate the three 11-23 commits; the 11-23 section records worker latency only (dispatch median 0.300 ms on ext4, pod claim 4.414 ms) and says the 2 ms real-disk target is open, with fixture timeouts on ext4 and APFS.
+**Verified vs written** (`~/dev/keygate/HARDENING.md`). The doc reports, on a 32-core Linux x86-64 host: `cargo test --workspace` 163 passed, 0 failed, 1 ignored; clippy and fmt clean; 46 of 46 mutation checks caught; 6 of 6 independent reproducers red before fixes. Real boundaries exercised: a full 192 KiB tmpfs (`enospc.rs`), separated uids in a user namespace (`scripts/multiuid-acceptance.sh`), `/proc` memory checks. Measured revoke-to-stream-end: median 463 µs (debug). The README states it **has never been built or run on macOS**. Those test counts predate the three 11-23 commits; the 11-23 section records worker latency only (dispatch median 0.300 ms on ext4, pod claim 4.414 ms) and says the 2 ms real-disk target is open, with fixture timeouts on ext4 and APFS.
 "What is still not true" is listed in the doc: no OS boundary of its own, guard misses under 16 bytes and base64/hex, spend limits bind only for priced text-only requests, Gemini/Bedrock/Azure path-model APIs unsupported.
 
 **`keygate-lanes/`** holds three worktrees: `astra-review` (`7f6409c`, 5 dirty files), `carbon-hardening` (`fa05dd4`), `token-lifecycle` (`cb9c1e6`). All merged content is on `main`.
@@ -846,7 +846,7 @@ The top-level command set did not grow: the section headings of `manual/src/cli.
 
 **Shipped.** `865e581` scaffold; `31269ca`, `634964d` hardening after two audits; `f096d4e` cone receipts through the train and fenced pod transitions; `1381088` verify native OBB receipts (`cone-unit@1`, HMAC) during composition and `pod-service`; `321b5db` fence pod claims across connections and restarts; `734b200` TS/TSX monorepo cone resolution and a daemon `flock` fd-dup race.
 
-**Verified vs written** (`/Users/ember/dev/landd/HARDENING.md`). Reported on Linux: 240 passed, 0 failed at the takeover batch (219 at first publish), clippy and fmt clean, sandboxed runners run `bwrap` for real. The doc is blunt about results on the private 4,015-file Python corpus: under the strict cone model **1,205 of 1,216 test cones still depend on the whole tree**, so there is no test reuse; sweep is about 0.9 s cold and 0.16 s warm; the SPEC's first latency figures were goals, were not met and are withdrawn; the ledger replay reports itself unavailable instead of estimating savings. "No deployment or Fleet test-equivalence run is claimed." Counts predate the four 11-23/24 commits.
+**Verified vs written** (`~/dev/landd/HARDENING.md`). Reported on Linux: 240 passed, 0 failed at the takeover batch (219 at first publish), clippy and fmt clean, sandboxed runners run `bwrap` for real. The doc is blunt about results on the private 4,015-file Python corpus: under the strict cone model **1,205 of 1,216 test cones still depend on the whole tree**, so there is no test reuse; sweep is about 0.9 s cold and 0.16 s warm; the SPEC's first latency figures were goals, were not met and are withdrawn; the ledger replay reports itself unavailable instead of estimating savings. "No deployment or Fleet test-equivalence run is claimed." Counts predate the four 11-23/24 commits.
 
 **`landd-lanes/`**: `astra-review` (`a4e979e`, 39 dirty files, never merged as is) and `carbon-hardening` (`634964d`, 1 dirty).
 
@@ -863,7 +863,7 @@ The top-level command set did not grow: the section headings of `manual/src/cli.
 
 **Shipped.** Carry-sensitive continuations and fiber growth (`e278126`); route-sensitive image programs in a movable CakeML vat (`3092639`); evidence-dependent instruments (`fe5d31f`); clock refoliation and guarded regraft (`0c19aff`); Candle witness holes (`6e55a61`, `05d70a7`, `c26d849`); resident ground calculus with CakeML executor (`eddb20c`); dependent source and persistent sessions (`3cd72de`); joint initiality of the raw resident language (`5bf5659`, cost noted in `872c068`); converted request binders (`ece98fc`, `15f1d20`, `83364c1`). Nine `make` demos (`observe`, `refoliate`, `witness`, `transport`, `spatial`, `escrow`, `resident`, `demo`, `test`).
 
-**Verified vs written.** README "Mechanized layers" table: HOL4 theorems for the carry algebra, ports and growth, images and paths, programs and turns; a CakeML translator certificate for the worker function; an independent Candle (HOL Light) restatement. `grep` finds no `postulate` in `cubical/` and no `cheat` in `hol/` or `cake/`; nothing was rebuilt here. `/Users/ember/dev/live-image-ml/RESIDENTS.md` draws the line: HOL4 and CakeML cover expression evaluation, matching, clock and fiber selection and the guarded-write decision; **Python implements JSON translation, routing and the SQLite protocol and is covered by tests only**; "moving an arbitrary resident heap and its live obligations remains open"; whole-turn simulation is unproved. Pins: HOL4 `a9846ebe`, CakeML `ed31510b`.
+**Verified vs written.** README "Mechanized layers" table: HOL4 theorems for the carry algebra, ports and growth, images and paths, programs and turns; a CakeML translator certificate for the worker function; an independent Candle (HOL Light) restatement. `grep` finds no `postulate` in `cubical/` and no `cheat` in `hol/` or `cake/`; nothing was rebuilt here. `~/dev/live-image-ml/RESIDENTS.md` draws the line: HOL4 and CakeML cover expression evaluation, matching, clock and fiber selection and the guarded-write decision; **Python implements JSON translation, routing and the SQLite protocol and is covered by tests only**; "moving an arbitrary resident heap and its live obligations remains open"; whole-turn simulation is unproved. Pins: HOL4 `a9846ebe`, CakeML `ed31510b`.
 The README's chronoport section is the same subject as `resequence-rs` (section 8).
 
 **Next steps.** (1) CI that runs `make proof`, `make differential` and `cubical/check.sh` at the pins, so the mechanized claims have a recorded build. (2) The first "research gate" in `RESIDENTS.md`: simulation for one whole authored turn. (3) Replace the trusted Python router for one path with the CakeML worker. (4) An entry in the whatember register; it has none.
@@ -916,7 +916,7 @@ The README's chronoport section is the same subject as `resequence-rs` (section 
 
 ### 9. `defcon-table` and `defcon` (new)
 
-**What they are.** `defcon-table` is the publishable form of "a seat at DEFCON for a language model": a patch set porting Introversion's 2011 DEFCON source to macOS arm64 with a localhost bot socket, a wire protocol, an MCP server with 24 tools, a playbook, and a harness that plays a whole game with a Claude model on the Agent SDK. Introversion's source and data are not in the repo (licence clause 1.3). `/Users/ember/dev/defcon` is the working area it came from: not a git repo itself, 1.2 GB, holding the source tarball, the purchased `.dat` files, `PROTOCOL.md`, `LANE-RULES.md`, and nested repos `src/` (engine port), `mcp/` (server), and worktrees `wt-bridge`, `wt-port`.
+**What they are.** `defcon-table` is the publishable form of "a seat at DEFCON for a language model": a patch set porting Introversion's 2011 DEFCON source to macOS arm64 with a localhost bot socket, a wire protocol, an MCP server with 24 tools, a playbook, and a harness that plays a whole game with a Claude model on the Agent SDK. Introversion's source and data are not in the repo (licence clause 1.3). `~/dev/defcon` is the working area it came from: not a git repo itself, 1.2 GB, holding the source tarball, the purchased `.dat` files, `PROTOCOL.md`, `LANE-RULES.md`, and nested repos `src/` (engine port), `mcp/` (server), and worktrees `wt-bridge`, `wt-port`.
 
 **HEAD.** `defcon-table` `main` @ `b6c4c7c` (2026-11-17 23:48 PST), one commit. 35 files / 9,715 lines: Python 13 / 5,126; C++ 3 / 3,099; 17 `def test_`. `defcon/mcp/run/` has logs for `claude-game-1` through `claude-game-4` (plus `-stalled`, `-refused`, `-toolcap` variants).
 
@@ -968,9 +968,9 @@ The README's chronoport section is the same subject as `resequence-rs` (section 
 
 ---
 
-### 13. Other directories under `/Users/ember/dev` modified since 2026-11-14 and not on the list
+### 13. Other directories under `~/dev` modified since 2026-11-14 and not on the list
 
-From `ls -lt /Users/ember/dev | head -80` (which reaches back to 11-06, so it is complete for the window):
+From `ls -lt ~/dev | head -80` (which reaches back to 11-06, so it is complete for the window):
 
 - `qsag-chip` (11-27): new git repo, one commit `758e5e5`, "standalone silicon, FPGA, and hardware-enclave repository" for QSAG-NI v2 verification and an `ASS2-0P5 / Dregg-64` enclave. Not in the register.
 - `qsag-wt` (11-27): directory of qsag lane worktrees (`astra-*`, `carbon-*`, `backport`). Not a repo.

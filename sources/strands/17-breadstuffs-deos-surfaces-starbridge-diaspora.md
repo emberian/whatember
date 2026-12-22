@@ -1,9 +1,9 @@
 # Strand 17 — DeOS Surfaces, Starbridge App Ecosystem, Moldable Inspector, and the Diaspora
 
 Primary-source technical dossier, compiled 2026-11-02 from the repositories, git commits,
-architecture docs, agent transcripts, and memory corpora across `/Users/ember/dev/breadstuffs`,
-`/Users/ember/dev/delvetalk`, `/Users/ember/dev/delvetalk2`, `/Users/ember/dev/spween`,
-`/Users/ember/dev/spw-workbench`, `/Users/ember/dev/minidregg`, `/Users/ember/dev/obend`,
+architecture docs, agent transcripts, and memory corpora across `~/dev/breadstuffs`,
+`~/dev/delvetalk`, `~/dev/delvetalk2`, `~/dev/spween`,
+`~/dev/spw-workbench`, `~/dev/minidregg`, `~/dev/obend`,
 and `~/.claude/projects/-Users-ember-dev-breadstuffs/memory/`.
 
 ---
@@ -108,7 +108,7 @@ This ecosystem spanned six distinct functional quadrants.
 
 ### 1.1 The Native Desktop Cockpit & Rendering Engine
 
-#### 1. `starbridge-v2` (`/Users/ember/dev/breadstuffs/starbridge-v2`, 194,109 LOC)
+#### 1. `starbridge-v2` (`~/dev/breadstuffs/starbridge-v2`, 194,109 LOC)
 - **Scaffold Commit**: `a7de1c5a4` (2026-06-13); **Last Touches**: `d5ad5a6e4` (2026-09-30).
 - **Core Architecture**: The flagship native desktop application built using Zed's **GPUI** framework.
   It housed 115 source files including the master cockpit (`src/cockpit/`), containing 21 modules
@@ -128,7 +128,7 @@ This ecosystem spanned six distinct functional quadrants.
   wiring GPUI's offscreen software render directly into the seL4 QEMU ramfb framebuffer (`deos-live.system`),
   allowing the full Starbridge v2 cockpit to boot on a formally verified microkernel without an X11 or Wayland host.
 
-#### 2. `servo-render` (`/Users/ember/dev/breadstuffs/servo-render`, 24,749 LOC)
+#### 2. `servo-render` (`~/dev/breadstuffs/servo-render`, 24,749 LOC)
 - **Origin Commit**: `83179110f` (2026-06-14); **Key Hardening**: `5ae26d4ee` (2026-07-27).
 - **Architecture**: A hardware-independent web rendering pipeline designed to run inside an unprivileged
   seL4 Protection Domain (PD).
@@ -148,7 +148,7 @@ This ecosystem spanned six distinct functional quadrants.
   C++ build), SWGL was cleanly decoupled into `swgl-standalone` so pixel rendering could be tested
   instantly without building SpiderMonkey.
 
-#### 3. `android-cell` (Graphideos) (`/Users/ember/dev/breadstuffs/android-cell`, 11,066 LOC)
+#### 3. `android-cell` (Graphideos) (`~/dev/breadstuffs/android-cell`, 11,066 LOC)
 - **Origin Commit**: `6fae061d0` (2026-06-24); **Memory**: `project-graphideos-android-epoch.md`.
 - **The Graphideos Concept**: Running unmodified Android applications within cap-confined cell sandboxes.
   `servo : web :: android-runtime : android`.
@@ -163,7 +163,7 @@ This ecosystem spanned six distinct functional quadrants.
   - `runtime/`: Shipped `MacOsEmulatorRuntime` (driving Google Android Emulator over Hypervisor.framework)
     and `CapturedFrameRuntime` (headless PNG/RGBA8 tile pipe).
 
-#### 4. `dregg-tui` (`/Users/ember/dev/breadstuffs/dregg-tui`, 1,132 LOC)
+#### 4. `dregg-tui` (`~/dev/breadstuffs/dregg-tui`, 1,132 LOC)
 - Ratatui-based terminal cockpit displaying the active cell graph, ledger height, witness cursor, and
   recent receipts for headless server environments and remote SSH sessions.
 
@@ -171,7 +171,7 @@ This ecosystem spanned six distinct functional quadrants.
 
 ### 1.2 Cap-Bounded Reflection & The View-Tree Substrate
 
-#### 5. `deos-reflect` (`/Users/ember/dev/breadstuffs/deos-reflect`, 1,420 LOC)
+#### 5. `deos-reflect` (`~/dev/breadstuffs/deos-reflect`, 1,420 LOC)
 - **Origin Commit**: `21ebc84cf` (2026-06-23); **Fix**: `b3ef43204` (2026-08-01).
 - **Purpose**: Cap-bounded, attested reflection over cell substance, completely independent of GPUI.
   Crawling was strictly per-viewer: *a principal can only observe what their authority reaches.*
@@ -186,7 +186,7 @@ This ecosystem spanned six distinct functional quadrants.
 - **The Attested Redaction Principle**: When inspecting private or committed fields, `deos-reflect`
   emits the cryptographic commitment (`Poseidon2` / `Blake3`), never the cleartext value.
 
-#### 6. `deos-view` (`/Users/ember/dev/breadstuffs/deos-view`, 19,963 LOC)
+#### 6. `deos-view` (`~/dev/breadstuffs/deos-view`, 19,963 LOC)
 - **Origin Commit**: `ecbbe2252` (2026-06-23); **Last Touches**: `c5ab6469e` (2026-08-06).
 - **Core Thesis**: The card is **renderer-independent**. `deos-js` produces declarative UI trees
   (`tree::ViewNode`), and `deos-view` renders that data into pixels or markup.
@@ -233,11 +233,11 @@ This ecosystem spanned six distinct functional quadrants.
     The full Zed `Workspace`, `project_panel`, `outline_panel`, and `terminal_view` mounted cleanly over
     cells-as-files.
 
-#### 9. `deos-terminal` (`/Users/ember/dev/breadstuffs/deos-terminal`, 3,309 LOC)
+#### 9. `deos-terminal` (`~/dev/breadstuffs/deos-terminal`, 3,309 LOC)
 - Integrated Alacritty PTY terminal dock pane. Allowed the developer to pop open a shell with ⌘K,
   executing local commands inside a cap-bounded sub-environment.
 
-#### 10. `deos-hermes` (`/Users/ember/dev/breadstuffs/deos-hermes`, 24,012 LOC)
+#### 10. `deos-hermes` (`~/dev/breadstuffs/deos-hermes`, 24,012 LOC)
 - The confined agent host. Hermes ran autonomous LLM reasoning loops inside an isolated Protection
   Domain. All external actuation (filesystem, network, editor) was mediated via capability handles,
   with ambient authority denied (verdict `0xf`). Every agent action emitted an irrevocable, verifiable
@@ -436,7 +436,7 @@ When the monolithic Breadstuffs repository froze in August–October 2026, its i
 they dispersed into specialized downstream projects.
 
 ```
-                                    /Users/ember/dev/breadstuffs
+                                    ~/dev/breadstuffs
                                                  |
          +--------------------+------------------+-------------------+--------------------+
          |                    |                                      |                    |
@@ -452,7 +452,7 @@ they dispersed into specialized downstream projects.
 
 ### 3.1 Diaspora Destinations
 
-#### 1. `delvetalk` & `delvetalk2` (`/Users/ember/dev/delvetalk2`, branch `foundation`)
+#### 1. `delvetalk` & `delvetalk2` (`~/dev/delvetalk2`, branch `foundation`)
 - **The Inhabited World Reborn**: DelveTalk inherited the soul of DeOS—the world of durable, programmable,
   inhabited objects. But it radically subtracted the heavy GUI scaffolding:
   - *Monolithic GPUI replaced by Plain Text & Cards*: Objects are described by cards; interactions take
@@ -462,13 +462,13 @@ they dispersed into specialized downstream projects.
   - *"No coins" Rule*: Strict policy against exposing raw hashes, DIDs, or blockchain jargon on
     user-facing surfaces.
 
-#### 2. `spween` & `spw-workbench` (`/Users/ember/dev/spween`, `/Users/ember/dev/spw-workbench`)
+#### 2. `spween` & `spw-workbench` (`~/dev/spween`, `~/dev/spw-workbench`)
 - `spween`: Decoupled into an elegant, educational DSL parser and interpreter for interactive fiction,
   maintaining the trait-based `EffectHandler` abstraction.
 - `spw-workbench`: Evolved into a dedicated organelle for `.spw` workspaces, featuring a complete
   Language Server Protocol (LSP) server, CLI, runtime, and VS Code extension (`extensions/vscode-spw`).
 
-#### 3. `minidregg` (`/Users/ember/dev/minidregg`)
+#### 3. `minidregg` (`~/dev/minidregg`)
 - **The DeOS Crown Preserved in Lean**: In `minidregg/ATLAS.md` (§3, item 14), Ember codified what
   survived Breadstuffs:
   > *"The deos crown: surface-as-cap, membrane non-amplification, `replayedDeterministic_iff_confined`
@@ -478,7 +478,7 @@ they dispersed into specialized downstream projects.
 - `tests/objective-bend-source/DeosCounter.obend`: Directly ported Breadstuffs' `deos-js` counter
   applet into formal Objective Bend syntax, modeling turns as `Activity<Plan, Response, Nat>`.
 
-#### 4. `obend-gui` (`/Users/ember/dev/obend/crates/obend-gui`, 2,088 LOC)
+#### 4. `obend-gui` (`~/dev/obend/crates/obend-gui`, 2,088 LOC)
 - **The Modern Viewport Successor**: Replaced `starbridge-v2`'s massive 194k-line GPUI monolith with
   a tight, modular notebook runner and hardware CAD projection previewer.
 - Supports 10 distinct `ProjectionKind`s:
@@ -495,7 +495,7 @@ they dispersed into specialized downstream projects.
 - **The Build Lock Nightmare**: In July 2026, local developer iteration ground to a halt because
   compiling `starbridge-v2` locked the entire target directory. Building the desktop cockpit pulled
   GPUI, Alacritty, Servo, SpiderMonkey, Matrix SDK, and the Lean kernel archive (`libdregg_lean.a`),
-  resulting in a 292MB binary that took minutes to link and frequently jammed (`reference-persvati-remote-build`).
+  resulting in a 292MB binary that took minutes to link and frequently jammed (`reference-host-C-remote-build`).
 - **Duplicate Dependency Crises**: Direct dependencies collided with nested dependencies (e.g. workspace
   GPUI `adb902652` vs `gpui-component`'s internal `54fbcb6943`), requiring complex workspace overrides.
 - **Immediate-Mode UI Re-execution Overhead**: Commit `f27fd4169` documented that the cockpit repainted

@@ -1,6 +1,6 @@
 # Strand 11 — ISAs, Compilers, Formal Mathematics, Physics & Frontier Substrates
 
-> Primary-source dossier. Compiled 2026-11-02 from the repos under `/Users/ember/dev/`, their
+> Primary-source dossier. Compiled 2026-11-02 from the repos under `~/dev/`, their
 > `git log`s, and the agent memory files under `~/.claude/projects/*/memory/`. Every number in this
 > file was read off a README, a commit message, a memory file, or a `wc`/`git rev-list` run on
 > 2026-11-02. Where a claim comes from an agent's own memory rather than a re-run, it is marked
@@ -22,7 +22,7 @@ overstate what is Ember's. Every project below carries one of these tags:
 | **CONTRIB** | Someone else's project; Ember contributed reviews, PRs, issues or a formalization layer. |
 | **MIRROR** | Upstream checkout kept as a build substrate or reference. No meaningful Ember authorship. |
 
-`/Users/ember/hellas` code is **not** claimed anywhere in this strand. It appears once, as an
+`~/hellas` code is **not** claimed anywhere in this strand. It appears once, as an
 external dependency that graphplay planned to target (catgrad, §3.1.7).
 
 ### 0.2 Maturity scale (used in every section)
@@ -414,7 +414,7 @@ generator_probe, codesign_walk, gqa_defect.json, walk_basis, tinystories_arch, q
 | Not a universal attention compressor | `no_cheap_exact_factorization` + 4 independent measurements | **Proved and measured** |
 | ~28% of heads have banded log A, i.e. thermal CTQW on a path graph | `experiments/generator_probe` | Explains positional heads |
 | Walk-basis circuit atlas on SmolLM3-3B (576 heads, no labels) | `experiments/circuit_atlas`: recovered the sink phase transition at L2, an induction band at L22–31, positional heads at L0–1 | "Classifier, NOT compressor" (89% clean label / 32% tight fit) |
-| "Walkformer" (generative walk-bias attention) | `restrans/WALKFORMER_PROBE_FINDINGS.md` (on persvati) | **FALSIFIED and inverted**: symmetric-real `no_chiral` 0.970 beats complex-coined 0.897 |
+| "Walkformer" (generative walk-bias attention) | `restrans/WALKFORMER_PROBE_FINDINGS.md` (on host-C) | **FALSIFIED and inverted**: symmetric-real `no_chiral` 0.970 beats complex-coined 0.897 |
 | Post-hoc walk distillation into pythia-70m | `restrans/WALK_DISTILLATION_FINDINGS.md` | Positional-first graft recovers 0.93→0.69; content-first 0.44→0.23, a **3–4× gap**. The 1-WL floor is measured behaviourally |
 | **SpectralPSTHead** (looped unitary quotient walk) | `experiments/codesign_walk/walk_head_run.py`, 2026-06-15 | Recall K=1 0.34 → **peak K=3–4 0.98–1.00** → K=6 0.91. The peak coincides with the learned K* = round(π/a) = 3, unsupervised. **1 seed, 40-epoch toy run** |
 
@@ -427,7 +427,7 @@ generator_probe, codesign_walk, gqa_defect.json, walk_basis, tinystories_arch, q
      ("PST through ε-partitions — 10-line Cauchy-Schwarz off EpsDynamics"), depth stability (L layers
      compounding linearly via row-stochastic ℓ∞ contraction), ε-mixing/search, and ε-certificates for
      the probe's (r,k) sweep.
-  2. **SpectralPSTHead replication**: "full 2-seed sweep pending persvati (which was disk-full from
+  2. **SpectralPSTHead replication**: "full 2-seed sweep pending host-C (which was disk-full from
      ~dregg-build rustc targets)". Never re-run. Lean side: "MC-2/MC-3 (premise IsGodsilPSTReady not
      IsGodsilRatio)".
   3. **Looped-transformer prediction** `k* ≈ log ε / log|λ₂/λ₁|` is an "untested headline
@@ -456,7 +456,7 @@ generator_probe, codesign_walk, gqa_defect.json, walk_basis, tinystories_arch, q
     rule (memory): **"precision as credibility."** Lead with "we machine-verified your 2011
     quotient-PST theorem", never with novelty. And: "WL/equitable refinement is STRICTLY COARSER than
     the spectrum … never imply equitable partition captures cospectrality."
-  - persvati disk pressure blocked the replication. Per standing rules, that is Ember's to clear.
+  - host-C disk pressure blocked the replication. Per standing rules, that is Ember's to clear.
 
 ### 5.2 `birkhoff-asa`, a.k.a. "asagolf" (OWN)
 
@@ -622,7 +622,7 @@ simulation's own `L`. Day-1 findings (memory `intmat2-day1-state`, commits `757e
   "Measured wavelengths match the prediction within a few percent across a hundred rules."
 - Axis stencils show 300–500% anisotropy. The isotropic 19-point stencil fixes it (`Physics.stencil = 1`).
 - `6 D0 dt ≤ 1` is not the dt bound; `stable_dt` is (`Intmat2.Analysis`).
-- Throughput: Metal ~45 steps/s at 256³; hbox AMD 127 steps/s at 256³, and 480³ fits.
+- Throughput: Metal ~45 steps/s at 256³; host-A AMD 127 steps/s at 256³, and 480³ fits.
 - `58d5f79`: clamp fast tanh to ±9 ("Metal tanh_fast is NaN for x >= 50").
 - Region search (`recipes/evolved-turnover-n05-188.toml`): ~900 standing fragments with slow
   turnover. Fragments "carry NO distinct activity signature (crumbs, not individuals)", and
@@ -710,7 +710,7 @@ negative (d ≈ −0.4). Critical bug found and fixed: ω_H0 was π/24, "24x too
 ### 5.9 `SauersML/group-approximation` (CONTRIB)
 
 Sauers' (Scott Sauer) project; Ember reviews and contributes "as a friend/mutual" *(memory)*. On
-2026-09-05 Ember independently built the endpoint closure on persvati: 1,140 modules, 16 min wall /
+2026-09-05 Ember independently built the endpoint closure on host-C: 1,140 modules, 16 min wall /
 5.7 CPU-h, 21–22 marked endpoints with exactly `[propext, Classical.choice, Quot.sound]`. Ember filed
 PR #193 (manuscript pass; branch `review/non-mf-manuscript-pass` on `emberian/group-approximation`),
 issue #194 (proof-engineering review), and a comment on #191. Ember also contributed GGT commits on
@@ -851,8 +851,8 @@ embedding slots and read back, gives the model *access* it otherwise lacks. Phas
 have pre-registered gates, including **consent gates with the model** ("qwen38's comments
 incorporated"). Files: `probe.py`, `sweep{1..5c}`, `directions_{concepts,selfstate}.npz`,
 `TO_QWEN_2026-08-25.md`, `WORKLOG.md`. The companion memory `compute-fleet-reality` corrected a
-handoff that "had persvati's strength backwards" (Mac M2 Max 96 GB ≈400 GB/s is the 27B workhorse;
-persvati's 890M iGPU ≈120 GB/s is not).
+handoff that "had host-C's strength backwards" (Mac M2 Max 96 GB ≈400 GB/s is the 27B workhorse;
+host-C's 890M iGPU ≈120 GB/s is not).
 
 - **Maturity:** GLaDOS `L2/L3`: sound by construction, with selftests and bitwise-identity gates;
   the positive result is staged and in-distribution. qwen38-probe `L1` (sweeps and directions; phase W).

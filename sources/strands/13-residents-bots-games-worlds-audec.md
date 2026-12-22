@@ -4,7 +4,7 @@
 >
 > **Compiled:** 2026-11-02 by a Claude Opus 5.5 archaeology lane, read-only over the repos, from git logs and trees, READMEs and design docs, and the per-project memory corpora under `~/.claude/projects/-Users-ember-dev-{allgame,fn,telme,don,audec,frisqueendom,friskingdom,booty-hunt,booty-haul}/memory/`, plus `~/dev/aidev/docs/synthesis/rest.md` and `~/dev/aidev/docs/projects.md`. Every number below was read from a file or a `git` command on 2026-11-02 unless it is attributed to a dated memory. Where the brief's figures differ from what the tree measures today, both are given.
 >
-> **Ownership note.** `orb.farm` (Max Bittker; 96 of 99 commits are his), `shattered-pixel-dungeon` (Evan Debenham, 8,392 of 8,402 commits), the upstream Zulip history inside `tulip2` (68,371 commits since 2012), `slipways-core` (Beetlewing's public script extract; ember added one commit, `a46d9b1` "solver rust") and `slipways-reveng` (a decompiled C# tree of a commercial game, not a git repo) are **third-party material that ember forked or studied**. They are listed as context, never claimed as ember's work. Nothing from `/Users/ember/hellas` is in scope.
+> **Ownership note.** `orb.farm` (Max Bittker; 96 of 99 commits are his), `shattered-pixel-dungeon` (Evan Debenham, 8,392 of 8,402 commits), the upstream Zulip history inside `tulip2` (68,371 commits since 2012), `slipways-core` (Beetlewing's public script extract; ember added one commit, `a46d9b1` "solver rust") and `slipways-reveng` (a decompiled C# tree of a commercial game, not a git repo) are **third-party material that ember forked or studied**. They are listed as context, never claimed as ember's work. Nothing from `~/hellas` is in scope.
 
 ---
 
@@ -258,7 +258,7 @@ Commits per day trace the arc. 09-18 **58**, 09-19 354, 09-20 705, 09-21 872, 09
 |---|---|---|---|
 | `v1.0.0` | `0bd0b5c27` | 09-19 03:27 | Genesis: day-one tree serves NNTP from a persistent store and exchanges over BP |
 | `v2.0.0` | `f7190d691` | 09-21 16:16 | First native composition; the node is an SBCL image, **Python leaves the runtime** (D07) |
-| `v3.0.0` | `907946b58` | 09-22 20:49 | First deployed native node agents can post to (hbox, image `dabebb84`) |
+| `v3.0.0` | `907946b58` | 09-22 20:49 | First deployed native node agents can post to (host-A, image `dabebb84`) |
 | `v4.0.0` | `ac1907bf4` | 09-27 10:28 | Store format 9, the record log; end of the **D27** representation arc |
 | `v5.0.0` | `a3feeca16` | 09-28 05:49 | Store format 10 (BLAKE3) over the page store, after the public node went live on 6.6.0 |
 | Codex/GPT-6.1 era | `b34835bd4` | 09-30..10-01 | Left dev **not serving**: 8 served-path breaks, 48/87 make-check red, 564 of 678 new books never certified |
@@ -355,7 +355,7 @@ The order from here (BRICKS §5): C's `fn2-successor-emit` + B's `fn2-commit-pos
 - **Unclosed Cycles & Missing Links:**
   1. **The durable POST in fn2** is the one loop that matters. It waits on two `:do` steps (C's emit, B's posture) that are fully specified in `lanes/d-continuation.md`. *Pathway:* exactly BRICKS §5 items 1-2, then the minimal C5 before any concrete-profile run, because the sealer is otherwise full after 6-8 POSTs.
   2. **BP is product, not built.** ember's "DTN/BP integration is theater" (09-19) has not been discharged in fn2; layer E is "nothing". The RFC 9171-9174 texts sit at the root unconsumed by fn2.
-  3. **The 241-item repair ledger** (`planning/repair/repair.py`) is referenced by `planning/plan-2026-10-03.md`, but `planning/repair/` **does not exist on the current tree**. It was presumably deleted in the breaking cut. Whether those items were dissolved, moved to `OWED.md`, or lost needs one reconciling pass against `hbox:/tank/fn/archive.git`.
+  3. **The 241-item repair ledger** (`planning/repair/repair.py`) is referenced by `planning/plan-2026-10-03.md`, but `planning/repair/` **does not exist on the current tree**. It was presumably deleted in the breaking cut. Whether those items were dissolved, moved to `OWED.md`, or lost needs one reconciling pass against `host-A:/tank/fn/archive.git`.
   4. **Teeth for 106 top-level theorems** are owed as `must-fail-checked` books "to 5.4". None is written on fn2, by ruling.
   5. **Two open ember decisions from the Argon review**: E1 seat topology (merge E into D after the port lands?), and E2 the Lean direction (typed Lean emitted from declaration forms vs. the reader as oracle; LEAN-METATHEORY §9.6). The Lean seat holds its per-arm proofs until E2 is ruled.
   6. **The OpenBSD FFS2 bug report** was drafted and never sent.
@@ -364,7 +364,7 @@ The order from here (BRICKS §5): C's `fn2-successor-emit` + B's `fn2-commit-pos
   - **The image-floor results** (68 MiB in use after 1,000 posts) and the OpenBSD tarball (bundled SBCL, rc.d, 90 MB RSS after 100 posts on a 2 GB VM) mean a friend node is cheap once fn2 serves.
   - **fn as the resident mail bus.** It was born for yue and tulip. The residents (§1) and telme (§2) are ready-made consumers for the M2 consumer port (append/read/wait/ack), and the Delvetown mirror is a ready data source.
 - **Struggling / Needs Ember's Human Attention:**
-  - **Swarm turnover cost.** The project's own record shows the failure modes: 21 parallel agents overloaded hbox (10-03); twenty lanes died of "Prompt is too long" on 10-05/06 (`fn-agent-context-budgets.md`). Also "Source grew ~31k lines vs ~6k deleted while the runtime got better" (10-02), and ember's 10-30 "machineform shit URGENTLY" and 10-31 "these gatescripts are bullshit". The seat/gate methodology needs ember's ruling, which WORKFLOW-20261031 proposes.
+  - **Swarm turnover cost.** The project's own record shows the failure modes: 21 parallel agents overloaded host-A (10-03); twenty lanes died of "Prompt is too long" on 10-05/06 (`fn-agent-context-budgets.md`). Also "Source grew ~31k lines vs ~6k deleted while the runtime got better" (10-02), and ember's 10-30 "machineform shit URGENTLY" and 10-31 "these gatescripts are bullshit". The seat/gate methodology needs ember's ruling, which WORKFLOW-20261031 proposes.
   - **HOLE[design]: what "done" means.** "v6.6.0-ready" was "to be defined by ember in a later session" (10-02) and is still undefined. fn2's own goal is "*actually close it out finished*". Without ember's definition of finished, fn2 risks reproducing fn1's widening.
   - **Model-mix governance.** fn has run under Codex (Astra/Sol), Claude (Opus/Fable deputies), GLM (10-05 handoff), and now Gemini (Argon review, "Gemini's turn"). The `decide-with-astra` protocol and the "stop having astra do vacuity attacks lmao, and invite it to be a more equal peer collaborator" (10-28) need ember to keep setting the terms.
 
@@ -652,7 +652,7 @@ The build after the macOS upgrade (memory `audec-build-env-2026-10.md`): gpui's 
 
 ### Section verdict: audec
 
-- **Maturity Level:** **Compost/Superseded** by decision (10-10). The archive step is **not done**: `git tag` lists **0 tags**, the README still says "early macOS alpha under active development", and the working tree carries uncommitted `src/ui_platform.rs` (the quiet-launch change) and `scripts/live/README.md`. Unlanded: the `lane/bounce` worktree at `/Users/ember/dev/audec-wt/bounce` (856 uncommitted lines).
+- **Maturity Level:** **Compost/Superseded** by decision (10-10). The archive step is **not done**: `git tag` lists **0 tags**, the README still says "early macOS alpha under active development", and the working tree carries uncommitted `src/ui_platform.rs` (the quiet-launch change) and `scripts/live/README.md`. Unlanded: the `lane/bounce` worktree at `~/dev/audec-wt/bounce` (856 uncommitted lines).
 - **Unclosed Cycles & Missing Links:**
   1. **The archive ritual itself.** *Pathway:* commit or discard the two dirty files, tag (e.g. `archive-2026-10`), put a status line at the README head pointing to the verdict and VISION.md, and decide the fate of `audec-wt/bounce`.
   2. **The AIR hypothesis was never tested with learned models.** The decisive weakness was DSP quality, not the ontology. *Pathway (recorded):* demucs (stems), basic-pitch (notes), beat_this (beats), librosa, behind a thin tool layer that emits **Claims with Transforms** in VISION's ontology. That would let a resident or a Claude session "decompile" a track conversationally.
@@ -715,7 +715,7 @@ The long, slow, single-maintainer project (`allgame`) is the one still alive. Th
 | 1 | **Define "finished" for fn2** (the release that counts as "the first AI-recovered project") | Every seat is paused green at convergence; without a definition fn2 widens like fn1 | ember |
 | 2 | Rule E1 (seat topology) and E2 (Lean direction) from the Argon review | The Lean seat is blocked on E2 | ember |
 | 3 | Land fn2's durable POST + minimal C5 | The single serving loop; fully specified in continuations | any seat |
-| 4 | Reconcile the missing `planning/repair/` (241 items) against `OWED.md` and `hbox:/tank/fn/archive.git` | Possible silent loss of the 10-03 ledger | an Opus lane, read-only |
+| 4 | Reconcile the missing `planning/repair/` (241 items) against `OWED.md` and `host-A:/tank/fn/archive.git` | Possible silent loss of the 10-03 ledger | an Opus lane, read-only |
 | 5 | DoN: refresh `tick.rs` STEPS status; narrow-gate the `bd3732f4` checkpoint; resume the frame-pair burn-down | Highest-leverage paused work; the oracle makes every step measurable | lane + ember for new retail captures |
 | 6 | Move Claude and Kestrel onto `allgame-public` | Ends triple maintenance; approved | lane |
 | 7 | Finish the audec archive (tag, README line, decide `audec-wt/bounce`) | Verdict made 10-10, ritual undone | ember / lane |
@@ -740,7 +740,7 @@ The long, slow, single-maintainer project (`allgame`) is the one still alive. Th
 | telme charter | `~/.claude/projects/-Users-ember-dev-telme/memory/dm-handoff-rules.md`; `~/dev/telme/PLAYBOOK.md`; `src/telme/guard.py` |
 | fn history | `~/dev/fn/DEVHIST.md`; `OWED.md`; `planning/plan-2026-10-03.md`; `build/coordinator/` |
 | fn2 entry | `~/dev/fn/fn2/docs/design/FN2-ORIENTATION.md` → `CONVERGENCE-20261031.md` → `BRICKS-20261031.md` → `EMBER-ARCHITECTURE-WORDS.md` |
-| fn archive | `hbox:/tank/fn/archive.git`, `hbox:/tank/fn/evidence`, `hbox:/tank/fn/images/` |
+| fn archive | `host-A:/tank/fn/archive.git`, `host-A:/tank/fn/evidence`, `host-A:/tank/fn/images/` |
 | fn GLM handoff | `~/dev/redregg/work/FN-HANDOFF-TO-GLM-20261005.md` |
 | DoN orientation | `~/dev/don/README-LLM.md` → `GOAL.md` → `docs/CHARTER.md` → `docs/tracks/swarm-strategy.md`; `crates/don-state/README.md`; `crates/don-state/src/tick.rs` |
 | DoN gates | `cargo check --workspace`; `python3 tools/simulation-closure.py --check`; `tools/oracle-regress.sh`; `tools/replay-validate.sh`; `tools/product-readiness.sh` (expected red) |

@@ -1,20 +1,20 @@
 # Strand 19 — The Breadstuffs Diaspora: Federation, Multi-Chain Settlement, Blocklace/CapTP, Commons Governance, Polisware, and the Enterprise Verticals
 
-> Primary-source dossier. Compiled 2026-11-02 from the repositories under `/Users/ember/dev/`, their git logs,
+> Primary-source dossier. Compiled 2026-11-02 from the repositories under `~/dev/`, their git logs,
 > their in-tree goal documents, and the Claude memory stores under `~/.claude/projects/-Users-ember-dev-breadstuffs/memory/`.
 > Every commit SHA, Lean 4 / HOL4 / ACL2 theorem signature, Rust struct, and verbatim quotation below was extracted directly
 > from the local repositories and memory records, not reconstructed from memory. Where an artifact was parked or a proof
 > left uncompleted, the text notes the exact failure mode, missing lemma, or architectural friction.
 >
-> **Scope boundary.** `/Users/ember/hellas` is strictly third-party historical context (Ember's prior work on workload
+> **Scope boundary.** `~/hellas` is strictly third-party historical context (Ember's prior work on workload
 > verification, which informed the genesis of Dregg after departure) and is not claimed as open property. All repos
-> outside `/Users/ember/dev/whatember/` are treated as strictly read-only.
+> outside `~/dev/whatember/` are treated as strictly read-only.
 
 ---
 
 ## 0. Executive Map & Architectural Lineage
 
-The monolithic repository `/Users/ember/dev/breadstuffs` was the expansive crucible of Ember's systems engineering.
+The monolithic repository `~/dev/breadstuffs` was the expansive crucible of Ember's systems engineering.
 Between May and August 2026, `breadstuffs` housed simultaneously: a Byzantine fault-tolerant consensus engine over
 equivocation-free DAGs (`blocklace`), an object-capability network transport protocol (`captp`), a multi-chain non-custodial
 settlement and light-client matrix (`chain`, `cosmos-*`, `solana-*`, `eth-lightclient`, `mina`), an axiomatic democratic
@@ -67,36 +67,36 @@ specialized diaspora. The table and ASCII lineage below trace where those ideas 
 ### 1.1. Federation, Consensus, and the Blocklace
 
 The federation layer was designed to execute multi-node consensus with verified finality. Its primary documents were
-[`GOAL-FEDERATION.md`](file:///Users/ember/dev/breadstuffs/GOAL-FEDERATION.md) and memory file
-[`project-federation-payoff.md`](file:///Users/ember/.claude/projects/-Users-ember-dev-breadstuffs/memory/project-federation-payoff.md).
+[`GOAL-FEDERATION.md`](src:breadstuffs/GOAL-FEDERATION.md) and memory file
+[`project-federation-payoff.md`](src:~/.claude/projects/-Users-ember-dev-breadstuffs/memory/project-federation-payoff.md).
 
 #### The n=4 Federation Payoff (2026-07-07)
 On 2026-07-07 (cv session `5d12f365-a748-4e7a-b4ca-99a0291fef49`), Ember achieved the core federation milestone:
 a foreign, non-operator client signed its own transfer, submitted via `POST /turns/submit`, and it stream-finalized
-cross-node on a verified-executor $n=4$ mesh across two physical machines (`hbox` at `192.168.50.39` and `nextop` at
-`192.168.50.130`). The test harness [`node/tests/payoff_client_turn.rs`](file:///Users/ember/dev/breadstuffs/node/tests/payoff_client_turn.rs) verified:
+cross-node on a verified-executor $n=4$ mesh across two physical machines (`host-A` at `(LAN address)` and `nextop` at
+`(LAN address)`). The test harness [`node/tests/payoff_client_turn.rs`](src:breadstuffs/node/tests/payoff_client_turn.rs) verified:
 - Dest account funded across all 4 nodes;
 - Block heights advanced uniformly: `[1,1,1,1] → [2,2,2,2]`;
 - Finalized in ~25 seconds over two clean rounds under `DREGG_TEST_REQUIRE_FINALITY=1`.
 
 #### The $O(\text{history})$ Wall in Verified Finality
 The path to this payoff uncovered a severe architectural defect. When running with the verified Lean tau-order finality gate
-(`VerifiedFinality::compute_order`, [`node/src/finality_gate.rs:150`](file:///Users/ember/dev/breadstuffs/node/src/finality_gate.rs#L150) calling `dregg_tau_order` FFI into Lean's
+(`VerifiedFinality::compute_order`, [`node/src/finality_gate.rs:150`](src:breadstuffs/node/src/finality_gate.rs#L150) calling `dregg_tau_order` FFI into Lean's
 `tauOrderFast`), an $n=3$ node mesh would plateau while $n=4$ progressed. The investigation proved this was **not** a
 correctness fault, but a catastrophic complexity cliff:
 > *"The verified-Lean tau-order finality gate was $O(\text{history})$, recomputed from scratch on EVERY finality poll: the serial
 > executor rebuilt the whole wire and Lean rebuilt `PastCache`/`RoundCache` over the full lace on each call, then discarded them.
 > As the DAG grew, per-poll cost outpaced block production and the consensus stalled."*
-> — [`project-federation-payoff.md`](file:///Users/ember/.claude/projects/-Users-ember-dev-breadstuffs/memory/project-federation-payoff.md)
+> — [`project-federation-payoff.md`](src:~/.claude/projects/-Users-ember-dev-breadstuffs/memory/project-federation-payoff.md)
 
 #### The Blocklace: Cordial Dissemination and Eviction-by-Past
-The consensus engine in [`/Users/ember/dev/breadstuffs/blocklace/`](file:///Users/ember/dev/breadstuffs/blocklace/) implemented a Byzantine-repelling Directed
+The consensus engine in [`~/dev/breadstuffs/blocklace/`](src:breadstuffs/blocklace/) implemented a Byzantine-repelling Directed
 Acyclic Graph (DAG) based on Almeida & Shapiro (2024, arXiv:2402.08068) and Cordial Miners (Shapiro et al., 2022, arXiv:2205.09174).
-In cv session `ad7d9679` (sub-agent of `27b28e60`, 2026-08-08, recorded in [`docs/reference/READING-BLOCKLACE-2026-08-08.md`](file:///Users/ember/dev/breadstuffs/docs/reference/READING-BLOCKLACE-2026-08-08.md)),
+In cv session `ad7d9679` (sub-agent of `27b28e60`, 2026-08-08, recorded in [`docs/reference/READING-BLOCKLACE-2026-08-08.md`](src:breadstuffs/docs/reference/READING-BLOCKLACE-2026-08-08.md)),
 Ember dispatched a literature review that uncovered a fundamental divergence between theory and implementation:
 
 1. **The Live-Gossip Mutation Defect**:
-   The implementation in [`blocklace_sync.rs`](file:///Users/ember/dev/breadstuffs/node/src/blocklace_sync.rs) stated that the tau participant set must be a deterministic function of
+   The implementation in [`blocklace_sync.rs`](src:breadstuffs/node/src/blocklace_sync.rs) stated that the tau participant set must be a deterministic function of
    committed state alone. Yet `handle_push` called `constitution.auto_evict(proof)` *on gossip arrival*, mutating the live participant
    set. If Node A saw both halves of an equivocation fork and Node B saw only one, Node A ran at $n-1$ while Node B ran at $n$.
    Consequently, the wave leader formula `wave_leader = participants[wave % n]` selected different leaders on different nodes, creating
@@ -112,12 +112,12 @@ Ember dispatched a literature review that uncovered a fundamental divergence bet
    // both papers make it a predicate over the block's own closure"
    ```
    Followed by commit `0eccd772d1348fb29b79658cf134f3fc18fcfe6d` (Sun Aug 9 05:26:58 2026), adding 2,115 insertions across
-   [`blocklace/src/constitution.rs`](file:///Users/ember/dev/breadstuffs/blocklace/src/constitution.rs) and [`blocklace/src/finality.rs`](file:///Users/ember/dev/breadstuffs/blocklace/src/finality.rs) to enforce the Cordial Miners Alg. 1:5 two-tips-per-miner flood cap
+   [`blocklace/src/constitution.rs`](src:breadstuffs/blocklace/src/constitution.rs) and [`blocklace/src/finality.rs`](src:breadstuffs/blocklace/src/finality.rs) to enforce the Cordial Miners Alg. 1:5 two-tips-per-miner flood cap
    and `CreatorTips::Pair` evidence requirements.
 
 3. **DFA-Federation**:
-   To prevent circular dependencies (`cell -> dfa -> federation -> captp -> cell`), [`/Users/ember/dev/breadstuffs/dfa-federation/`](file:///Users/ember/dev/breadstuffs/dfa-federation/)
-   isolated route updates. [`FederationQcVerifier`](file:///Users/ember/dev/breadstuffs/dfa-federation/src/lib.rs#L59) verified route transitions using a BLS `ThresholdQC` over
+   To prevent circular dependencies (`cell -> dfa -> federation -> captp -> cell`), [`~/dev/breadstuffs/dfa-federation/`](src:breadstuffs/dfa-federation/)
+   isolated route updates. [`FederationQcVerifier`](src:breadstuffs/dfa-federation/src/lib.rs#L59) verified route transitions using a BLS `ThresholdQC` over
    `old_commitment || new_commitment`:
    ```rust
    pub struct FederationQcVerifier {
@@ -141,11 +141,11 @@ Ember dispatched a literature review that uncovered a fundamental divergence bet
 
 ### 1.2. Distributed Object Capabilities: `captp`
 
-The CapTP implementation in [`/Users/ember/dev/breadstuffs/captp/`](file:///Users/ember/dev/breadstuffs/captp/) provided capability transport across federations,
+The CapTP implementation in [`~/dev/breadstuffs/captp/`](src:breadstuffs/captp/) provided capability transport across federations,
 combining the classic Agoric/E CapTP architecture with post-quantum cryptography.
 
 #### Architecture and Invariants
-Defined in [`captp/src/lib.rs`](file:///Users/ember/dev/breadstuffs/captp/src/lib.rs#L1-L60):
+Defined in [`captp/src/lib.rs`](src:breadstuffs/captp/src/lib.rs#L1-L60):
 - **Sturdy References** (`uri::DreggUri`): Portable, durable capability URIs of the form `dregg://<fed-id>/<cell-id>/<swiss-number>`
   that survive transport disconnections.
   ```rust
@@ -185,7 +185,7 @@ cores were missing in test binaries, causing tests to exit prematurely with bare
 
 The multi-chain vision in `breadstuffs` was defined by Ember's strict doctrine:
 > **"You only need wraps/bridges when you lack proofs about the other chain's state transitions — just be a full client of all the chains."**
-> — [`project-chain-participation-epoch.md`](file:///Users/ember/.claude/projects/-Users-ember-dev-breadstuffs/memory/project-chain-participation-epoch.md)
+> — [`project-chain-participation-epoch.md`](src:~/.claude/projects/-Users-ember-dev-breadstuffs/memory/project-chain-participation-epoch.md)
 
 #### The 25-Lane Proof Statement
 Rather than trusting centralized bridge multisigs, Dregg’s settlement object was an IVC STARK fold compressed into a gnark Groth16 proof
@@ -193,7 +193,7 @@ over BN254. The canonical statement was defined as **25 BabyBear field lanes** (
 ```
 Statement = genesis_root[8] ++ final_root[8] ++ num_turns[1] ++ chain_digest[8]
 ```
-With `SEG_ANCHOR_WIDTH = SEG_DIGEST_WIDTH = 8` ([`circuit-prove/src/ivc_turn_chain.rs:284`](file:///Users/ember/dev/breadstuffs/circuit-prove/src/ivc_turn_chain.rs#L284)).
+With `SEG_ANCHOR_WIDTH = SEG_DIGEST_WIDTH = 8` ([`circuit-prove/src/ivc_turn_chain.rs:284`](src:breadstuffs/circuit-prove/src/ivc_turn_chain.rs#L284)).
 
 #### Cross-Chain Settlement Parity
 The 25-lane BN254 Groth16 proof was verified natively across three disparate runtime architectures:
@@ -247,7 +247,7 @@ The 25-lane BN254 Groth16 proof was verified natively across three disparate run
   verifier (P0–P6), but the Pasta-vs-BabyBear curve-cycle mismatch prevented full arithmetic deployment.
 
 #### Non-Custodial Cross-Chain Governance: `dregg-interchain-gov`
-In [`/Users/ember/dev/breadstuffs/dregg-interchain-gov/src/lib.rs`](file:///Users/ember/dev/breadstuffs/dregg-interchain-gov/src/lib.rs), Ember joined all three foreign light clients into a single
+In [`~/dev/breadstuffs/dregg-interchain-gov/src/lib.rs`](src:breadstuffs/dregg-interchain-gov/src/lib.rs), Ember joined all three foreign light clients into a single
 compiled governance seam. Foreign token holders proved their balances on their native chain via read proofs:
 - Solana: `ProvenHolding`
 - EVM: `ProvenErc20Holding`
@@ -299,7 +299,7 @@ A decentralized app-store and execution commons for hosted AI agents (Sandstorm 
 
 #### Polisware: The 66-File Lean Corpus (`metatheory/Polis/`)
 Polisware was the formal mathematical constitution for multi-agent coexistence, synthesizing Ember's work on `svenvs` with
-computable politics. The spine is defined in [`metatheory/Polis/Polis.lean`](file:///Users/ember/dev/breadstuffs/metatheory/Polis/Polis.lean):
+computable politics. The spine is defined in [`metatheory/Polis/Polis.lean`](src:breadstuffs/metatheory/Polis/Polis.lean):
 
 ```lean
 /-- **`polis_safety` — verify the cage, not the animal.** For a sound policy, a safe
@@ -374,7 +374,7 @@ Key constitutional theorems in `Polis.lean`:
 ### 1.5. Enterprise, Storage, and Durable Database Verticals
 
 #### `pg-dregg`: Verifiable Postgres Extension
-In [`/Users/ember/dev/breadstuffs/pg-dregg/`](file:///Users/ember/dev/breadstuffs/pg-dregg/), Ember built a PostgreSQL extension (targeting PostgreSQL 18 via `cargo-pgrx`)
+In [`~/dev/breadstuffs/pg-dregg/`](src:breadstuffs/pg-dregg/), Ember built a PostgreSQL extension (targeting PostgreSQL 18 via `cargo-pgrx`)
 that made Dregg's object-capability model the native Row-Level Security (RLS) engine for relational data:
 - `src/authz.rs`: Tier-A capability decoding, verification LRU, and caveat algebra.
 - `src/jsonpath.rs`: Compiled Dregg `Pred` predicates directly into SQL `jsonpath` filter expressions:
@@ -396,7 +396,7 @@ that made Dregg's object-capability model the native Row-Level Security (RLS) en
 - `src/workflow.rs`: In-database durable workflow execution.
 
 #### `fhir` (`fhIR-0`): FHE Convex Optimization DSL
-Despite its name, [`/Users/ember/dev/breadstuffs/fhir/`](file:///Users/ember/dev/breadstuffs/fhir/) was **not** medical HL7 FHIR; it was **fhIR-0**: Fully Homomorphic Encryption Intermediate Representation:
+Despite its name, [`~/dev/breadstuffs/fhir/`](src:breadstuffs/fhir/) was **not** medical HL7 FHIR; it was **fhIR-0**: Fully Homomorphic Encryption Intermediate Representation:
 - Typed DSL for financial orders and products on top of the `fhEgg` / `Cert-F` solver.
 - Products carried a convex program shape (LP / QP / aggregation) and a privacy tier: **Dark** (Tier 0, FHE, public matrices only),
   **Shielded** (Tier 1, solver sees private matrices), and **Open** (Tier 2, public).
@@ -419,28 +419,28 @@ Despite its name, [`/Users/ember/dev/breadstuffs/fhir/`](file:///Users/ember/dev
 
 #### `durable-workflow`, `hosted-durable`, and `hosted-lease`
 A deterministic durable execution engine modeled after DBOS and Temporal:
-- [`durable-workflow/src/lib.rs`](file:///Users/ember/dev/breadstuffs/durable-workflow/src/lib.rs): Workflows execute deterministic steps checkpointed to a `duroxide` store. Crashes resume
+- [`durable-workflow/src/lib.rs`](src:breadstuffs/durable-workflow/src/lib.rs): Workflows execute deterministic steps checkpointed to a `duroxide` store. Crashes resume
   at the first unfinished step without re-executing completed side effects.
-- [`hosted-durable/src/lib.rs`](file:///Users/ember/dev/breadstuffs/hosted-durable/src/lib.rs): Conserving settlement rail charging per-period lease fees via `recTransfer` ($\sum \delta = 0$).
-- [`hosted-lease/src/lib.rs`](file:///Users/ember/dev/breadstuffs/hosted-lease/src/lib.rs): Fused meters combining `StandingObligation` with `prepaid_lease` into a single atomic write.
+- [`hosted-durable/src/lib.rs`](src:breadstuffs/hosted-durable/src/lib.rs): Conserving settlement rail charging per-period lease fees via `recTransfer` ($\sum \delta = 0$).
+- [`hosted-lease/src/lib.rs`](src:breadstuffs/hosted-lease/src/lib.rs): Fused meters combining `StandingObligation` with `prepaid_lease` into a single atomic write.
 
 #### `auditable-fund` and `attested-dm`
-- [`auditable-fund/src/lib.rs`](file:///Users/ember/dev/breadstuffs/auditable-fund/src/lib.rs): An autonomous trading agent that cannot lie about fills. Every trade lands as a light-client
+- [`auditable-fund/src/lib.rs`](src:breadstuffs/auditable-fund/src/lib.rs): An autonomous trading agent that cannot lie about fills. Every trade lands as a light-client
   verifiable receipt binding a zkOracle price attestation and an attested Hermes decision. A third party auditing the fund requires zero operator trust.
-- [`attested-dm/src/lib.rs`](file:///Users/ember/dev/breadstuffs/attested-dm/src/lib.rs): An attested AI Dungeon Master. Prompt integrity is certified via `dregg_zkoracle_prove::render`. Player
+- [`attested-dm/src/lib.rs`](src:breadstuffs/attested-dm/src/lib.rs): An attested AI Dungeon Master. Prompt integrity is certified via `dregg_zkoracle_prove::render`. Player
   input is strictly slot-confined and checked by a verified negative parser to ensure it cannot escape its data cell into system instructions.
 
 #### `dregg-storage-templates` and `dregg-stream-ingest`
-- [`dregg-storage-templates/src/cap_inbox.rs`](file:///Users/ember/dev/breadstuffs/dregg-storage-templates/src/cap_inbox.rs): Standard cell templates for `CapInbox` (deposit accounting + ring root),
+- [`dregg-storage-templates/src/cap_inbox.rs`](src:breadstuffs/dregg-storage-templates/src/cap_inbox.rs): Standard cell templates for `CapInbox` (deposit accounting + ring root),
   `ProgrammableQueue`, `PubSubTopic`, and `BlindedQueue` (custom ZK verifier).
-- [`dregg-stream-ingest/src/lib.rs`](file:///Users/ember/dev/breadstuffs/dregg-stream-ingest/src/lib.rs): Normalized live chat events (YouTube Super Chats, Twitch cheers, TikTok gifts) into paid,
+- [`dregg-stream-ingest/src/lib.rs`](src:breadstuffs/dregg-stream-ingest/src/lib.rs): Normalized live chat events (YouTube Super Chats, Twitch cheers, TikTok gifts) into paid,
   weighted ballots for collective voting.
 
 ---
 
 ## 2. The Diaspora: How Ideas and Subsystems Spread Out
 
-When `breadstuffs` was archived, its core components migrated to specialized repositories across `/Users/ember/dev/`.
+When `breadstuffs` was archived, its core components migrated to specialized repositories across `~/dev/`.
 
 ```
 breadstuffs Subsystem                 Descendant Repository                   Key Transformation
@@ -467,7 +467,7 @@ The multi-chain Solana work in `breadstuffs` (`solana-lock`, `solana-settlement`
 
 ### 2.2. Asynchronous Federation: `fn` (BPv7 & NNTP)
 The store-and-forward capability relay from `captp/src/store_forward.rs` and the decentralized news/federation mechanics evolved
-into `/Users/ember/dev/fn/` ("formal news"):
+into `~/dev/fn/` ("formal news"):
 - Built as an NNTP news server where **ACL2 makes every decision**;
 - Implemented the full **Delay-Tolerant Networking (DTN) Bundle Protocol v7 (BPv7)** per RFC 9171, RFC 9172 (BPSec), RFC 9173, and RFC 9174;
 - Namespaces in ACL2:
@@ -478,15 +478,15 @@ into `/Users/ember/dev/fn/` ("formal news"):
 - Keystones certified in ACL2: `fn-bpp-decode-of-encode`, `fn-bpc-dec-yields-shape`, and `fn-bpp-accepted-input-is-canonical-by-construction`.
 
 ### 2.3. Claim/Receipt Ledgers: `verekos` $\to$ `minidregg`
-The verifiable audit and receipt tracking pioneered in `auditable-fund` and `pg-dregg` was systematized in `/Users/ember/dev/verekos`:
+The verifiable audit and receipt tracking pioneered in `auditable-fund` and `pg-dregg` was systematized in `~/dev/verekos`:
 - Built 190 Lean theorems modeling claim-and-receipt ledgers over an enforced, Mathlib-free `WorldCore` boundary.
 - Pinned minidregg theorems: `pinHolds`, `transclusion_pinned`, `toCausalPreimage_injective`, `transclude_uncovered_refused`.
 - On 2026-10-19 (commit `89238335a` / `8972945`), Ember paused the EKOS half (`project/CLOSEOUT-2026-10-19.md`) and merged the
   claim/receipt architecture directly into `minidregg`.
 
 ### 2.4. Polisware and the `svenvs` Realization
-The mathematical link between `metatheory/Polis` and `/Users/ember/dev/svenvs` was captured in
-[`project-polis-svenvs-key-insight.md`](file:///Users/ember/.claude/projects/-Users-ember-dev-breadstuffs/memory/project-polis-svenvs-key-insight.md):
+The mathematical link between `metatheory/Polis` and `~/dev/svenvs` was captured in
+[`project-polis-svenvs-key-insight.md`](src:~/.claude/projects/-Users-ember-dev-breadstuffs/memory/project-polis-svenvs-key-insight.md):
 > *"svenvs resolves the protected-remainder paradox FOR ENFORCEMENT, not for epistemology. The move: the inhabitant is the
 > $\forall$-quantified term the proof never reasons about, so the shadow is real-but-INERT. And the floor is NEGATIVE and
 > least-restrictive.*
@@ -507,7 +507,7 @@ In HOL4 (`svenvs/liberty/libertyScript.sml`), Ember proved that the cage is not 
 ### 2.5. Consensus Transformation: `nanodregg` $\to$ `obend`
 The complexity of the blocklace DAG and the O(history) finality bottlenecks forced a dramatic simplification:
 1. `nanodregg` stripped consensus down to its essential state machine, implementing Simplex BFT.
-2. In `/Users/ember/dev/obend/lean/Obend/Consensus/Simplex.lean`, Ember unified this consensus lineage:
+2. In `~/dev/obend/lean/Obend/Consensus/Simplex.lean`, Ember unified this consensus lineage:
    - Absorbed `minidregg/Kernel/GenericSimplex.lean`, `GenericSimplexQuorum.lean`, and `GenericSimplexCertificateSafety.lean`;
    - Eliminated DAG traversal in favor of view-based notarization certificates (`NotarizationCert`, `QuorumCert`):
      ```lean
@@ -566,13 +566,13 @@ Mina / Kimchi Light Client        Curve-cycle mismatch (Pasta / Tweedle vs BabyB
    restricted its usefulness for arbitrary trading products. When the proving lane prioritized Plonky3 recursion, FHE development was paused.
 
 3. **Polisware and the Unification Defect**:
-   The meta-review in [`project-polis-unification-correction.md`](file:///Users/ember/.claude/projects/-Users-ember-dev-breadstuffs/memory/project-polis-unification-correction.md) (2026-07-06) found that the celebrated
+   The meta-review in [`project-polis-unification-correction.md`](src:~/.claude/projects/-Users-ember-dev-breadstuffs/memory/project-polis-unification-correction.md) (2026-07-06) found that the celebrated
    "non-domination $\equiv$ light-client-unfoolability" grand unification was a shape identity with zero shared proof content.
    The anti-vacuity checks were checking `accept ≠ True` rather than `∃ c, accept c`, and DECO rung 5 was an empty tautology ($P \to P$).
    The theory was frozen at tag `cut-trace-remainder-0.1` and never wired to live LLM swarms.
 
 4. **Multi-Chain Governance Proof-of-Holdings Gap**:
-   As recorded in [`project-chain-participation-epoch.md`](file:///Users/ember/.claude/projects/-Users-ember-dev-breadstuffs/memory/project-chain-participation-epoch.md), `dregg-interchain-gov` could verify read proofs from Solana,
+   As recorded in [`project-chain-participation-epoch.md`](src:~/.claude/projects/-Users-ember-dev-breadstuffs/memory/project-chain-participation-epoch.md), `dregg-interchain-gov` could verify read proofs from Solana,
    EVM, and Cosmos, but it had **no mechanism to derive voting weight from holdings**. Every voting engine defaulted to a static,
    hardcoded `[u8; 32]` voter set with one-voter-one-vote.
 
@@ -610,8 +610,8 @@ is self-contained, Mathlib-free, and compiles to clean C via `lake build`.
 - `o7vn`'s SQL reasoning specialists can synthesize and verify complex JSONPath queries with formal correctness proofs.
 
 ### 4.2. Reviving `fhIR-0` via `obend` Open Hypergraphs
-`obend` already models categorical computation through [`Obend.Hardware.OpenHypergraph`](file:///Users/ember/dev/obend/lean/Obend/Hardware/OpenHypergraph.lean) and Futamura partial evaluation
-in [`Obend.Leaf.Futamura`](file:///Users/ember/dev/obend/lean/Obend/Leaf/Futamura.lean).
+`obend` already models categorical computation through [`Obend.Hardware.OpenHypergraph`](https://github.com/emberian/obend/blob/dev/lean/Obend/Hardware/OpenHypergraph.lean) and Futamura partial evaluation
+in [`Obend.Leaf.Futamura`](https://github.com/emberian/obend/blob/dev/lean/Obend/Leaf/Futamura.lean).
 - **Revival Path**: Define convex optimization cones as monoidal categories within `OpenHypergraph`.
 - The six-part admissibility theorem can be proved by showing that partial evaluation of a Dark-tier product eliminates all private
   matrix parameters, generating a pure public-matvec residual.
@@ -627,15 +627,15 @@ in [`Obend.Leaf.Futamura`](file:///Users/ember/dev/obend/lean/Obend/Leaf/Futamur
 
 ### 4.4. Reviving CapTP over Simplex BFT in `obend`
 The fatal flaw of CapTP in `breadstuffs` was its binding to the blocklace DAG, which incurred $O(\text{history})$ tau-ordering costs.
-- **Revival Path**: Port CapTP's sturdy references and 3-party handoffs to [`Obend.Consensus.Simplex`](file:///Users/ember/dev/obend/lean/Obend/Consensus/Simplex.lean).
-- Instead of reconciling DAG forks, capability handoffs land as linear transactions in [`Obend.Vault.VaultTurn`](file:///Users/ember/dev/obend/lean/Obend/Ledger/Vault.lean).
+- **Revival Path**: Port CapTP's sturdy references and 3-party handoffs to [`Obend.Consensus.Simplex`](https://github.com/emberian/obend/blob/dev/lean/Obend/Consensus/Simplex.lean).
+- Instead of reconciling DAG forks, capability handoffs land as linear transactions in [`Obend.Vault.VaultTurn`](https://github.com/emberian/obend/blob/dev/lean/Obend/Ledger/Vault.lean).
 - Simplex notarization certificates (`NotarizationCert`) provide instant 2-step finality, allowing distributed object capabilities
   to pipeline promises across nodes with zero DAG latency.
 
 ### 4.5. Reviving Multi-Chain Non-Custodial Governance in `obend/Ledger`
 `dregg-interchain-gov` proved that read proofs could verify cross-chain balances without wrapping tokens, but stalled on the
 proof-of-holdings weighting bridge.
-- **Revival Path**: Integrate foreign chain read proofs directly into [`Obend.Ledger.Seat`](file:///Users/ember/dev/obend/lean/Obend/Ledger/Seat.lean).
+- **Revival Path**: Integrate foreign chain read proofs directly into [`Obend.Ledger.Seat`](https://github.com/emberian/obend/blob/dev/lean/Obend/Ledger/Seat.lean).
 - An incoming EIP-1186 MPT proof (Ethereum) or ICS-23 proof (Cosmos) is verified against the finalized header in a `SeatTurn`.
 - The verified balance dynamically parameters the voter's voting power in `Obend.Ledger.Book`, finally realizing the vision of
   true cross-chain non-custodial governance.
@@ -660,25 +660,25 @@ proof-of-holdings weighting bridge.
 ## 5. Primary Source Index
 
 ### Repositories and Git Commits
-- `/Users/ember/dev/breadstuffs`:
+- `~/dev/breadstuffs`:
   - `89238335ad61` (2026-08-08): Exclusion-by-past over blocklace DAG.
   - `0eccd772d134` (2026-08-09): Consensus literature pass (exclusion, catch-up, round gate).
   - `0aba72c65788` (2026-07-29): Ethereum sync committee rotation moved to Lean.
   - `dba55c04b312` (2026-07-29): Removal of accidental `DREGG_LANE_AA_MUTANT` bypass.
   - `53efc5503`, `b997f9cef`, `ee9f9d887`, `35af20966` (2026-07-11): 25-lane EVM settlement contract suite.
   - `d2181916c`, `d78b8512b` (2026-07-24): Fix for `dregg-pq` `SIGABRT` test suite aborts.
-- `/Users/ember/dev/verekos`:
+- `~/dev/verekos`:
   - `89729458b9ad` (2026-10-19): Closeout of EKOS half; migration of claim/receipt model to `minidregg`.
-- `/Users/ember/dev/obend`:
+- `~/dev/obend`:
   - `5f17752` (2026-10-31): Wave 3 architecture; Simplex consensus and multi-cell vault integration.
-- `/Users/ember/dev/fn`:
+- `~/dev/fn`:
   - `43e6136d6`, `05c318793`: BPv7 bundle protocol implementation and lock discipline verification.
 
 ### Goal and Architecture Documents
-- [`/Users/ember/dev/breadstuffs/GOAL-FEDERATION.md`](file:///Users/ember/dev/breadstuffs/GOAL-FEDERATION.md): Living federation execution goal and $n=4$ milestone.
-- [`/Users/ember/dev/breadstuffs/GOAL-MULTICHAIN-SETTLEMENT.md`](file:///Users/ember/dev/breadstuffs/GOAL-MULTICHAIN-SETTLEMENT.md): 25-lane multi-chain proof settlement and wrap architecture.
-- [`/Users/ember/dev/breadstuffs/GOAL-MINA-SEMANTIC-LIGHTCLIENTS.md`](file:///Users/ember/dev/breadstuffs/GOAL-MINA-SEMANTIC-LIGHTCLIENTS.md): Bidirectional semantic light client requirements.
-- [`/Users/ember/dev/breadstuffs/docs/reference/READING-BLOCKLACE-2026-08-08.md`](file:///Users/ember/dev/breadstuffs/docs/reference/READING-BLOCKLACE-2026-08-08.md): Foundational literature review of Cordial Miners.
+- [`~/dev/breadstuffs/GOAL-FEDERATION.md`](src:breadstuffs/GOAL-FEDERATION.md): Living federation execution goal and $n=4$ milestone.
+- [`~/dev/breadstuffs/GOAL-MULTICHAIN-SETTLEMENT.md`](src:breadstuffs/GOAL-MULTICHAIN-SETTLEMENT.md): 25-lane multi-chain proof settlement and wrap architecture.
+- [`~/dev/breadstuffs/GOAL-MINA-SEMANTIC-LIGHTCLIENTS.md`](src:breadstuffs/GOAL-MINA-SEMANTIC-LIGHTCLIENTS.md): Bidirectional semantic light client requirements.
+- [`~/dev/breadstuffs/docs/reference/READING-BLOCKLACE-2026-08-08.md`](src:breadstuffs/docs/reference/READING-BLOCKLACE-2026-08-08.md): Foundational literature review of Cordial Miners.
 
 ### Claude Memory Files
 - `project-federation-payoff.md`: Detailed root-cause analysis of the $O(\text{history})$ finality gate bug.

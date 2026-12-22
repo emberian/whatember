@@ -33,13 +33,13 @@ Which subscriptions lapse on 11-30 and which merely reset is not recorded in `to
 
 | Box | Cores, RAM | Root disk free | State | Use in this campaign |
 |---|---|---|---|---|
-| hbox | 24, 123 GB, RX 6750 XT | 108 GB | load about 5 | everything that needs the GPU; Lean builds under `swarm-build` |
-| bb2 | 32, 122 GB | 92 GB (84% full) | load about 7 | obend only, as now; no new trees |
-| dregg-forge | 16, 30 GB | 154 GB | idle | `fn`; small Rust builds at 12 GB and 8 threads; pause for the 10:00 UTC nightly |
-| persvati | 24, 83 GB | 569 GB | idle | the only box with room for many new build trees, if ember allows it beyond minidregg and fn2 |
+| host-A | 24, 123 GB, RX 6750 XT | 108 GB | load about 5 | everything that needs the GPU; Lean builds under `swarm-build` |
+| host-B | 32, 122 GB | 92 GB (84% full) | load about 7 | obend only, as now; no new trees |
+| host-D | 16, 30 GB | 154 GB | idle | `fn`; small Rust builds at 12 GB and 8 threads; pause for the 10:00 UTC nightly |
+| host-C | 24, 83 GB | 569 GB | idle | the only box with room for many new build trees, if ember allows it beyond minidregg and fn2 |
 | the Mac | | 155 GB free of 7.3 TB | 98% full | editing, single-file Lean, Playwright; no build trees |
 
-**Disk is tighter than quota.** Twenty-four projects with Lean or Rust build trees do not fit on hbox and bb2. The plan below puts the new work on persvati and forge and keeps the Mac out of it. Under the standing rule, a low disk means stop, measure and report; no project in this campaign frees space on its own.
+**Disk is tighter than quota.** Twenty-four projects with Lean or Rust build trees do not fit on host-A and host-B. The plan below puts the new work on host-C and host-D and keeps the Mac out of it. Under the standing rule, a low disk means stop, measure and report; no project in this campaign frees space on its own.
 
 No project below needs a new cloud server. Two would be faster with one (a second 32-core box is about EUR 1 an hour, about EUR 170 for the week); that is listed as a decision, not assumed.
 
@@ -50,7 +50,7 @@ No project below needs a new cloud server. Two would be faster with one (a secon
 1. **One lead holds the context.** Diagnose and fix are one agent's job. A lead that nears its ceiling is distilled once with `cv distill`, not replaced from a summary.
 2. **Ground truth first.** Every brief carries the real signatures, the absolute paths and the commit it starts from. A lane that cannot see its foundation builds a mirror of it.
 3. **The gate is a statement someone else can check.** Each project names one gate and one refuter. A theorem counts only after a second model family has read its statement for vacuity and a `#tooth` mutation has turned it red.
-4. **The narrowest test that could refute the change.** No unfiltered suites, anywhere. Builds on hbox and bb2 run under `swarm-build`; forge under `systemd-run` with a memory cap.
+4. **The narrowest test that could refute the change.** No unfiltered suites, anywhere. Builds on host-A and host-B run under `swarm-build`; host-D under `systemd-run` with a memory cap.
 5. **Constraint systems are written in Lean.** Rust calls the export.
 6. **Processes stop by PID file or not at all.** No kill by pattern.
 7. **Park before the wall.** A lead that will outlive its account's window writes its continuation and parks; `tokeman` forecasts say when.
@@ -64,31 +64,31 @@ No project below needs a new cloud server. Two would be faster with one (a secon
 
 | # | Project | Kind | Box | Pool | Days | Gate |
 |---|---|---|---|---|---|---|
-| 0 | Campaign control plane | finish | Mac, forge | Claude | 1 | one real repository lands a change through `landd` with a `keygate` token and an `obb` receipt |
-| 1 | `fn` durability spine | finish | forge, persvati | Codex | 4 | `fn2-commit-ack-implies-durable` discharged; native append, kill, restart, fetch is byte-exact |
-| 2 | `qsag` at the Johnson radius | finish | hbox | Claude lead, Codex lanes | 4 | the `hRest` hypothesis is gone from the soundness theorems, or the schedules are re-derived under the proved range |
-| 3 | `qsag-chip` respin | finish | hbox | Gemini, Codex | 3 | place-and-route on the current RTL with 0 DRC, 0 LVS and non-negative slow-corner slack |
-| 4 | The Lean circuit generator | finish | bb2 | Fable lead | 5 | one Lean program emits the AIR and its Rust call surface for three existing circuits, byte-identical to today's, under one generator theorem |
-| 5 | zkML: one number for the whole receipt | finish | hbox | Codex | 3 | a single checked bound for the 24-layer Qwen3.5 receipt at or below 2^-100; proving under 30 s on the GPU |
-| 6 | `minidregg` flat appends | finish | hbox | Codex | 3 | flatness under 1.59 on the 1,000-turn workload, and flatness gates green |
-| 7 | `spice-smt-bench` exact and continuous | finish | persvati | Kimi, Gemini | 3 | exact rational lexing; the 16 real-only proofs lifted; continuous-time enclosure for one ODE deck |
+| 0 | Campaign control plane | finish | Mac, host-D | Claude | 1 | one real repository lands a change through `landd` with a `keygate` token and an `obb` receipt |
+| 1 | `fn` durability spine | finish | host-D, host-C | Codex | 4 | `fn2-commit-ack-implies-durable` discharged; native append, kill, restart, fetch is byte-exact |
+| 2 | `qsag` at the Johnson radius | finish | host-A | Claude lead, Codex lanes | 4 | the `hRest` hypothesis is gone from the soundness theorems, or the schedules are re-derived under the proved range |
+| 3 | `qsag-chip` respin | finish | host-A | Gemini, Codex | 3 | place-and-route on the current RTL with 0 DRC, 0 LVS and non-negative slow-corner slack |
+| 4 | The Lean circuit generator | finish | host-B | Fable lead | 5 | one Lean program emits the AIR and its Rust call surface for three existing circuits, byte-identical to today's, under one generator theorem |
+| 5 | zkML: one number for the whole receipt | finish | host-A | Codex | 3 | a single checked bound for the 24-layer Qwen3.5 receipt at or below 2^-100; proving under 30 s on the GPU |
+| 6 | `minidregg` flat appends | finish | host-A | Codex | 3 | flatness under 1.59 on the 1,000-turn workload, and flatness gates green |
+| 7 | `spice-smt-bench` exact and continuous | finish | host-C | Kimi, Gemini | 3 | exact rational lexing; the 16 real-only proofs lifted; continuous-time enclosure for one ODE deck |
 | 8 | `compiler-audit` upstream | finish | Mac | Gemini | 2 | every one of the 127 classes filed or queued with its reproducer; the ledger regenerated |
 | 9 | `cv` 0.20 and identity at birth | revive | Mac | Claude | 3 | `v0.20.0` tagged; a lane's parent and intent are recorded when it is spawned |
-| 10 | Proof transport | revive | persvati | Fable lead, Codex | 4 | the "widen one felt to eight" refactor carried across a real subtree in one pass, with a census |
-| 11 | The `svenvs` ouroboros | revive | hbox | Codex | 5 | `hol-reflection` builds on current HOL4; one compiler pass replaced under the theorem gate at run time |
-| 12 | Descent of Nations: exact, then a player | revive | persvati | Codex, Kimi | 5 | the save-game oracle exact across a full match; a scripted player that beats the original AI |
-| 13 | `chreatures` second generation | revive | hbox GPU | Gemini | 4 | a population whose bodies and connectomes diverge under selection, with no connectome bypass |
-| 14 | A world with an economy | revive | forge | Claude | 5 | thirty resident agents and any visitor share one persistent world for 48 hours with a conserved currency |
-| 15 | Robigalia boots | revive | persvati | Codex | 5 | a seL4 image boots in QEMU with networking and a terminal; a process moves between two instances |
-| 16 | Physics sandboxes, honestly | revive | hbox GPU | Kimi, Gemini | 4 | a 3D Monte Carlo transport code within the published uncertainty of three open criticality benchmarks |
-| 17 | Certified geospatial kernel | new | persvati | Fable lead, Codex | 5 | exact predicates proved in Lean; overlay agrees with GEOS on a million cases or produces a reproducer; a map server that cannot omit a feature |
-| 18 | Building control you can prove | new | forge | Claude, Codex | 5 | ASHRAE Guideline 36 air-handler sequences with machine-checked safety invariants, running a simulated building over BACnet |
-| 19 | Spacecraft: guaranteed propagation and a referee | new | persvati | Fable lead, Gemini | 5 | interval enclosures that contain reference ephemerides; a 2009 collision replayed and flagged; Right of Way no longer a toy |
-| 20 | A semantics of the GPU | new | hbox | Fable lead | 5 | a Lean model of a compute-shader subset validated against the real card; one kernel proved to sit within 5% of its bound |
-| 21 | One protocol from constant-rate channels | new | Mac, forge | Fable lead | 4 | a Lean model with safety proved and a simulator showing ordering and traffic-analysis resistance together |
+| 10 | Proof transport | revive | host-C | Fable lead, Codex | 4 | the "widen one felt to eight" refactor carried across a real subtree in one pass, with a census |
+| 11 | The `svenvs` ouroboros | revive | host-A | Codex | 5 | `hol-reflection` builds on current HOL4; one compiler pass replaced under the theorem gate at run time |
+| 12 | Descent of Nations: exact, then a player | revive | host-C | Codex, Kimi | 5 | the save-game oracle exact across a full match; a scripted player that beats the original AI |
+| 13 | `chreatures` second generation | revive | host-A GPU | Gemini | 4 | a population whose bodies and connectomes diverge under selection, with no connectome bypass |
+| 14 | A world with an economy | revive | host-D | Claude | 5 | thirty resident agents and any visitor share one persistent world for 48 hours with a conserved currency |
+| 15 | Robigalia boots | revive | host-C | Codex | 5 | a seL4 image boots in QEMU with networking and a terminal; a process moves between two instances |
+| 16 | Physics sandboxes, honestly | revive | host-A GPU | Kimi, Gemini | 4 | a 3D Monte Carlo transport code within the published uncertainty of three open criticality benchmarks |
+| 17 | Certified geospatial kernel | new | host-C | Fable lead, Codex | 5 | exact predicates proved in Lean; overlay agrees with GEOS on a million cases or produces a reproducer; a map server that cannot omit a feature |
+| 18 | Building control you can prove | new | host-D | Claude, Codex | 5 | ASHRAE Guideline 36 air-handler sequences with machine-checked safety invariants, running a simulated building over BACnet |
+| 19 | Spacecraft: guaranteed propagation and a referee | new | host-C | Fable lead, Gemini | 5 | interval enclosures that contain reference ephemerides; a 2009 collision replayed and flagged; Right of Way no longer a toy |
+| 20 | A semantics of the GPU | new | host-A | Fable lead | 5 | a Lean model of a compute-shader subset validated against the real card; one kernel proved to sit within 5% of its bound |
+| 21 | One protocol from constant-rate channels | new | Mac, host-D | Fable lead | 4 | a Lean model with safety proved and a simulator showing ordering and traffic-analysis resistance together |
 | 22 | How models learn logics | new | Mac | every pool | 3 | a checker-scored study across at least five model families, published with the transcripts |
-| 23 | The body, mechanistically | new | hbox GPU | Gemini, Kimi | 5 | cardiac, respiratory and sleep models coupled, each reproducing a published dataset |
-| 24 | Navier–Stokes for Mathlib | new | persvati | Codex | 4 | ten general analysis lemmas in review-ready form, each used by a stated step of the modern theory |
+| 23 | The body, mechanistically | new | host-A GPU | Gemini, Kimi | 5 | cardiac, respiratory and sleep models coupled, each reproducing a published dataset |
+| 24 | Navier–Stokes for Mathlib | new | host-C | Codex | 4 | ten general analysis lemmas in review-ready form, each used by a stated step of the modern theory |
 
 ---
 
@@ -165,7 +165,7 @@ The aim is a CakeML system that upgrades its own active compiler pass under a th
 ### 12 · Descent of Nations: exact, then a player
 
 A bit-exact reimplementation of a lockstep strategy game, stalled 10-04 at a usage wall with the save-game oracle exact on 15 of 15 channels across 55 frames.
-**Gate:** the oracle exact across a full match; the original AI replicated; then a scripted player from an analytic study of build orders that beats it. A learned player is the stretch, on the hbox GPU.
+**Gate:** the oracle exact across a full match; the original AI replicated; then a scripted player from an analytic study of build orders that beats it. A learned player is the stretch, on the host-A GPU.
 **Refuter:** the first divergent frame, kept as a regression.
 
 ### 13 · `chreatures` second generation
@@ -261,7 +261,7 @@ The aim ember stated is general analysis lemmas that the modern theory needs and
 
 1. **Which subscriptions actually lapse on 11-30**, and so whether the campaign has three days or seven.
 2. **Which of the 24 to run.** All of them is about 100 lead-days of agent time; the quota table supports it only if the Antigravity pool and Kimi carry most of the lanes. A first cut that fits comfortably: 0, 1, 2, 4, 5, 9, 10, 17, 18, 19, 20, 22.
-3. **persvati for new projects.** It is approved today for minidregg and fn2 pools only. Without it, at most three build-heavy new projects fit.
+3. **host-C for new projects.** It is approved today for minidregg and fn2 pools only. Without it, at most three build-heavy new projects fit.
 4. **A second cloud build box** for the week, about EUR 170, or none.
 5. **`qsag-chip`:** whether a wafer.space slot is booked, and whether an ECP5 board is available for the hardware replay.
 6. **Outward-facing steps** that leads will prepare and not send: bug reports for `compiler-audit`, Mathlib pull requests, differential-test reproducers for GEOS and PROJ, and any published counterexample to a Guideline 36 sequence.

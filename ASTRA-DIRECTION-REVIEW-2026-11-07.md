@@ -67,7 +67,7 @@ Terminology: an **AIR** is the algebraic constraint system a proof checks over a
 
 ### The analytic pivot can reproduce the same problem
 
-[READ] The transport brief's gate is the before/after count of broken declarations. In the new `/Users/ember/dev/lean-transport/Transport/Worker.lean:116–149`, repair candidates include replacing a failed literal expectation, a `#guard_msgs` expected message, or a closed theorem's literal right-hand side with what the changed program now computes. `Transport/Census.lean:15–23` correctly distinguishes these `retyped` statements from `repaired` proofs whose statements did not change.
+[READ] The transport brief's gate is the before/after count of broken declarations. In the new `~/dev/lean-transport/Transport/Worker.lean:116–149`, repair candidates include replacing a failed literal expectation, a `#guard_msgs` expected message, or a closed theorem's literal right-hand side with what the changed program now computes. `Transport/Census.lean:15–23` correctly distinguishes these `retyped` statements from `repaired` proofs whose statements did not change.
 
 [INFERRED] Preserve that distinction in the success gate. A lower broken count is not proof repair if the propositions changed. Layout pins can legitimately regenerate; semantic invariants and axiom-footprint expectations need a separately justified change. Otherwise the program has automated changing the answer key. I did not observe a particular iroot security theorem being weakened by this tool; this is a concrete risk in its mechanism and metric.
 
@@ -129,7 +129,7 @@ Terminology: an **AIR** is the algebraic constraint system a proof checks over a
 
 [READ] `handover.md:83–145` checks cooperative memory, files and restart behavior. [INFERRED] A successful guest-memory scan or keyring invalidation cannot prove that a malicious cloud host kept no snapshot. Treat erasure and non-collusion as explicit deployment assumptions. Do not let a green keyring smoke test stand in for the custody threat model.
 
-[INFERRED] Cut further MNIST sweeps, hbox-specific throughput tuning for the superseded placement, and expansion of the record's duration. Keep one owner for the bounded run and its real failures. Redirect the remaining work to the shared budget, generated verifier linkage, and the exact meaning of unauthorized execution. These are recommendations only; this audit has not stopped or changed any running work.
+[INFERRED] Cut further MNIST sweeps, host-A-specific throughput tuning for the superseded placement, and expansion of the record's duration. Keep one owner for the bounded run and its real failures. Redirect the remaining work to the shared budget, generated verifier linkage, and the exact meaning of unauthorized execution. These are recommendations only; this audit has not stopped or changed any running work.
 
 ## 4. What should stop or be retired
 
