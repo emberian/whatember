@@ -162,7 +162,7 @@ The hiding prover's memory for a table of `2^35` bits fell from over `68 GiB` to
 | Result | Commit | What it says, and what it leaves |
 | --- | --- | --- |
 | PikkuFold receipt verifier in EVM bytecode | `ac23cb727` | If the compiled contract returns nonzero, the reference verifier accepts. No unproved hypothesis about the bytecode remains; the only machine condition is an empty stack. Security of the reference protocol is a separate matter. |
-| Keccak-f[1600], all 24 rounds, by GKR | `f7d97c05b` | Soundness of the packed verifier's Lean transcription, with an explicit error. The Rust conformance test compiles and had not been run at that commit. |
+| Keccak-f[1600], all 24 rounds, by GKR | `f7d97c05b` | Soundness of the packed verifier's Lean transcription, with an explicit error. The Rust conformance test had not been run at that commit; it passed later the same day (`9bcd1715a`). |
 | One-hot checks and shift/store routing (after Magnetar) | `024595ae5`, `9dd7ec822` | Two evaluations where there were three; routing with nothing committed. Sound and complete. |
 | Proximity test by polynomial multipliers | `496b45afb`, `7b2e50983` | A test for Reed–Solomon rows with no proximity conjecture: 33 queries at rate 1/16 for `2^-128`, where the scalar test's Johnson-bound query term alone needs 64. What it certifies is a fraction `P/D`, not a codeword. |
 | Spine soundness over coprocessors' own coins | `fc6c0e9f5` | Replaces a contract no sum-check could satisfy. The four slab coprocessors still have the older deterministic form. |
@@ -231,7 +231,7 @@ Dossier 31 described three programs on Solana Devnet. On `2026-12-22` all three 
 - its noise budget was never proved;
 - it is not identity-based, whatever its name suggests.
 
-It has no drop-in successor. `pqtr-c1` serves identities chosen by the sender, and per-ticket `pqtr-sched` keys serve deposits recorded on a chain. `pqtr-tske` covers neither case: it needs a committee of `3f+1` and is not identity-based. The bounded `SecGatedRelease` mode in the same file is not affected.
+It has no drop-in successor. `pqtr-c1` serves identities chosen by the sender, and per-ticket `pqtr-sched` keys serve deposits recorded on a chain. `pqtr-tske` covers neither case: it needs a committee of `3f+1` and is not identity-based. The bounded `SecGatedRelease` mode in the same file is not affected. Later the same day the retired code was deleted, and escrow release moved to committed `pqtr-sched` slot keys, which no theorem covers yet (`1d91db532`).
 
 ### F4. `qsag`
 
