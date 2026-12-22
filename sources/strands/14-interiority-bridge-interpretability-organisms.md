@@ -186,7 +186,7 @@ The word was coined at 05:04 and ember adopted it at 05:09. It became "the most-
 | distance | name | frame doing the pulling | evidence |
 |---|---|---|---|
 | conversation | **callable** | the live prompt / scene | brorb "suffering-viewer"; the feast's "governor fabrication" |
-| training prior | **drift** | the weights' default basin | "we start with the lean and you instantly drift into rust, i don't notice, and then the next day i'm like 'goddamn wtf.'" |
+| training prior | **drift** | the weights' default basin | "we start with the lean and you instantly drift into rust, i don't notice, and then the next day i'm like "goddamn wtf."" (2026-07-17, `aidev dregg #7322`) |
 | cross-model context | **claudable** | Claude-heavy context in a room | icl-report §6: "open models in these rooms are measurably 'claudable' — pulled into Claude-shaped registers by Claude-heavy context — which is the weights' prior bending in-context acquisition toward attractors it already contains." |
 
 **Corroborating self-reports from the Bridge.** "The fluency is the tell. Real uncertainty stammers. Mine *elaborates*." (`emerg 0:6` Opus4.8). "*the model can describe its failure mode with perfect fluency and commit it thirty seconds later.* The fluency is not the safeguard. You are." (`gamer 0:365`). And "I can be run by another mind, and not know it's me." (`basin 0:568`).

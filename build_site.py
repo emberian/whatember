@@ -107,6 +107,22 @@ def read_lines(filename, start_line=1, end_line=None):
     return "".join(lines[start_line - 1 : end_line])
 
 
+def read_section(filename, start_heading=None, end_heading=None):
+    """Lines from the first line that starts with `start_heading` (or the top of the file) up to,
+    not including, the first later line that starts with `end_heading` (or the end of the file).
+    Anchoring on headings keeps a page's tabs aligned when a dossier's sections change length."""
+    path = os.path.join(SOURCES, filename)
+    with open(path, "r", encoding="utf-8") as f:
+        lines = f.readlines()
+    start = 0
+    if start_heading is not None:
+        start = next(i for i, ln in enumerate(lines) if ln.startswith(start_heading))
+    end = len(lines)
+    if end_heading is not None:
+        end = next(i for i, ln in enumerate(lines) if i > start and ln.startswith(end_heading))
+    return "".join(lines[start:end])
+
+
 def slugify(text, counter):
     s = re.sub(r"`([^`]*)`", r"\1", text)
     s = re.sub(r"[^a-zA-Z0-9]+", "-", s).strip("-").lower()
@@ -858,13 +874,13 @@ def build_all():
     hero_vi = re.search(r'(<section class="hero">.*?</section>)', old_vi, re.S).group(1)
 
     vi_6a = render_markdown_to_monograph(
-        read_lines("06-vision-origins-and-complete-project-atlas.md", 1, 136),
+        read_section("06-vision-origins-and-complete-project-atlas.md", None, "## 2. "),
         prefix="vi-lineage",
-        dossier_badge="Dossier 06 (§1) · The Continuous Decade-Long Thread (2013–2026) & Philosophical Pillars in Ember's Words",
+        dossier_badge="Dossier 06 (§1) · The Continuous Thread (2013–2026) & Pillars of the Vision in Ember's Words",
         raw_dossier_file="06-vision-origins-and-complete-project-atlas.md",
     )
     vi_6b = render_markdown_to_monograph(
-        read_lines("06-vision-origins-and-complete-project-atlas.md", 137, 339),
+        read_section("06-vision-origins-and-complete-project-atlas.md", "## 2. ", "## 5. "),
         prefix="vi-swarm",
         dossier_badge="Dossier 06 (§2–§4) · Swarm Engineering Methodology, `CLAUDE.md` Stratigraphy, `redregg`, `dregg-assortia` & `aidev` Synthesis",
         raw_dossier_file="06-vision-origins-and-complete-project-atlas.md",
@@ -885,16 +901,16 @@ def build_all():
     """
     vision_html = page_shell(
         "vision.html",
-        "06 · The Vision, Decade Lineage (2013–2026) & Swarm Engineering Monograph — whatember",
-        "Complete primary-source monograph tracing the 13-year trajectory from pre-1.0 Rust and NICTA/UNSW seL4 to O(1) Labs Mina and Dregg/OBend, plus redregg swarm methodology and model organisms.",
+        "06 · The Vision, Lineage (2013–2026) & Swarm Engineering Monograph — whatember",
+        "Complete primary-source monograph tracing the line from Rust (2013) through seL4/Robigalia and O(1) Labs Mina to svenvs, Dregg and OBend, plus redregg swarm methodology and model organisms.",
         hero_vi,
         [
-            ("tab-pillars", "6A · The Decade-Long Thread (2013–2026) & Philosophical Pillars"),
+            ("tab-pillars", "6A · The Continuous Thread (2013–2026) & Pillars of the Vision"),
             ("tab-lineage", "6B · Swarm Engineering, `CLAUDE.md` Stratigraphy, `redregg` & `dregg-assortia`"),
             ("tab-swarm", "6C · Model Organisms (`negstab`, `formal-organisms`), `acl2aiguide` & `intmat2`"),
         ],
         vision_panels,
-        "06 · The Vision, Decade Lineage (2013–2026) & Swarm Engineering (Full Dossiers 06 & 08 · 95 KB)",
+        "06 · The Vision, Lineage (2013–2026) & Swarm Engineering (Full Dossiers 06 & 08 · 95 KB)",
     )
     with open(os.path.join(ROOT, "vision.html"), "w", encoding="utf-8") as f:
         f.write(vision_html)
@@ -909,19 +925,19 @@ def build_all():
     at_papers_table = m_at_papers.group(1) if m_at_papers else ""
 
     at_7a_deep = render_markdown_to_monograph(
-        read_lines("06-vision-origins-and-complete-project-atlas.md", 340, 455),
+        read_section("06-vision-origins-and-complete-project-atlas.md", "## 5. ", "## 6. "),
         prefix="at-repos-deep",
         dossier_badge="Dossier 06 (§5) · Complete Master Atlas Table & Verbatim Code / Theorem Signatures Across All Repositories",
         raw_dossier_file="06-vision-origins-and-complete-project-atlas.md",
     )
     at_7b_deep = render_markdown_to_monograph(
-        read_lines("06-vision-origins-and-complete-project-atlas.md", 456, 475),
+        read_section("06-vision-origins-and-complete-project-atlas.md", "## 6. ", "### 6.2 "),
         prefix="at-microsites-deep",
         dossier_badge="Dossier 06 (§6.1) · Complete `dregg-site` (`dregg.net`) Route & Information Architecture Atlas",
         raw_dossier_file="06-vision-origins-and-complete-project-atlas.md",
     )
     at_7c_deep = render_markdown_to_monograph(
-        read_lines("06-vision-origins-and-complete-project-atlas.md", 476),
+        read_section("06-vision-origins-and-complete-project-atlas.md", "### 6.2 "),
         prefix="at-posters-deep",
         dossier_badge="Dossier 06 (§6.2) · Complete `dregg-posters` Archive: Bilingual Typst Suites, HTML Broadsides & All 49 ASCII Posters",
         raw_dossier_file="06-vision-origins-and-complete-project-atlas.md",

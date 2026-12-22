@@ -639,8 +639,8 @@ In [`starbridge-apps/tool-access-delegation/src/lib.rs`](file:///Users/ember/dev
 
 ## 6. Chronological Git & `cv` Archaeology
 
-### Phase 1: Initial `breadstuffs` Macaroon & Biscuit Prototype (2026-02-07, Session `95e87c6f-fb60-4963-a126-0b26186708ad`)
-The capability lineage began on **2026-02-07** in Claude Code session `95e87c6f-fb60-4963-a126-0b26186708ad` (recorded in [`/Users/ember/.claude/history.jsonl`](file:///Users/ember/.claude/history.jsonl)):
+### Phase 1: Initial `breadstuffs` Macaroon & Biscuit Prototype (2026-02-05 → 02-07, Session `95e87c6f-fb60-4963-a126-0b26186708ad`)
+breadstuffs began on **2026-02-05** in the worktree `~/elide/oauth` (ember's first prompt there, 05:58: "we do want our runtime internally to be entirely capability structured.", `aidev elide #1591`) and was renamed `breadstuffs` on 2026-02-07; the line below is from Claude Code session `95e87c6f-fb60-4963-a126-0b26186708ad` on the day of the rename (recorded in [`/Users/ember/.claude/history.jsonl`](file:///Users/ember/.claude/history.jsonl)):
 
 - **1770467968194 (2026-02-07)**:
   > `"We are working on \"breadstuffs,\" excellent implementations of macaroons and biscuits... We basically want to weaponize biscuits and macaroons."`

@@ -7,9 +7,9 @@
 
 ---
 
-## 1. The Four Formal Methods Substrates & How They Execute in Production
+## 1. The Formal Methods Substrates, How They Execute in Production, and the Extraction Lesson
 
-Across Ember's systems, formal methods are not post-hoc documentation layers or paper-only models. Four distinct theorem-proving and model-checking substrates—**Lean 4**, **HOL4 / CakeML / Pancake**, **ACL2**, and **TLA+ / Kani / Loom / Isabelle (via Rust MIR extraction)**—execute directly in production or compile/verify the exact machine-code and EVM bytecode artifacts that run on the wire.
+Across Ember's systems, formal methods are not post-hoc documentation layers or paper-only models. Three theorem-proving substrates—**Lean 4**, **HOL4 / CakeML / Pancake**, and **ACL2**—execute directly in production or compile/verify the exact machine-code and EVM bytecode artifacts that run on the wire. A fourth line, **specifications extracted from the program** (TLA+ from Rust MIR), comes from ember's day job in March 2026 and survives here as a design lesson, not as code of ember's.
 
 ```mermaid
 flowchart TD
@@ -32,8 +32,8 @@ flowchart TD
         FN["1,440 books (647,182 LOC) + 96,629 LOC host\nLive on fn.fg-goose.online (NNTPS 563 / STARTTLS 119 / BPv7 DTN)\nACL2 owns every admission, framing, BLAKE3, and recovery decision"]
     end
 
-    subgraph TLA["Substrate 4: TLA+ / Kani / Loom / MIR Extraction"]
-        CD["chronicle-driver (~14,800 LOC rustc MIR driver)\n27 TLA+ specs (22,863 LOC, 500M+ states) + Loom + Kani + Isabelle/HOL"]
+    subgraph TLA["Lesson 4: extract the specification, never hand-write the model"]
+        CD["Chronicle (Mar 2026, the employer's repository; not ember's code)\nRust MIR -> TLA+: the design lesson behind Lean-first"]
     end
 ```
 
@@ -470,14 +470,14 @@ Documented in [`/Users/ember/src/dregg-posters/datacake-down-to-the-bytes.txt`](
 
 ---
 
-### 1.4 TLA+, Kani, Loom & Rust MIR Extraction (`chronicle-driver`)
+### 1.4 The Extraction Lesson: TLA+ from Rust MIR (Chronicle, March 2026)
 
-Documented in [`/Users/ember/runtime-becomes-machine-march2026.md`](file:///Users/ember/runtime-becomes-machine-march2026.md#L15-L120), the formal verification campaign for Ember's CQ `io_uring` HTTP server and runtime introduced a compiler-driven verification pipeline:
+In March 2026, in the employer's runtime repository (`elide-dev/WHIPLASH`, checked out as `~/whiplash`), ember designed a single-loop completion-queue reactor (the CQ) and drove Chronicle, an attempt to extract TLA+ specifications from the Rust program. That code is the employer's and is not described or reproduced here; what is ember's is the design and the lesson:
 
-- **27 TLA+ Specifications (22,863 lines, 500M+ Distinct States Explored)**: Model-checking the asynchronous completion-queue (`CQ`), buffer lifecycle, timeout watchdog, and multi-backend isolation protocols.
-- **`chronicle-driver` (~14,800 LOC Custom `rustc` Compiler Driver)**: Extracts formal state machines directly from **Rust MIR (Mid-level Intermediate Representation)**—tracking atomic operations (`Ordering::SeqCst`, `Acquire`, `Release`), channel transitions, and resource lifecycles—and **dual-emits both TLA+ specifications and Loom concurrency test harnesses** from the same MIR extraction pass, paired with compiler-checked `tla_*` observer methods so specifications cannot silently drift from Rust code.
-- **Multi-Solver & Theorem-Prover Cross-Verification**: Combined TLC/Apalache model checking, **Kani** bounded model checking harnesses on Rust bit-manipulation and arena invariants, **Loom** permutation testing, **2 completed refinement proofs** linking MIR-extracted models to high-level specs, and an **Isabelle/HOL** mechanization (`CQ_Automaton.thy`, advised by Gerwin Klein) proving backend equivalence.
-- **9 Real Concurrency Bugs Discovered**: Including a **Dekker-protocol memory-ordering livelock** present across all 4 CQ backends and a **double-response race (`ResponseHandle`)** in the timeout watchdog when a timeout fired concurrently with normal completion.
+- **Extract, never hand-write.** *"I hate all this untrustworthy handwritten crap, we need to either extract a meaningful specification directly from the program, or we need to abandon our attempt at assurance at all."* (`aidev elide #7895`, 2026-03-17)
+- **Why.** *"gaps in the verifier or gaps between the real-impl and the modeled-impl are ... common, fatal, and only avoidable using sound, trustworthy techniques."* (`aidev elide #7850`, 2026-03-17)
+- **Ember's verdict on the tool** (`aidev elide #11606`, 2026-03-30): *"it wasn't a super great approach, but it did at one point help us achieve substantially better correctness in specifically the Rust CQ."*
+- **Where it went.** The lesson became the June 2026 Lean-first rules and the Lean-authored AIR law (Dossier 06 §1.1 item 8); the CQ's single-loop design reappears in ember's own `DreggNet` reactor, `drorb` and `nanodregg`'s `Host/Loop.lean` (*"i really really am extremely proud of the original cq"*, `aidev dregg #5095`, 2026-07-08).
 
 ---
 
@@ -716,7 +716,7 @@ In [`/Users/ember/dev/degg-research/filing/2026-08-cftc/`](file:///Users/ember/d
 | [`verifereum/examples`](file:///Users/ember/dev/verifereum/examples) & [`dreggnet-engine`](file:///Users/ember/dev/dreggnet-engine) | HOL4 | `dregg*Script.sml` + `dreggnetArenaScript.sml` | Door-scoped universal separation-logic `SPEC`s over `forge`-compiled Solidity EVM runtime bytecode (`0xd56`); zero-copy HTTP arena `resolve_length` | `SPEC_bind_oneshot_reverts`, `SPEC_withdraw_nullifier_used_reverts`, `SPEC_mint_guard_notminter`, ML `Tag.dest_tag` zero-axiom guard |
 | [`breadstuffs/orb-compiler`](file:///Users/ember/dev/breadstuffs/orb-compiler) & [`drorb`](file:///Users/ember/dev/drorb) | Lean 4 + HOL4 / CakeML / Pancake | 69 files in `orb-compiler/Pancake/` + `drorb` | 8-rung compiler ladder from `miniServe` to **1,868 concrete x86-64 machine-code bytes** (`55 48 89 e5 ...`) | `wf_auto` + `translateCert`, `serveExport_serves_get_real` / `_405_real`, `ofNat_len_ne`, 464-vector `cake` differential oracle |
 | [`~/dev/fn`](file:///Users/ember/dev/fn) | ACL2 + SBCL + Lean 4 (`fn2` root) | `203` ACL2 books (`91.5K` LOC) + `432K` LOC Lean 4 (`9849fcebe`, Nov 13; `quarry/fn1` `1,440` books) | Live `fn.fg-goose.online` (`fn1` 6.6.0) + `fn2` promoted root (`49787612f`, 32 tests green, pilot proofs `:owed`) | `native_program_check.py`, `tools/ledger.py`, Nov 13 `:owed` honesty audit (`346033b42`, `9849fcebe`) |
-| CQ HTTP Server ([`runtime-becomes-machine-march2026.md`](file:///Users/ember/runtime-becomes-machine-march2026.md)) | TLA+, Kani, Loom, Isabelle/HOL | 27 TLA+ specs (22,863 LOC, 500M+ states), ~14.8k LOC `chronicle-driver` | `chronicle-driver` extracts formal models from Rust MIR and dual-emits TLA+ and Loom harnesses | Found 9 concurrency bugs including 4-backend Dekker livelock and `ResponseHandle` double-response race |
+| The extraction lesson (Chronicle, March 2026, in the employer's repository; not ember's code) | TLA+ from Rust MIR | — | Superseded by Lean-first: semantics authored in Lean, Rust consumes Lean exports | Ember: "gaps between the real-impl and the modeled-impl are ... common, fatal" (`aidev elide #7850`) |
 | [`plonky3-recursion`](file:///Users/ember/dev/plonky3-recursion) & [`nockchain-crossref`](file:///Users/ember/dev/_research/nockchain-crossref/2026-09-28-crossref.md) | Rust / Hoon / Lean 4 Red-Team | Commit `52e1fab` + Nockchain `a9ad6f15` audit | Pinned `num_queries` in `FriVerifierParams` and `verify_fri_circuit`; audited Nockchain `belt.rs` & `verifier.hoon` | Constructive 1-query falsifier `test_fri_verifier_pins_query_count_against_config`; found 4 Nockchain bugs |
 | [`gowexp`](file:///Users/ember/dev/gowexp), [`negneg`](file:///Users/ember/dev/negneg), & [`degg-research`](file:///Users/ember/dev/degg-research) | Gemma Scope 2 SAEs, Python, Typst | 2 mech-interp repos + 5 CFTC/SEC filings + `leakage-lab/v1` | White-box SAE feature attribution + `leakage_lab.py` transcript projector + 5 public docket PDFs | GPT-5.5 red-team falsified Gowith grammar claim (Jaccard $0.404$); perpetuals 8,640-row sweep self-correction; binding wording ceilings |
 | [`~/dev/qsag`](file:///Users/ember/dev/qsag) ([Dossier 28 §1](file:///Users/ember/dev/whatember/sources/strands/28-november-2026-midmonth-wave-qsag-obend-c3-compiler-audit-spice.md)) | Constructive Lean 4.35 + Charon/Aeneas MIR + Rust | 14 Rust pkgs (`>206K` LOC, `0` crates.io deps) + 70 Lean 4.35 files (`~243K` LOC, `0 sorry`, `0 Classical.choice`) | FIPS 205 `SLH-DSA` + Pants (`Baggy`/`Waistband`/`Jorts`/`QuorumJorts` `QS-A`/`QS-B`) + `Corduroy`/`Hem` $K$-to-1 `GoldilocksExt4` WHIR/`[CWYZ26]` aggregation + `qsag-cred` (`629779a`) | 6-kernel Lean replay (`lean`, `leanchecker`, `lean4lean`, `nanoda`, `con-leche`, `con-ron`); Charon+Aeneas MIR proofs (`aeneas/lean` 44 mods + `lean-whir` 7 mods, `0 FunsExternal`) |

@@ -77,7 +77,7 @@ Each section closes with four fixed blocks: **Maturity**, **Unclosed cycles & mi
 
 ## 1.2 E1 — persvati and hand-switched multiclaude (Feb–Apr 2026)
 
-**What happened.** persvati is a ThinkPad P14s Gen 6 AMD (Ryzen AI 9 HX PRO 370, 12C/24T, 84 GiB). Claude Code was first started there 2026-02-22T18:44Z. Ember drove one or two `opus[1m]` orchestrators, each fanning out swarms (`digs/persvati.md`) across the CQ, `httpe`, WireGuard/Tailscale/DERP, the "assurance" test wave (`~/assurance-report/`), and the Chronicle MIR→TLA+ extractor.
+**What happened.** persvati is a ThinkPad P14s Gen 6 AMD (Ryzen AI 9 HX PRO 370, 12C/24T, 84 GiB). Claude Code was first started there 2026-02-22T18:44Z. Ember drove one or two `opus[1m]` orchestrators, each fanning out swarms (`digs/persvati.md`) across the CQ, `httpe`, WireGuard/Tailscale/DERP, the "assurance" test wave (`~/assurance-report/`), and the Chronicle MIR→TLA+ extractor. That work was ember's day job: it ran in the employer's runtime repository (`elide-dev/WHIPLASH`, checked out as `~/whiplash` and its worktrees), so the code is the employer's and is not part of this atlas; the coordination techniques below, and the design ideas, are ember's.
 
 **The coordination substrate was a person**:
 
@@ -98,7 +98,7 @@ Each section closes with four fixed blocks: **Maturity**, **Unclosed cycles & mi
 | T16 | Chronicle: annotate → extract → TLA+ | 03-16 #7838 | "I hate all this untrustworthy handwritten crap, we need to either extract a meaningful specification directly from the program, or we need to abandon our attempt at assurance at all." (#7895) | dropped as a tool; became Lean-first |
 | T18 | stop by PID, never by pattern | 03-17 #7886 | "you can't just pkill shit, you need to STOP THE AGENTS" | CLAUDE.md, **seven months later** (10-10) |
 
-**The verification thread (Chronicle).** Started 03-16, the paper draft claims "27 specs, 22,863 lines, 500M+ states". TLC found 2 confirmed bugs: a Dekker abort-block livelock and a ResponseHandle double-response race (`~/chronicle/output/FINDINGS.md`). Ember's verdict, 03-30 #11606: "it wasn't a super great approach, but it did at one point help us achieve substantially better correctness in specifically the Rust CQ."
+**The verification thread (Chronicle).** Started 03-16 inside the employer's repository: extract TLA+ specifications from the Rust program instead of hand-writing models of it. Ember's verdict, 03-30 #11606: "it wasn't a super great approach, but it did at one point help us achieve substantially better correctness in specifically the Rust CQ."
 
 > **Maturity:** Compost/Superseded as a coordination method. The rules it produced are **L4** (in the live CLAUDE.md).
 >
@@ -476,13 +476,13 @@ Sources: `ledger.md` (counts as of 2026-10-10), `projects.md` (states), memory f
 | 23 | Workflow-tool waves | practice | **Compost** | 1,011 runs; 0 in Oct | 2026-09 |
 | 24 | board/seats coordination | practice (minidregg) | **L2** | `board/` on main since 10-31 | 2026-10-31 |
 | 25 | lane-brief template | practice | **L3** | from a 108.6 lane-hour audit | 2026-10-27 |
-| 26 | Chronicle | prototype | **Compost** | 2 TLC bugs; lesson kept | 2026-03-18 |
+| 26 | Chronicle (employer's repository; the lesson is ember's) | design lesson | **Compost** | lesson kept: extract specifications, never hand-write models | 2026-03-18 |
 
 ### 2.2 The dregg family and its satellites
 
 | # | repo | maturity | evidence | last |
 |---|---|---|---|---|
-| 27 | `~/dev/breadstuffs` (Bread / dregg) | **Superseded** → Mini | 21,511 commits (12,865 AI); lost the 09-29 bake-off | 2026-10-01 `22fad151e` |
+| 27 | `~/dev/breadstuffs` (Bread / dregg) | **Superseded** → Mini as the construction home; still worked on | 21,511 commits (12,865 AI); lost the 09-29 bake-off; 284 later commits on `origin/main` (230 on 11-06: Lean 4.35 migration, Mina lanes, streaming certificates, the seL4 chokepoint PD) | 2026-11-15 `83908efd5` (`origin/main`); other refs to 11-21 |
 | 28 | `~/dev/minidregg` (Mini) | **Frozen-for-Rethink → resumed (L2–L3)** | frozen 10-08; "MAIN IS THE BATTLEGROUND" 10-16; board 10-31; hcloud demo goal | 2026-10-31 `c4ecabe0f` |
 | 29 | `~/dev/nanodregg` | **Frozen** (wound down) | twelve-law CHARTER; 10-17 round trip; contextual theory LANG-66/67; unlanded stack on hbox | late Oct |
 | 30 | `~/dev/redregg` | **L4** (notes/retro repo) | `work/RETRO-20261008.md`, ARCHITECTURE/RECOVERY/CYCLE-TIME-20261016 | 2026-10-27 |
@@ -722,7 +722,7 @@ Ranked by leverage ÷ revival cost. Each item names its starting files.
 | 8 | **preoscript / lean-uwueave** | Frozen L1 | `~/dev/leanuweave/README.md`, `PREOSCRIPTING.md` | "a machine-checked map of what concurrent edits can promise with no coordination" is *the* theory of shared-tree swarms | read the map → state the swarm's clobber model (`feedback-swarm-shared-tree-clobber-hazard.md`) in it → one promise type for "commit by path, pull --rebase" |
 | 9 | **nano's landed results → Mini** | Frozen | `nanodregg/CHARTER.md`; `redregg/work/codex/*continuation.md`; `breadstuffs/memory/project-nano-contextual-theory-landed.md` | months of design (persistent trie, signed invitation, contextual theory) sit idle | Ember ruling (C8) → port with byte-identity receipts → delete twins |
 | 10 | **graphplay ε-equitable attention** | Frozen L3 | `~/dev/graphplay/README.md`; wave 22 `822204a` | kernel-checked GQA certificate; the last open strand was a TinyStories run on persvati | re-verify on current Lean → finish the 10M-param TinyStories experiment → write up |
-| 11 | **Chronicle lesson → a Lean model of the CQ** | Compost lesson | `persvati.md` (Chronicle); DreggNet httpe | the one place extraction "helped us achieve substantially better correctness"; the CQ is Ember's proudest design ("if we do ANYTHING less than **actually improve on it** … i'm going to cry", 07-08) | model the CQ reactor in Lean from DreggNet's code → TLC-equivalent properties as theorems |
+| 11 | **Chronicle lesson → a Lean model of the CQ** | Compost lesson | `persvati.md` (Chronicle, in the employer's repository); DreggNet httpe (ember's own) | the one place extraction "helped us achieve substantially better correctness"; the CQ is Ember's proudest design ("if we do ANYTHING less than **actually improve on it** … i'm going to cry", 07-08) | model the CQ reactor design in Lean from DreggNet's code (never from the employer's) → TLC-equivalent properties as theorems |
 | 12 | **acl2aiguide pattern for Lean and for swarms** | L0 | `~/dev/acl2aiguide/{README,WRITING}.md`, `fn-lessons/19-foreground-waits-and-censuses.md` | lessons-as-curriculum is the only format proven to reach lanes | `swarmguide/ai/00-pitfalls-first.md` from CLAUDE.md + this strand → certified examples = runnable scripts |
 | 13 | **torchship pattern: resident-briefed archival** | L2 | `~/dev/torchship/tools/harvest.py` ("VERBATIM or GAP -- no paraphrase"), `torchship_harvest/GAPS.md` | a resident (Kestrel) wrote the brief and Claude executed it; GAPS.md shows the no-fabrication discipline (DD10 slug/title mismatch found) | `git init` + commit → generalize to `harvest <site>` → let allgame residents file briefs as `cv task`s |
 | 14 | **persvati recovery + retention settings** | open | persvati `~/.claude/settings.json`; `~/tracing/.claude/worktrees/agent-*` | transcripts are the swarm's memory; 179/182 March transcripts were already lost to cleanup | Ember OKs → `cleanupPeriodDays` on persvati/hbox → inspect the 6 orphan worktrees read-only |

@@ -28,7 +28,7 @@ Between October 12 and November 2, 2026, Ember's research and engineering progra
 | Repository / Directory | Commit Count | Date Range (Git / FS) | Primary Languages & Provers | Core Technical Role |
 |---|---:|---|---|---|
 | [`/Users/ember/dev/hol-reflection`](file:///Users/ember/dev/hol-reflection) | 440 + dirty WT | 2014-06-06 – 2017-01-30; WT modded **2026-11-01** | HOL4, Standard ML, CakeML `cv_transLib` | In-logic HOL kernel reflection modernized with 867-line `cv_compute` translation (`holDerivationScript.sml`) |
-| [`/Users/ember/dev/svenvs`](file:///Users/ember/dev/svenvs) | 90 | 2026-05-15 – **2026-11-01** (`06f03eb`) | HOL4, CakeML, Candle (OCaml/C), Shell | Löb-safe self-improving prover (`loebReduction`, `selfProverConcrete`), BVL pass (`compilerOpt`), Candle `ouroboros.ml`, & x64 in-place compiler self-upgrade |
+| [`/Users/ember/dev/svenvs`](file:///Users/ember/dev/svenvs) | 185 on all refs (local `main` 90; rewritten `origin/main` 95, no common ancestor) | 2026-05-15 – **2026-11-01** (`06f03eb`, local `main`); `origin/main` to 2026-11-24 (`42244a3`) | HOL4, CakeML, Candle (OCaml/C), Shell | Löb-safe self-improving prover (`loebReduction`, `selfProverConcrete`), BVL pass (`compilerOpt`), Candle `ouroboros.ml`, & x64 in-place compiler self-upgrade |
 | [`/Users/ember/dev/EKOS`](file:///Users/ember/dev/EKOS) | 509 | 2026-07-11 – **2026-10-19** (`8e3c178`) | Rust (2024 edition) | Upstream fork (`emberian/EKOS` of `alexeyban/EKOS`) enterprise knowledge compiler & append-only ledger |
 | [`/Users/ember/dev/verekos`](file:///Users/ember/dev/verekos) | 198 | **2026-10-19** (`4c6d99b` – `8972945`) | Lean 4 (`v4.30.0-rc2`), `minidregg` | "EKOS's sibling, with a proof spine" (~190 theorems, 0 `sorry`); uncovered 11 upstream bugs & 2 formal design fixes |
 | [`/Users/ember/dev/intmat-handoff`](file:///Users/ember/dev/intmat-handoff) | (no `.git`) | **2026-10-14 – 2026-10-16** | Markdown, JSONL session extracts, PNG | Verbatim design paste & 18,470-turn Codex transcript (`01a13be3`) for Interior |
@@ -111,7 +111,7 @@ Between October 12 and November 2, 2026, Ember's research and engineering progra
 
 ### 1.2 `/Users/ember/dev/svenvs` — Self-Verifying Environments, Löb Reduction, & In-Place Compiler Self-Upgrade
 - **Repository Path**: [`/Users/ember/dev/svenvs`](file:///Users/ember/dev/svenvs)
-- **Git Commit History**: **90 commits** (`7d09492` on 2026-05-15 to `06f03eb` on **2026-11-01 20:18:47 -0800**).
+- **Git Commit History**: **185 commits on all refs**. Local `main` holds **90** (`7d09492` on 2026-05-15 to `06f03eb` on **2026-11-01 20:18:47 -0800**), which this section describes; the rewritten `origin/main` holds 95 (root `b1e76a4`, same first message, to `42244a3` on 2026-11-24) and shares no commit with local `main` (PROGRAM-11-27, "Stale checkouts"). The first commit names the repository's purpose: *svenvs: self-verifying, self-improving Place for an AI to live within*; on 2026-05-24 ember named svenvs as a starting point of pyana (Dossier 06 §1.1 item 7).
 - **Major November 1, 2026 Commits**:
   - `42152eb1910c1e91f6cfb5b2ec9c012da7870d07` (2026-11-01 16:26:21 -0800): *"Fuse reflective compiler-and-prover with cv_compute, holSyntax_cv, and Kernel.compute"* (107 files changed, 8,177 insertions, 6,974 deletions).
   - `06f03ebc23de5c5b4126ae57c29ae65c205594da` (2026-11-01 20:18:47 -0800): *"Complete selfupgrade-root bootstrap & cv_compute loebReduction/selfProverConcrete"* (5 files changed, 109 insertions, 46 deletions).

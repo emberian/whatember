@@ -36,32 +36,39 @@ and `~/.claude/projects/-Users-ember-dev-breadstuffs/memory/`.
 
 ### 0.2 The Founding Philosophy: 1999 AOL Wonder × Pharo Smalltalk Liveness
 
-In `~/.claude/projects/-Users-ember-dev-breadstuffs/memory/project-deos-ux-vision.md` (origin session
-`3b829648-9d41-4dad-bd2e-1a3eb7f618ab`, recorded 2026-06-19), Ember articulated the existential
-purpose and user experience of DeOS:
+Ember stated the feeling first, on 2026-06-14, about starbridge-v2 (`aidev dregg #2609`,
+`~/dev/breadstuffs/metatheory`):
 
-> *"i am the person who needs this substrate. i'll be using this os for a while."*
-> 
-> *The "who needs this / killer app" question is ANSWERED and it dissolves the biggest strategic lack:
-> **ember IS the user. deos is her daily-driver sovereign OS — she will live in it.** Not a fallback,
-> the Engelbart/Pharo/Houyhnhnm THESIS: you build the tools you live in; sovereign computing is for
-> the sovereign, and the sovereign is here.*
->
-> *The feeling — 1999 AOL as a 4-5-year-old. "WOW!! THIS IS AMAZING!! i had no comprehension.
-> just clicking around. absorbing. not understanding why sometimes the back button stopped working
-> (a new window was opening over it!)." Running RedHat off his dad's machine. Browser, website,
-> flash. The deos UX is supposed to feel like THAT — the user "has no idea wtf is going on" and
-> it's wonderful. Wonder precedes comprehension; you click, you absorb, the system rewards
-> exploration. The deos objects you click around: **badges, powerboxes, living screenshots**
-> (the rehydratable frustum-snapshots), cells, affordances.*
->
-> *The substrate — Pharo/Smalltalk LIVENESS. "the smalltalk experience. it's supposed to be
-> pharo-ish." Pharo = a live, image-based, self-describing environment: every object is a live,
-> inspectable, modifiable thing; you can halt anywhere, inspect, change, continue; the whole system
-> is malleable from within itself. **deos is ALSO an IDE, debugger, etc.** — exactly as Pharo's
-> environment IS its own live IDE/inspector/debugger.*
+> *"when it launched it should be like what i remember loading AOL like as a 7 year old, except ... in
+> the Good Cyberpunk Timeline ;) plus it had ambitions to be a fully smalltalk-tier type of system for
+> the system so uh yeah."*
 
-This dual thesis governed every line of DeOS UI code written between May and August 2026:
+and in full the next night, 2026-06-15 02:18 (`aidev dregg #2667`):
+
+> *"so. when i was a young child around 4or5 we got aol and i remember thinking WOW!!! THIS IS
+> AMAZING!! i had no comprehension. just clicking around. absorbnig. not understanding why sometimes
+> the back button stopped working (a new window was opening over it !) etc. browser, website, flash.
+> it was running redhat from my dad. it was 1999. anyway that's what the dregg user experience is
+> supposed to be like. they have no idea wtf is going on. there are badges, powerboxes, living
+> screenshots, etc etc. the smalltalk experience. it's supposed to be pharo-ish. we might need to
+> overhaul the starbridge-v2 a lot to achieve this. but it's also supposed to be an IDE, debugger,
+> etc. the ./site/studio was a v1 of this."*
+
+Four days later, 2026-06-19 (`aidev dregg #2906`, `~/dev/breadstuffs`), the purpose:
+
+> *"(i am the person who needs this substrate. i'll be using this os for a while)"*
+
+The agent memory written from these turns,
+`~/.claude/projects/-Users-ember-dev-breadstuffs/memory/project-deos-ux-vision.md` (origin session
+`3b829648-9d41-4dad-bd2e-1a3eb7f618ab`, recorded 2026-06-19), draws the two theses out of them. The
+feeling: wonder precedes comprehension; you click, you absorb, the system rewards exploration, and
+the objects you click are **badges, powerboxes, living screenshots** (the rehydratable
+frustum-snapshots), cells and affordances. The substrate: Pharo/Smalltalk **liveness**, a live,
+image-based, self-describing environment in which every object is inspectable and modifiable, you can
+halt anywhere, inspect, change and continue, and **deos is also its own IDE and debugger**. Ember is
+the user: deos was to be ember's daily-driver sovereign OS.
+
+This dual thesis governed the DeOS UI code written from June to August 2026:
 a user experience combining the uninhibited, tactile magic of 1990s desktop computing with the
 mathematical rigor of an object-capability operating system where **every button press is a
 verified state transition (a turn), every UI panel is an inspectable cell, and every window can be

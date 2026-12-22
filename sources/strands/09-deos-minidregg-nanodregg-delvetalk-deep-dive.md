@@ -94,7 +94,7 @@ a dregg thing", 10-01).
 
 ## 2. breadstuffs DeOS — the root system
 
-**Repos.** `~/dev/breadstuffs` (10,359 commits; last 2026-10-01 `22fad151e`), `docs/deos/` (250 design
+**Repos.** `~/dev/breadstuffs` (10,359 commits to 2026-10-01 `22fad151e`; `origin/main` has 284 more, 11-05 → 11-15, last `83908efd5`), `docs/deos/` (250 design
 docs, e.g. `DEOS.md`, `DOC-CELL-COMPOSITION.md`, `BRANCH-AND-STITCH-PROTOCOL.md`,
 `CROSS-DEVICE-FIRMAMENT.md`, `AOL-WONDER.md`), DeOS crates at the workspace root.
 
@@ -125,8 +125,7 @@ with membranes in messages `f17b0d15`; `starbridge-v2/src/shared_fork.rs` mint�
 `7414c820`; deos-hermes confined agent `1de5c0ed`; Settlement Soundness proved `caa8c24ab`
 (`Circuit/SettlementSoundness.lean`) and wired into production `stitch_pair` `3c0467262`.
 
-The purpose, Ember 06-19 (`project-deos-ux-vision.md`): *"i am the person who needs this substrate.
-i'll be using this os for a while."* The feeling: 1999 AOL wonder fused with Pharo liveness.
+The feeling, Ember 06-14 and 06-15 (`aidev dregg #2609`, `#2667`): 1999 AOL wonder fused with Pharo liveness, *"the smalltalk experience. it's supposed to be pharo-ish."* The purpose, 06-19 (`aidev dregg #2906`; recorded in `project-deos-ux-vision.md`): *"(i am the person who needs this substrate. i'll be using this os for a while)"*.
 
 ### 2.2 What the 09-29 review found in DeOS (lane 17, `claudesplosion/17-deos.md`)
 
@@ -171,7 +170,7 @@ EVENTUALLY, NO DATE").
   or composted into the next robigalia". No later ruling.
 - `dregg-stitch-kit` (07-14) holds a destructive `adopt.sh` that force-pushes a filter-repo'd history
   of breadstuffs; `.built-from` = `9f0587d67`, while breadstuffs main has since moved to
-  `22fad151e`. The kit's own guard will refuse; the decision whether to ever stitch is Ember's.
+  `83908efd5` (2026-11-15). The kit's own guard will refuse; the decision whether to ever stitch is Ember's.
 
 ---
 
