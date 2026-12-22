@@ -13,6 +13,19 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 SOURCES = os.path.join(ROOT, "sources")
 
 PUBLIC_GH_REPOS = {
+    "trjitt": "https://github.com/emberian/trjitt/blob/main/",
+    "emberdancer": "https://github.com/emberian/emberdancer/blob/main/",
+    "lean-spv": "https://github.com/emberian/lean-spv/blob/main/",
+    "dregg-winter-workshop": "https://github.com/emberian/dregg-winter-workshop/blob/main/",
+    "pqtr": "https://github.com/emberian/pqtr/blob/main/",
+    "pqois": "https://github.com/emberian/pqois/blob/main/",
+    "pqtlsn": "https://github.com/emberian/pqtlsn/blob/main/",
+    "jaune": "https://github.com/emberian/jaune/blob/main/",
+    "lean-audit-kit": "https://github.com/emberian/lean-audit-kit/blob/main/",
+    "lean-transport": "https://github.com/emberian/lean-transport/blob/main/",
+    "Diffo": "https://github.com/pae-labs/Diffo/blob/main/",
+    "deodeflog": "https://github.com/emberian/deodeflog/blob/main/",
+    "eth-mainnet-block-recordings": "https://github.com/emberian/eth-mainnet-block-recordings/blob/main/",
     "dragons-breath": "https://github.com/emberian/dragons-breath/blob/main/",
     "dreggference": "https://github.com/emberian/dreggference/blob/main/",
     "hfhss": "https://github.com/emberian/hfhss/blob/dev/",
@@ -159,8 +172,10 @@ def format_inline(text):
         label_raw = m.group(1)
         url = m.group(2).strip()
         label_fmt = format_inline_basic(html.escape(label_raw))
-        if url.startswith("file:///Users/ember/"):
-            rel = url.replace("file:///Users/ember/dev/", "").replace("file:///Users/ember/src/", "")
+        # `src:<repo>/<path>` cites a source file without a local path. It links to
+        # GitHub when the repository is public and stays plain text otherwise.
+        if url.startswith("src:"):
+            rel = url[len("src:"):]
             parts = rel.split("/", 1)
             repo = parts[0]
             rest = parts[1] if len(parts) > 1 else ""
@@ -170,6 +185,8 @@ def format_inline(text):
             else:
                 link_html = f'<span class="src-loc" title="{html.escape(rel)}">{label_fmt}</span>'
         else:
+            # Dossiers in sources/strands/ link to the repository root as ../../; the pages live there.
+            url = re.sub(r"^(\.\./)+", "", url)
             target = ' target="_blank" rel="noopener"' if url.startswith("http") else ""
             link_html = f'<a href="{html.escape(url)}"{target}>{label_fmt}</a>'
         idx = len(links)
@@ -491,8 +508,8 @@ def build_all():
         init_nov12_md = f.read()
     tab_1e_header = (
         '<div class="callout" style="margin-top:0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">'
-        '<div><div class="callout-title">Cathedral Charter &amp; Master Initiatives Register (Updated Dec 3, 2026 · 10-Repo Active Constellation + <code>obend</code> Cathedral)</div>'
-        '<div>Active Dec 3, 2026 ten-repository constellation (§0: <code>dragons-breath</code>, <code>dreggference</code>, <code>qsag</code>, <code>hfhss</code>, <code>llama-dark-pouw</code>, <code>panzk</code>, <code>dsig-v2</code>, <code>keygate</code>, <code>zkml-research</code>, <code>aikwua</code>) alongside the consolidated cathedral architecture (<code>O1</code>–<code>O7</code>, <code>StageBInstances.lean</code> sealed with <code>0 *Obligations</code>) and cross-fleet register.</div></div>'
+        '<div><div class="callout-title">Cathedral Charter &amp; Master Initiatives Register (Updated Dec 22, 2026 · Active Constellation + <code>obend</code> Cathedral)</div>'
+        '<div>The Dec 22, 2026 constellation (§0: <code>trjitt</code>, <code>emberdancer</code>, <code>lean-spv</code>, SolanaSquared, <code>pqtr</code>, <code>pqois</code>, <code>zkml-research</code> and others) alongside the consolidated cathedral architecture (<code>O1</code>–<code>O7</code>, <code>StageBInstances.lean</code> sealed with <code>0 *Obligations</code>) and cross-fleet register.</div></div>'
         '<div style="display:flex;gap:8px;">'
         '<a class="btn btn-primary" href="https://github.com/emberian/whatember/blob/main/INITIATIVES.md" target="_blank" rel="noopener">Initiatives Register ↗</a>'
         '<a class="btn btn-ghost" style="color:var(--ink);border-color:var(--line);" href="https://github.com/emberian/whatember/blob/main/PROGRAM-2026-11-12-obend-cathedral-and-trimodel-roadmap.md" target="_blank" rel="noopener">Program Charter ↗</a>'
@@ -528,6 +545,21 @@ def build_all():
         prefix="idx-dec03",
         dossier_badge="Dossier 31 · 29 November to 3 December 2026: dragons-breath, Live Solana Devnet Custody and Inference Channels, Browser Passkey Proofs, and GPU StreamReinsPIRe (40 KB)",
         raw_dossier_file="strands/31-december-2026-dragons-breath-solana-devnet-passkeys-streamreinspire.md",
+    )
+    tab_1k_monograph = render_markdown_to_monograph(
+        read_lines("strands/32-december-22-2026-trjitt-emberdancer-leanspv-solanasquared-pqtr.md", 1),
+        prefix="idx-dec22",
+        dossier_badge="Dossier 32 · 4 to 22 December 2026: trjitt, emberdancer, lean-spv, SolanaSquared, and Release After Consensus",
+        raw_dossier_file="strands/32-december-22-2026-trjitt-emberdancer-leanspv-solanasquared-pqtr.md",
+    )
+    dec22_banner_html = (
+        '<div class="callout" style="margin:0 0 28px 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">'
+        '<div><div class="callout-title">Dec 22, 2026 · A proved Solana JIT, mainnet replay, SPIR-V in Lean, SolanaSquared, and release by consensus</div>'
+        '<div><strong><code>trjitt</code></strong> compiles Solana bytecode with theorems about its x86-64 output, covering all of mainnet\'s SPL Token. <strong><code>emberdancer</code></strong> replays 80 seconds of mainnet in 2.75 seconds with every bank hash matching, and has never voted. <strong><code>lean-spv</code></strong> proves compiled shaders correct. <strong>SolanaSquared</strong> settles a 100-action batch by a proof that a Solana program checks, so far in a simulator. <strong><code>pqtr</code></strong> shows when a validator may safely release a key share. One Devnet deployment was closed, and a leaking threshold scheme was retired.</div></div>'
+        '<div style="display:flex;gap:8px;">'
+        '<a class="btn btn-primary" href="sources/strands/32-december-22-2026-trjitt-emberdancer-leanspv-solanasquared-pqtr.md" target="_blank">Read Dossier 32 ↗</a>'
+        '<a class="btn btn-ghost" style="color:var(--ink);border-color:var(--line);" href="https://github.com/emberian/trjitt" target="_blank" rel="noopener">trjitt ↗</a>'
+        "</div></div>"
     )
     dec03_banner_html = (
         '<div class="callout" style="margin:0 0 28px 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">'
@@ -575,6 +607,7 @@ def build_all():
     <section id="tab-exec" class="tab-panel active" role="tabpanel">
       {exec_cards_html}
       <hr style="margin:42px 0;border:0;border-top:2px solid var(--line);" />
+      {dec22_banner_html}
       {dec03_banner_html}
       {nov28_banner_html}
       {nov27_banner_html}
@@ -608,11 +641,14 @@ def build_all():
     <section id="tab-dec03" class="tab-panel" role="tabpanel">
       {tab_1j_monograph}
     </section>
+    <section id="tab-dec22" class="tab-panel" role="tabpanel">
+      {tab_1k_monograph}
+    </section>
     """
     index_html = page_shell(
         "index.html",
         "whatember — what ember is up to",
-        "Working notebook and open map of what Ember is up to across confidential inference & droplet computing (dragons-breath, dreggference, hfhss), post-quantum custody (qsag), semantic zkVMs & passkeys (panzk, dsig-v2), OBend silicon & language, compiler auditing, and swarm continuity.",
+        "Working notebook and open map of what Ember is up to across proved Solana execution (trjitt, emberdancer, lean-spv), proof systems and settlement (dregg-winter-workshop, SolanaSquared), post-quantum custody and release (pqtr, pqois, qsag), OBend silicon & language, compiler auditing, and swarm continuity.",
         hero_idx,
         [
             ("tab-exec", "1A · Workshop Map & Open Directions"),
@@ -625,6 +661,7 @@ def build_all():
             ("tab-campaign", "1H · End-of-Month Campaign (24 projects)"),
             ("tab-nov28", "1I · Nov 28 2026 (nextember, LIML, dsig-v2, hfhss)"),
             ("tab-dec03", "1J · Dec 3 2026 (dragons-breath, Devnet, Passkeys, StreamReinsPIRe)"),
+            ("tab-dec22", "1K · Dec 22 2026 (trjitt, emberdancer, lean-spv, SolanaSquared, pqtr)"),
         ],
         index_panels,
         "01 · Overview & Workshop Map",
@@ -956,16 +993,16 @@ def build_all():
     atlas_html = page_shell(
         "atlas.html",
         "07 · Searchable Master Atlas: Repositories, Posters & Theorem Signatures — whatember",
-        "Complete searchable index and primary-source theorem/code signature atlas of Ember's repositories, 65+ technical posters, and 31 source dossiers.",
+        "Complete searchable index and primary-source theorem/code signature atlas of Ember's repositories, 65+ technical posters, and 32 source dossiers.",
         hero_at,
         [
             ("tab-repos", "7A · Repositories & Primary-Source Code/Theorem Signatures"),
             ("tab-microsites", "7B · `dregg.net` Route & Information Architecture Atlas"),
             ("tab-posters", "7C · 65+ Posters: Typst EN/ZH Series, HTML Broadsides & 49 ASCII Posters"),
-            ("tab-papers", "7D · All 31 Raw Primary-Source Dossiers (`sources/01..31`)"),
+            ("tab-papers", "7D · All 32 Raw Primary-Source Dossiers (`sources/01..32`)"),
         ],
         atlas_panels,
-        "07 · Searchable Master Atlas (Full Dossier 06 §5–§6 & 31-Dossier Index)",
+        "07 · Searchable Master Atlas (Full Dossier 06 §5–§6 & 32-Dossier Index)",
     )
     with open(os.path.join(ROOT, "atlas.html"), "w", encoding="utf-8") as f:
         f.write(atlas_html)
@@ -1230,7 +1267,7 @@ def build_all():
     with open(os.path.join(ROOT, "triage.html"), "w", encoding="utf-8") as f:
         f.write(triage_html)
 
-    print("Successfully compiled all 10 HTML monograph pages across all 31 dossiers!")
+    print("Successfully compiled all 10 HTML monograph pages across all 32 dossiers!")
 
 
 if __name__ == "__main__":
