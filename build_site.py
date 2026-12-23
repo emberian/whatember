@@ -20,6 +20,12 @@ PUBLIC_GH_REPOS = {
     "pqtr": "https://github.com/emberian/pqtr/blob/main/",
     "pqois": "https://github.com/emberian/pqois/blob/main/",
     "pqtlsn": "https://github.com/emberian/pqtlsn/blob/main/",
+    "dwwn": "https://github.com/emberian/dwwn/blob/main/",
+    "pvp": "https://github.com/emberian/pvp/blob/dev/",
+    "kindliad": "https://github.com/emberian/kindliad/blob/main/",
+    "armstrong-soa": "https://github.com/emberian/soa-lean/blob/main/",
+    "ar-lean-svm": "https://github.com/emberian/ar-lean-svm/blob/main/",
+    "displayed-self": "https://github.com/emberian/displayed-self/blob/main/",
     "jaune": "https://github.com/emberian/jaune/blob/main/",
     "lean-audit-kit": "https://github.com/emberian/lean-audit-kit/blob/main/",
     "lean-transport": "https://github.com/emberian/lean-transport/blob/main/",
@@ -508,8 +514,8 @@ def build_all():
         init_nov12_md = f.read()
     tab_1e_header = (
         '<div class="callout" style="margin-top:0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">'
-        '<div><div class="callout-title">Cathedral Charter &amp; Master Initiatives Register (Updated Dec 22, 2026 · Active Constellation + <code>obend</code> Cathedral)</div>'
-        '<div>The Dec 22, 2026 constellation (§0: <code>trjitt</code>, <code>emberdancer</code>, <code>lean-spv</code>, SolanaSquared, <code>pqtr</code>, <code>pqois</code>, <code>zkml-research</code> and others) alongside the consolidated cathedral architecture (<code>O1</code>–<code>O7</code>, <code>StageBInstances.lean</code> sealed with <code>0 *Obligations</code>) and cross-fleet register.</div></div>'
+        '<div><div class="callout-title">Cathedral Charter &amp; Master Initiatives Register (Updated Dec 23, 2026 · Active Constellation + <code>obend</code> Cathedral)</div>'
+        '<div>The Dec 23, 2026 constellation (§0: <code>trjitt</code>, <code>emberdancer</code>, <code>lean-spv</code>, SolanaSquared, <code>pqtr</code>, <code>pqois</code>, <code>zkml-research</code> and others) alongside the consolidated cathedral architecture (<code>O1</code>–<code>O7</code>, <code>StageBInstances.lean</code> sealed with <code>0 *Obligations</code>) and cross-fleet register.</div></div>'
         '<div style="display:flex;gap:8px;">'
         '<a class="btn btn-primary" href="https://github.com/emberian/whatember/blob/main/INITIATIVES.md" target="_blank" rel="noopener">Initiatives Register ↗</a>'
         '<a class="btn btn-ghost" style="color:var(--ink);border-color:var(--line);" href="https://github.com/emberian/whatember/blob/main/PROGRAM-2026-11-12-obend-cathedral-and-trimodel-roadmap.md" target="_blank" rel="noopener">Program Charter ↗</a>'
@@ -552,12 +558,19 @@ def build_all():
         dossier_badge="Dossier 32 · 4 to 22 December 2026: trjitt, emberdancer, lean-spv, SolanaSquared, and Release After Consensus",
         raw_dossier_file="strands/32-december-22-2026-trjitt-emberdancer-leanspv-solanasquared-pqtr.md",
     )
+    tab_1l_monograph = render_markdown_to_monograph(
+        read_lines("strands/33-december-22-2026-aurora-release-papers-pqtlsn-paid-inference.md", 1),
+        prefix="idx-dec22b",
+        dossier_badge="Dossier 33 · 3 to 22 December 2026, Second Part: Aurora, the Release Papers and Their Proofs, pqtlsn, Paid Encrypted Inference",
+        raw_dossier_file="strands/33-december-22-2026-aurora-release-papers-pqtlsn-paid-inference.md",
+    )
     dec22_banner_html = (
         '<div class="callout" style="margin:0 0 28px 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">'
-        '<div><div class="callout-title">Dec 22, 2026 · A proved Solana JIT, mainnet replay, SPIR-V in Lean, SolanaSquared, and release by consensus</div>'
-        '<div><strong><code>trjitt</code></strong> compiles Solana bytecode with theorems about its x86-64 output, covering all of mainnet\'s SPL Token. <strong><code>emberdancer</code></strong> replays 80 seconds of mainnet in 2.75 seconds with every bank hash matching, and has never voted. <strong><code>lean-spv</code></strong> proves compiled shaders correct. <strong>SolanaSquared</strong> settles a 100-action batch by a proof that a Solana program checks, so far in a simulator. <strong><code>pqtr</code></strong> shows when a validator may safely release a key share. One Devnet deployment was closed, and a leaking threshold scheme was retired.</div></div>'
+        '<div><div class="callout-title">Dec 22–23, 2026 · A proved Solana JIT, mainnet replay, SPIR-V in Lean, SolanaSquared, and release by consensus</div>'
+        '<div><strong><code>trjitt</code></strong> compiles Solana bytecode with theorems about its x86-64 output, covering all of mainnet\'s SPL Token. <strong><code>emberdancer</code></strong> replays 80 seconds of mainnet in 2.35 seconds with every bank hash matching, and has never voted. <strong><code>lean-spv</code></strong> proves compiled shaders correct. <strong>SolanaSquared</strong> settles a 100-action batch by a proof that a Solana program checks, so far in a simulator. <strong><code>pqtr</code></strong> shows when a validator may safely release a key share. One Devnet deployment was closed, and a leaking threshold scheme was retired. A second part covers <strong><code>dwwn</code></strong> (Aurora), the release-paper drafts and <strong><code>pqtlsn</code></strong>.</div></div>'
         '<div style="display:flex;gap:8px;">'
         '<a class="btn btn-primary" href="sources/strands/32-december-22-2026-trjitt-emberdancer-leanspv-solanasquared-pqtr.md" target="_blank">Read Dossier 32 ↗</a>'
+        '<a class="btn btn-ghost" style="color:var(--ink);border-color:var(--line);" href="sources/strands/33-december-22-2026-aurora-release-papers-pqtlsn-paid-inference.md" target="_blank">Dossier 33 ↗</a>'
         '<a class="btn btn-ghost" style="color:var(--ink);border-color:var(--line);" href="https://github.com/emberian/trjitt" target="_blank" rel="noopener">trjitt ↗</a>'
         "</div></div>"
     )
@@ -644,6 +657,9 @@ def build_all():
     <section id="tab-dec22" class="tab-panel" role="tabpanel">
       {tab_1k_monograph}
     </section>
+    <section id="tab-dec22b" class="tab-panel" role="tabpanel">
+      {tab_1l_monograph}
+    </section>
     """
     index_html = page_shell(
         "index.html",
@@ -662,6 +678,7 @@ def build_all():
             ("tab-nov28", "1I · Nov 28 2026 (nextember, LIML, dsig-v2, hfhss)"),
             ("tab-dec03", "1J · Dec 3 2026 (dragons-breath, Devnet, Passkeys, StreamReinsPIRe)"),
             ("tab-dec22", "1K · Dec 22 2026 (trjitt, emberdancer, lean-spv, SolanaSquared, pqtr)"),
+            ("tab-dec22b", "1L · Dec 22 2026, Part 2 (Aurora, release papers, pqtlsn, paid inference)"),
         ],
         index_panels,
         "01 · Overview & Workshop Map",
@@ -993,16 +1010,16 @@ def build_all():
     atlas_html = page_shell(
         "atlas.html",
         "07 · Searchable Master Atlas: Repositories, Posters & Theorem Signatures — whatember",
-        "Complete searchable index and primary-source theorem/code signature atlas of Ember's repositories, 65+ technical posters, and 32 source dossiers.",
+        "Complete searchable index and primary-source theorem/code signature atlas of Ember's repositories, 65+ technical posters, and 33 source dossiers.",
         hero_at,
         [
             ("tab-repos", "7A · Repositories & Primary-Source Code/Theorem Signatures"),
             ("tab-microsites", "7B · `dregg.net` Route & Information Architecture Atlas"),
             ("tab-posters", "7C · 65+ Posters: Typst EN/ZH Series, HTML Broadsides & 49 ASCII Posters"),
-            ("tab-papers", "7D · All 32 Raw Primary-Source Dossiers (`sources/01..32`)"),
+            ("tab-papers", "7D · All 33 Raw Primary-Source Dossiers (`sources/01..33`)"),
         ],
         atlas_panels,
-        "07 · Searchable Master Atlas (Full Dossier 06 §5–§6 & 32-Dossier Index)",
+        "07 · Searchable Master Atlas (Full Dossier 06 §5–§6 & 33-Dossier Index)",
     )
     with open(os.path.join(ROOT, "atlas.html"), "w", encoding="utf-8") as f:
         f.write(atlas_html)
@@ -1267,7 +1284,7 @@ def build_all():
     with open(os.path.join(ROOT, "triage.html"), "w", encoding="utf-8") as f:
         f.write(triage_html)
 
-    print("Successfully compiled all 10 HTML monograph pages across all 32 dossiers!")
+    print("Successfully compiled all 10 HTML monograph pages across all 33 dossiers!")
 
 
 if __name__ == "__main__":

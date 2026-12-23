@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>07 · Searchable Master Atlas: Repositories, Posters &amp; Theorem Signatures — whatember</title>
-  <meta name="description" content="Complete searchable index and primary-source theorem/code signature atlas of Ember&#x27;s repositories, 65+ technical posters, and 32 source dossiers." />
+  <meta name="description" content="Complete searchable index and primary-source theorem/code signature atlas of Ember&#x27;s repositories, 65+ technical posters, and 33 source dossiers." />
   <link rel="stylesheet" href="assets/style.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
@@ -34,12 +34,12 @@
           <div class="eyebrow">07 · Searchable Master Atlas · Repositories · Posters · Dossiers</div>
           <h1>Every repository, theorem, poster &amp; dossier in <em>one index</em>.</h1>
           <p class="hero-lead">
-            Search and filter across <strong>190+ repositories</strong> in <code>~/dev</code>, <strong>65+ claim-checked technical posters</strong> in <code>dregg-posters</code>, and all <strong>32 primary-source dossiers</strong> (~2.35 MB, updated Dec 22, 2026).
+            Search and filter across <strong>190+ repositories</strong> in <code>~/dev</code>, <strong>65+ claim-checked technical posters</strong> in <code>dregg-posters</code>, and all <strong>33 primary-source dossiers</strong> (~2.4 MB, updated Dec 22, 2026).
           </p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#tab-repos">Repositories →</a>
             <a class="btn btn-ghost" href="#tab-posters">65+ Technical Posters →</a>
-            <a class="btn btn-ghost" href="#tab-papers">All 32 Dossiers →</a>
+            <a class="btn btn-ghost" href="#tab-papers">All 33 Dossiers →</a>
           </div>
         </div>
         <aside class="hero-card">
@@ -53,8 +53,8 @@
             <div class="stat-desc">Dated bilingual (EN/ZH) Typst PDFs, HTML visual broadsides, and 49 ASCII architectural posters in <code>dregg-posters</code>.</div>
           </div>
           <div class="stat-row">
-            <div class="stat-val">2.35 MB</div>
-            <div class="stat-desc">32 primary-source markdown dossiers in <code>sources/01..08</code> &amp; <code>strands/09..32</code> with verbatim theorems and commit hashes.</div>
+            <div class="stat-val">2.4 MB</div>
+            <div class="stat-desc">33 primary-source markdown dossiers in <code>sources/01..08</code> &amp; <code>strands/09..33</code> with verbatim theorems and commit hashes.</div>
           </div>
         </aside>
       </div>
@@ -63,7 +63,7 @@
 
   <div class="subtabs-wrap">
     <div class="wrap subtabs" role="tablist">
-      <button class="subtab-btn" role="tab" aria-selected="true" data-tab-target="tab-repos">7A · Repositories &amp; Primary-Source Code/Theorem Signatures</button><button class="subtab-btn" role="tab" aria-selected="false" data-tab-target="tab-microsites">7B · `dregg.net` Route &amp; Information Architecture Atlas</button><button class="subtab-btn" role="tab" aria-selected="false" data-tab-target="tab-posters">7C · 65+ Posters: Typst EN/ZH Series, HTML Broadsides &amp; 49 ASCII Posters</button><button class="subtab-btn" role="tab" aria-selected="false" data-tab-target="tab-papers">7D · All 32 Raw Primary-Source Dossiers (`sources/01..32`)</button>
+      <button class="subtab-btn" role="tab" aria-selected="true" data-tab-target="tab-repos">7A · Repositories &amp; Primary-Source Code/Theorem Signatures</button><button class="subtab-btn" role="tab" aria-selected="false" data-tab-target="tab-microsites">7B · `dregg.net` Route &amp; Information Architecture Atlas</button><button class="subtab-btn" role="tab" aria-selected="false" data-tab-target="tab-posters">7C · 65+ Posters: Typst EN/ZH Series, HTML Broadsides &amp; 49 ASCII Posters</button><button class="subtab-btn" role="tab" aria-selected="false" data-tab-target="tab-papers">7D · All 33 Raw Primary-Source Dossiers (`sources/01..33`)</button>
     </div>
   </div>
 
@@ -109,31 +109,31 @@
             <tbody>
               <tr data-filter-item data-category="formal zkml">
                 <td><strong><code>trjitt</code></strong></td>
-                <td>Lean 4.37.0-rc2 (694 files under <code>Trjitt/</code>) · C runtime · Vulkan (<code>34c18d7</code>)</td>
-                <td>JIT compiler from Solana bytecode to x86-64 and ARMv8-A with theorems about its machine code; SPL Token fully covered on x86-64. Splits swaps on one contested pool (<code>859,616</code> per second) and prices swaps in bulk on a GPU. No <code>VerifiedTarget</code> instance yet.</td>
+                <td>Lean 4.37.0-rc2 (694 files under <code>Trjitt/</code>) · C runtime · Vulkan (<code>d3955df</code>)</td>
+                <td>JIT compiler from Solana bytecode to x86-64 and ARMv8-A with theorems about its machine code; SPL Token fully covered on x86-64, and at the first optimization level on ARM64. Recorded transaction paths can be certified in Lean before use. Splits swaps on one contested pool (<code>859,616</code> per second) and prices swaps in bulk on a GPU. No <code>VerifiedTarget</code> instance yet.</td>
                 <td><a href="https://github.com/emberian/trjitt">github.com/emberian/trjitt</a></td>
               </tr>
               <tr data-filter-item data-category="zkml silicon">
                 <td><strong><code>emberdancer</code></strong></td>
-                <td>C · fork of Firedancer <code>dc59571</code> (<code>57e74a5</code>)</td>
-                <td>Replays 200 mainnet slots in <code>2.75 s</code> on 8 sandboxed tiles, against <code>10.88 s</code> upstream, with <code>200 / 200</code> signed bank hashes. Has not voted on a live network.</td>
+                <td>C · fork of Firedancer <code>dc59571</code> (<code>1513406</code>)</td>
+                <td>Replays 200 mainnet slots in <code>2.35 s</code> on 8 sandboxed tiles, against <code>10.94 s</code> upstream, with <code>200 / 200</code> signed bank hashes. Has not voted on a live network.</td>
                 <td><a href="https://github.com/emberian/emberdancer">github.com/emberian/emberdancer</a></td>
               </tr>
               <tr data-filter-item data-category="formal silicon">
                 <td><strong><code>lean-spv</code></strong></td>
-                <td>Lean 4.37.0-rc2 · MIT OR Apache-2.0 (<code>c2a0fc5</code>)</td>
-                <td>SPIR-V 1.6, structured control flow, SIMT-Step subgroups and the Vulkan memory model; proofs about compiled <code>.spv</code> files; a structured-sBPF-to-shader compiler.</td>
+                <td>Lean 4.37.0-rc2 · MIT OR Apache-2.0 (<code>bdd78f2</code>)</td>
+                <td>SPIR-V 1.6, structured control flow, SIMT-Step subgroups and the Vulkan memory model; five compiled kernels proved correct; a complete validator for compute modules; an sBPF-to-shader compiler.</td>
                 <td><a href="https://github.com/emberian/lean-spv">github.com/emberian/lean-spv</a></td>
               </tr>
               <tr data-filter-item data-category="zkml formal dregg">
                 <td><strong><code>dregg-winter-workshop</code> (SolanaSquared, <code>.zolean</code>)</strong></td>
-                <td>Rust · 3,641 Lean files · 18 Lake projects · AGPL-3.0 (<code>7b2e50983</code>)</td>
-                <td>Monorepo for the binary-field proof system, semantic zkVM and SolanaSquared, a ledger whose batches a Solana program settles by checking their proof (100 actions, <code>64.4M</code> compute units, in LiteSVM). Also EVM and RISC-V lifting and an ERC-8551 inference gate.</td>
+                <td>Rust · 3,641 Lean files · 18 Lake projects · AGPL-3.0 (<code>664ac6f46</code>)</td>
+                <td>Monorepo for the binary-field proof system, semantic zkVM and SolanaSquared, a ledger whose batches a Solana program settles by checking their proof (100 actions, <code>64.4M</code> compute units, in LiteSVM). Messages and whole program accounts cross between Solana and nested ledgers. Also EVM and RISC-V lifting and an ERC-8551 inference gate.</td>
                 <td><a href="https://github.com/emberian/dregg-winter-workshop">github.com/emberian/dregg-winter-workshop</a></td>
               </tr>
               <tr data-filter-item data-category="formal zkml">
                 <td><strong><code>pqtr</code> &amp; <code>pqois</code></strong></td>
-                <td>Rust · Isabelle/HOL and CryptHOL (<code>98dafef</code> / <code>932ef37</code>)</td>
+                <td>Rust · Isabelle/HOL and CryptHOL (<code>bec3316</code> / <code>5bd2e91</code>)</td>
                 <td>Post-quantum release of secrets after a consensus decision, with two machine-checked safe rules; atomic commit across independent chains. Unaudited; <code>pqois</code> has no implementation.</td>
                 <td><a href="https://github.com/emberian/pqtr">pqtr</a> · <a href="https://github.com/emberian/pqois">pqois</a></td>
               </tr>
@@ -142,6 +142,30 @@
                 <td>Rust · Lean 4 circuits · Solana programs (<code>21429c9</code>)</td>
                 <td>Notary for TLS 1.3 with post-quantum key exchange in which no party holds the client's keys. Run against live servers with placeholder credentials. Unaudited.</td>
                 <td><a href="https://github.com/emberian/pqtlsn">github.com/emberian/pqtlsn</a></td>
+              </tr>
+              <tr data-filter-item data-category="formal">
+                <td><strong><code>dwwn</code> (Aurora)</strong></td>
+                <td>Lean 4.37.1 · C99 · AGPL-3.0 (<code>c6ab6c5</code>)</td>
+                <td>Typed core language with exact resource use and public/hidden data, the Lithium program logic, small verified compilers to sBPF, EVM, C99 and WebAssembly models, and the <code>Aul4</code> capability-microkernel model.</td>
+                <td><a href="https://github.com/emberian/dwwn">github.com/emberian/dwwn</a></td>
+              </tr>
+              <tr data-filter-item data-category="formal zkml">
+                <td><strong><code>pvp</code></strong></td>
+                <td>Lean 4 · Rust · Typst (<code>3162c1a</code>)</td>
+                <td>Three manuscripts and a Lean development on classical, catalytic and quantum computation. The headline class inclusion is not proved in Lean.</td>
+                <td><a href="https://github.com/emberian/pvp">github.com/emberian/pvp</a></td>
+              </tr>
+              <tr data-filter-item data-category="formal dregg">
+                <td><strong><code>kindliad</code></strong></td>
+                <td>Lean 4.36 · Rust (<code>fe34ec4</code>)</td>
+                <td>Independent specification, proofs and node for the Kindelia protocol. Machine-code emission is tested, not proved.</td>
+                <td><a href="https://github.com/emberian/kindliad">github.com/emberian/kindliad</a></td>
+              </tr>
+              <tr data-filter-item data-category="formal swarm">
+                <td><strong><code>soa-lean</code></strong></td>
+                <td>Lean 4.36 (<code>3dd0dac</code>)</td>
+                <td>Algorithmic probability, anthropic reasoning and program equilibrium, with a bounded-proof-search agent for an open problem of Critch, Dennis and Russell.</td>
+                <td><a href="https://github.com/emberian/soa-lean">github.com/emberian/soa-lean</a></td>
               </tr>
               <tr data-filter-item data-category="formal swarm">
                 <td><strong><code>lean-audit-kit</code>, <code>lean-transport</code> &amp; <code>Diffo</code></strong></td>
@@ -650,6 +674,12 @@
               <td><strong>Dec 4–22, 2026 Survey:</strong> <code>trjitt</code>, <code>emberdancer</code>, <code>lean-spv</code>, <code>dregg-winter-workshop</code> (SolanaSquared, <code>.zolean</code>, the proof system, ERC-8551), <code>pqtr</code>, <code>pqois</code>, what was closed or retired, and tooling.</td>
               <td><a href="sources/strands/32-december-22-2026-trjitt-emberdancer-leanspv-solanasquared-pqtr.md">Open Dossier →</a></td>
             </tr>
+            <tr>
+              <td><strong><code>strands/33-december-22-2026-aurora-release-papers-pqtlsn-paid-inference.md</code></strong></td>
+              <td>46 KB</td>
+              <td><strong>Dec 3–22, 2026 Survey, second part:</strong> <code>dwwn</code> (Aurora), the seven <code>pqtr</code> paper drafts and their Isabelle proofs, <code>pqois</code>, payments and paid encrypted inference, <code>pqtlsn</code>, <code>pvp</code>, <code>kindliad</code>, <code>soa-lean</code>, <code>graphplay</code>, and a commit matrix.</td>
+              <td><a href="sources/strands/33-december-22-2026-aurora-release-papers-pqtlsn-paid-inference.md">Open Dossier →</a></td>
+            </tr>
           </tbody>
         </table>
       </div>
@@ -660,7 +690,7 @@
   <footer class="site-footer">
     <div class="wrap footer-grid">
       <div>
-        <strong>whatember</strong> · 07 · Searchable Master Atlas (Full Dossier 06 §5–§6 & 32-Dossier Index)<br/>
+        <strong>whatember</strong> · 07 · Searchable Master Atlas (Full Dossier 06 §5–§6 & 33-Dossier Index)<br/>
         Working notebook &amp; open map across <code>~/dev</code> — linking live prototypes, formal footholds, composted generations, and open cycles.
       </div>
       <div>
